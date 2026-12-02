@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Gerador 14.133 · LS AGI Brasil</title>
+<meta name="description" content="Linha de comando que gera as minutas do processo licitatório a partir de um arquivo JSON.">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="en" href="../en/products/gerador-14133.html">
+<link rel="icon" type="image/svg+xml" href="../assets/img/marca.svg">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/hub.css">
+
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+<div class="int">
+<a class="marca" href="../index.html" aria-label="LS AGI Brasil, página inicial">
+<svg class="marca-elo" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="12" height="12" rx="2.5"/><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/></svg>
+<span>LS AGI Brasil</span><small>GovTech</small></a>
+<nav class="nav" aria-label="Seções"><ul><li><a href="../index.html#produtos">Produtos</a></li><li><a href="../index.html#codigo-aberto">Código aberto</a></li><li><a href="../index.html#seguranca">Segurança</a></li><li><a href="../index.html#roadmap">Roadmap</a></li><li><a href="../index.html#contato">Contato</a></li></ul></nav>
+<div class="idioma" role="group" aria-label="Idioma">
+<a href="../produtos/gerador-14133.html" lang="pt-BR" hreflang="pt-BR" aria-label="Português" aria-current="true">PT</a>
+<a href="../en/products/gerador-14133.html" lang="en" hreflang="en" aria-label="English">EN</a>
+</div>
+</div>
+</header>
+
+<main id="conteudo">
+<div class="int">
+<p class="trilho"><a href="../index.html#produtos">Produtos</a> / Gerador 14.133</p>
+<header class="prod-abre">
+<p class="rotulo">Órgão público · <span class="estado ">Protótipo funcional (CLI), código aberto</span></p>
+<h1>Gerador 14.133</h1>
+<p class="entrada">As minutas do processo licitatório, geradas a partir de um arquivo de dados.</p>
+<dl class="prod-ficha">
+<div><dt>Público</dt><dd>Órgãos públicos</dd></div><div><dt>Status</dt><dd>Protótipo funcional (CLI)</dd></div><div><dt>Código</dt><dd>Aberto, licença MIT</dd></div><div><dt>Base técnica</dt><dd>Python 3.10+, sem dependência de runtime</dd></div>
+</dl>
+</header>
+
+<section class="bloco">
+<h2>O problema</h2>
+<div class="corpo"><p>Cada contratação exige um conjunto grande de documentos padronizados: DFD, ETP, TR, edital, minutas. A exigência vale do município pequeno ao órgão federal.</p><p>A maior parte ainda é escrita à mão, de forma inconsistente. É uma fonte importante das irregularidades apontadas pelos Tribunais de Contas.</p></div>
+</section>
+
+<section class="bloco">
+<h2>Para quem</h2>
+<ul class="lista-tinta"><li>Agentes de contratação e setores de licitação.</li><li>Gestores públicos que precisam padronizar os documentos do órgão.</li><li>Empresas licitantes, para respostas e recursos.</li></ul>
+</section>
+
+<section class="bloco">
+<h2>O que faz</h2>
+<div>
+<ul class="feitos"><li><h3>Nove tipos de documento</h3><p>DFD, ETP, TR, edital, minuta de contrato, minuta de ata de registro, sugestão de parecer, resposta de impugnação e análise de recurso.</p></li><li><h3>Tribunal de Contas aplicável</h3><p>Identifica se o órgão responde a TCM, TCE ou TCU.</p></li><li><h3>Análise crítica</h3><p>Revisão no padrão do Tribunal de Contas, apontando irregularidades típicas.</p></li><li><h3>Entrada pequena</h3><p>Um JSON com órgão, objeto, modalidade, valor, prazo e número do processo.</p></li><li><h3>Python puro</h3><p>Python 3.10 ou superior, sem dependência externa de runtime. Testado com pytest.</p></li></ul>
+
+</div>
+</section>
+
+<section class="bloco largo">
+<h2>Como funciona</h2>
+<div class="diagrama"><svg class="dg-h" viewBox="0 0 1176 96" role="img" aria-label="Como funciona o Gerador 14.133: Dados do processo, Gerador, Tribunal aplicável, Minuta e análise, O agente revisa."><g class="dg-humano"><rect class="dg-caixa" x="2" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="104" y="40" text-anchor="middle">Dados do processo</text><text class="dg-s" x="104" y="61" text-anchor="middle">um arquivo JSON</text></g><path class="dg-seta" d="M211 48H232"/><path class="dg-ponta" d="M239 48l-9 -5v10z"/><g class="dg-auto"><rect class="dg-caixa" x="244" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="346" y="40" text-anchor="middle">Gerador</text><text class="dg-s" x="346" y="61" text-anchor="middle">nove tipos de documento</text></g><path class="dg-seta" d="M453 48H474"/><path class="dg-ponta" d="M481 48l-9 -5v10z"/><g class="dg-auto"><rect class="dg-caixa" x="486" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="588" y="40" text-anchor="middle">Tribunal aplicável</text><text class="dg-s" x="588" y="61" text-anchor="middle">TCM, TCE ou TCU</text></g><path class="dg-seta" d="M695 48H716"/><path class="dg-ponta" d="M723 48l-9 -5v10z"/><g class="dg-saida"><rect class="dg-caixa" x="728" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="830" y="32" text-anchor="middle">Minuta e análise</text><text class="dg-s" x="830" y="53" text-anchor="middle">irregularidades típicas</text><text class="dg-s" x="830" y="70" text-anchor="middle">apontadas</text></g><path class="dg-seta" d="M937 48H958"/><path class="dg-ponta" d="M965 48l-9 -5v10z"/><g class="dg-humano"><rect class="dg-caixa" x="970" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="1072" y="32" text-anchor="middle">O agente revisa</text><text class="dg-s" x="1072" y="53" text-anchor="middle">e assina. A minuta</text><text class="dg-s" x="1072" y="70" text-anchor="middle">não decide.</text></g></svg><svg class="dg-v" viewBox="0 0 324 560" role="img" aria-label="Como funciona o Gerador 14.133: Dados do processo, Gerador, Tribunal aplicável, Minuta e análise, O agente revisa."><g class="dg-humano"><rect class="dg-caixa" x="2" y="2" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="36" text-anchor="middle">Dados do processo</text><text class="dg-s" x="162" y="57" text-anchor="middle">um arquivo JSON</text></g><path class="dg-seta" d="M162 91V108"/><path class="dg-ponta" d="M162 115l-5 -9h10z"/><g class="dg-auto"><rect class="dg-caixa" x="2" y="120" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="154" text-anchor="middle">Gerador</text><text class="dg-s" x="162" y="175" text-anchor="middle">nove tipos de documento</text></g><path class="dg-seta" d="M162 209V226"/><path class="dg-ponta" d="M162 233l-5 -9h10z"/><g class="dg-auto"><rect class="dg-caixa" x="2" y="238" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="272" text-anchor="middle">Tribunal aplicável</text><text class="dg-s" x="162" y="293" text-anchor="middle">TCM, TCE ou TCU</text></g><path class="dg-seta" d="M162 327V344"/><path class="dg-ponta" d="M162 351l-5 -9h10z"/><g class="dg-saida"><rect class="dg-caixa" x="2" y="356" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="382" text-anchor="middle">Minuta e análise</text><text class="dg-s" x="162" y="403" text-anchor="middle">irregularidades típicas</text><text class="dg-s" x="162" y="420" text-anchor="middle">apontadas</text></g><path class="dg-seta" d="M162 445V462"/><path class="dg-ponta" d="M162 469l-5 -9h10z"/><g class="dg-humano"><rect class="dg-caixa" x="2" y="474" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="500" text-anchor="middle">O agente revisa</text><text class="dg-s" x="162" y="521" text-anchor="middle">e assina. A minuta</text><text class="dg-s" x="162" y="538" text-anchor="middle">não decide.</text></g></svg><ul class="legenda"><li><i class="l-humano"></i>Decisão de uma pessoa</li><li><i class="l-auto"></i>Passo automático</li><li><i class="l-saida"></i>Prova ou entrega</li></ul></div>
+</section>
+
+<section class="bloco">
+<h2>Segurança</h2>
+<ul class="lista-tinta"><li>Roda na máquina do usuário, pela linha de comando. O código não faz chamada de rede.</li><li>Sem dependência externa de runtime: menos código de terceiros para auditar.</li><li>O que sai é minuta. A revisão e a assinatura são de um agente público.</li></ul>
+</section>
+
+<section class="bloco">
+<h2>Status, sem enfeite</h2>
+<div class="balanco">
+<div class="pronto"><h3>Pronto hoje</h3><ul class="lista-tinta"><li>Geradores dos nove tipos de documento e análise crítica, com testes.</li><li>Instalação com pip a partir do repositório.</li></ul></div>
+<div class="falta"><h3>Limites e o que falta</h3><ul class="lista-tinta"><li>Só existe como linha de comando. Não há interface web.</li><li>Não há demonstração neste site: o uso é local, pelo repositório.</li><li>Os textos gerados partem de modelos. Cada órgão precisa adaptar e revisar.</li></ul></div>
+</div>
+</section>
+
+<section class="bloco">
+<h2>Acesso</h2>
+<div>
+<div class="acessos"><a class="botao fora" href="https://github.com/LEANDRO2025-OFICIAL/licitacao-14133" rel="noopener">Repositório no GitHub</a><a class="botao" href="mailto:lslicitacoes22@gmail.com?subject=Gerador%2014.133">Falar sobre o Gerador 14.133</a></div>
+
+</div>
+</section>
+
+<nav class="outros-prod" aria-label="Outros produtos">
+<h2>Outros produtos</h2>
+<ul><li><a href="../produtos/ls-licitante.html">LS Licitante</a></li><li><a href="../produtos/fiscalize.html">Fiscalize</a></li><li><a href="../produtos/contratagov.html">ContrataGov</a></li><li><a href="../produtos/cestagov.html">CestaGov</a></li><li><a href="../produtos/jurisbusca.html">JurisBusca</a></li></ul>
+</nav>
+</div>
+</main>
+<footer class="rodape">
+<div class="int">
+<p>LS AGI Brasil · GovTech · Fundador: Leandro Santos</p>
+<p><a href="mailto:lslicitacoes22@gmail.com">lslicitacoes22@gmail.com</a> · <a href="https://github.com/LEANDRO2025-OFICIAL" rel="noopener">GitHub</a></p>
+<p>Esta página não usa cookies, rastreadores nem recursos externos.</p>
+</div>
+</footer>
+</body>
+</html>

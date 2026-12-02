@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>LS Licitante · LS AGI Brasil</title>
+<meta name="description" content="Encontra licitações abertas no PNCP que combinam com o ramo da empresa e avisa a tempo de participar.">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="en" href="../en/products/ls-licitante.html">
+<link rel="icon" type="image/svg+xml" href="../assets/img/marca.svg">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/hub.css">
+
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+<div class="int">
+<a class="marca" href="../index.html" aria-label="LS AGI Brasil, página inicial">
+<svg class="marca-elo" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="12" height="12" rx="2.5"/><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/></svg>
+<span>LS AGI Brasil</span><small>GovTech</small></a>
+<nav class="nav" aria-label="Seções"><ul><li><a href="../index.html#produtos">Produtos</a></li><li><a href="../index.html#codigo-aberto">Código aberto</a></li><li><a href="../index.html#seguranca">Segurança</a></li><li><a href="../index.html#roadmap">Roadmap</a></li><li><a href="../index.html#contato">Contato</a></li></ul></nav>
+<div class="idioma" role="group" aria-label="Idioma">
+<a href="../produtos/ls-licitante.html" lang="pt-BR" hreflang="pt-BR" aria-label="Português" aria-current="true">PT</a>
+<a href="../en/products/ls-licitante.html" lang="en" hreflang="en" aria-label="English">EN</a>
+</div>
+</div>
+</header>
+
+<main id="conteudo">
+<div class="int">
+<p class="trilho"><a href="../index.html#produtos">Produtos</a> / LS Licitante</p>
+<header class="prod-abre">
+<p class="rotulo">Fornecedor · <span class="estado mvp">MVP, acesso por convite</span></p>
+<h1>LS Licitante</h1>
+<p class="entrada">Licitações do seu ramo, com o motivo do aviso e o prazo para participar.</p>
+<dl class="prod-ficha">
+<div><dt>Público</dt><dd>Fornecedores do poder público</dd></div><div><dt>Status</dt><dd>MVP, acesso por convite</dd></div><div><dt>Código</dt><dd>Vitrine pública (MIT), núcleo privado</dd></div><div><dt>Base técnica</dt><dd>TypeScript, Node.js 22, PostgreSQL</dd></div>
+</dl>
+</header>
+
+<section class="bloco">
+<h2>O problema</h2>
+<div class="corpo"><p>As compras públicas brasileiras estão espalhadas em milhares de órgãos: prefeituras, estados, autarquias, universidades. Uma empresa que quer vender ao governo precisa vasculhar portais diferentes todos os dias.</p><p>Quem não tem equipe dedicada perde a oportunidade. Muitas vezes o motivo é simples: ninguém viu o edital a tempo.</p></div>
+</section>
+
+<section class="bloco">
+<h2>Para quem</h2>
+<ul class="lista-tinta"><li>Micro e pequenas empresas que vendem ou querem vender ao poder público.</li><li>Setores comerciais que acompanham editais sem equipe dedicada a isso.</li><li>O produto se chamava LS Busca. O repositório público mantém o nome ls-busca.</li></ul>
+</section>
+
+<section class="bloco">
+<h2>O que faz</h2>
+<div>
+<ul class="feitos"><li><h3>Busca</h3><p>Termos, frases entre aspas e exclusões, com filtros de UF, município, modalidade e valor.</p></li><li><h3>Alertas por ramo</h3><p>Aviso automático quando uma licitação nova combina com o que a empresa vende. O aviso traz o motivo.</p></li><li><h3>Nota de aderência</h3><p>De 0 a 100, em faixas alta, média e baixa, com os motivos explicados. Não é caixa-preta.</p></li><li><h3>Calendário de prazos</h3><p>Datas de abertura e encerramento de propostas em um só lugar.</p></li><li><h3>Contratos</h3><p>Acompanhamento de contratos firmados.</p></li></ul>
+<div class="decisoes"><h3>Regras de projeto que estão no código aberto</h3><ul class="lista-tinta"><li>Casa no começo da palavra: “cimento” encontra “cimentos” e não encontra “fornecimento”.</li><li>Licitação sem valor estimado não casa com filtro de faixa de valor. Não dá para afirmar que está na faixa.</li><li>O PNCP envia datas sem fuso. O sistema trata como horário de Brasília.</li><li>O cliente do PNCP espera de forma crescente e tenta de novo quando o portal limita a taxa de requisições.</li></ul></div>
+</div>
+</section>
+
+<section class="bloco largo">
+<h2>Como funciona</h2>
+<div class="diagrama"><svg class="dg-h" viewBox="0 0 1176 96" role="img" aria-label="Como funciona o LS Licitante: PNCP, Ingestão, Casamento e nota, Aviso com motivo, A empresa decide."><g class="dg-fonte"><rect class="dg-caixa" x="2" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="104" y="40" text-anchor="middle">PNCP</text><text class="dg-s" x="104" y="61" text-anchor="middle">API pública de consulta</text></g><path class="dg-seta" d="M211 48H232"/><path class="dg-ponta" d="M239 48l-9 -5v10z"/><g class="dg-auto"><rect class="dg-caixa" x="244" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="346" y="32" text-anchor="middle">Ingestão</text><text class="dg-s" x="346" y="53" text-anchor="middle">a cada 15 minutos</text><text class="dg-s" x="346" y="70" text-anchor="middle">normaliza e grava</text></g><path class="dg-seta" d="M453 48H474"/><path class="dg-ponta" d="M481 48l-9 -5v10z"/><g class="dg-auto"><rect class="dg-caixa" x="486" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="588" y="32" text-anchor="middle">Casamento e nota</text><text class="dg-s" x="588" y="53" text-anchor="middle">alerta contra licitação</text><text class="dg-s" x="588" y="70" text-anchor="middle">aderência de 0 a 100</text></g><path class="dg-seta" d="M695 48H716"/><path class="dg-ponta" d="M723 48l-9 -5v10z"/><g class="dg-saida"><rect class="dg-caixa" x="728" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="830" y="40" text-anchor="middle">Aviso com motivo</text><text class="dg-s" x="830" y="61" text-anchor="middle">e prazo para participar</text></g><path class="dg-seta" d="M937 48H958"/><path class="dg-ponta" d="M965 48l-9 -5v10z"/><g class="dg-humano"><rect class="dg-caixa" x="970" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="1072" y="40" text-anchor="middle">A empresa decide</text><text class="dg-s" x="1072" y="61" text-anchor="middle">participar ou não</text></g></svg><svg class="dg-v" viewBox="0 0 324 560" role="img" aria-label="Como funciona o LS Licitante: PNCP, Ingestão, Casamento e nota, Aviso com motivo, A empresa decide."><g class="dg-fonte"><rect class="dg-caixa" x="2" y="2" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="36" text-anchor="middle">PNCP</text><text class="dg-s" x="162" y="57" text-anchor="middle">API pública de consulta</text></g><path class="dg-seta" d="M162 91V108"/><path class="dg-ponta" d="M162 115l-5 -9h10z"/><g class="dg-auto"><rect class="dg-caixa" x="2" y="120" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="146" text-anchor="middle">Ingestão</text><text class="dg-s" x="162" y="167" text-anchor="middle">a cada 15 minutos</text><text class="dg-s" x="162" y="184" text-anchor="middle">normaliza e grava</text></g><path class="dg-seta" d="M162 209V226"/><path class="dg-ponta" d="M162 233l-5 -9h10z"/><g class="dg-auto"><rect class="dg-caixa" x="2" y="238" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="264" text-anchor="middle">Casamento e nota</text><text class="dg-s" x="162" y="285" text-anchor="middle">alerta contra licitação</text><text class="dg-s" x="162" y="302" text-anchor="middle">aderência de 0 a 100</text></g><path class="dg-seta" d="M162 327V344"/><path class="dg-ponta" d="M162 351l-5 -9h10z"/><g class="dg-saida"><rect class="dg-caixa" x="2" y="356" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="390" text-anchor="middle">Aviso com motivo</text><text class="dg-s" x="162" y="411" text-anchor="middle">e prazo para participar</text></g><path class="dg-seta" d="M162 445V462"/><path class="dg-ponta" d="M162 469l-5 -9h10z"/><g class="dg-humano"><rect class="dg-caixa" x="2" y="474" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="508" text-anchor="middle">A empresa decide</text><text class="dg-s" x="162" y="529" text-anchor="middle">participar ou não</text></g></svg><ul class="legenda"><li><i class="l-fonte"></i>Fonte pública</li><li><i class="l-auto"></i>Passo automático</li><li><i class="l-saida"></i>Prova ou entrega</li><li><i class="l-humano"></i>Decisão de uma pessoa</li></ul></div>
+</section>
+
+<section class="bloco">
+<h2>Segurança</h2>
+<ul class="lista-tinta"><li>O sistema só lê dado público, pela API de consulta do PNCP.</li><li>Casamento e nota de aderência são lógica pura, separada do banco. São testados sem rede e sem infraestrutura.</li><li>A vitrine pública não tem dependência de runtime.</li><li>Painel, ingestão agendada, banco e contas ficam no núcleo privado.</li></ul>
+</section>
+
+<section class="bloco">
+<h2>Status, sem enfeite</h2>
+<div class="balanco">
+<div class="pronto"><h3>Pronto hoje</h3><ul class="lista-tinta"><li>Busca, alertas por ramo, nota de aderência, calendário e contratos no MVP.</li><li>Vitrine pública com a lógica de casamento, a nota e o cliente do PNCP, com testes e CI.</li></ul></div>
+<div class="falta"><h3>Limites e o que falta</h3><ul class="lista-tinta"><li>O acesso ao produto é por convite.</li><li>A fonte é uma só: o PNCP.</li><li>Se o órgão enviar a data em outro fuso, o prazo exibido pode divergir em algumas horas.</li></ul></div>
+</div>
+</section>
+
+<section class="bloco">
+<h2>Acesso</h2>
+<div>
+<div class="acessos"><a class="botao cheio seta" href="../demo/ls-licitante/index.html">Abrir a demonstração</a><a class="botao fora" href="https://github.com/LEANDRO2025-OFICIAL/ls-busca" rel="noopener">Repositório no GitHub</a><a class="botao" href="mailto:lslicitacoes22@gmail.com?subject=LS%20Licitante">Falar sobre o LS Licitante</a></div>
+<p>A demonstração usa dados fictícios.</p>
+</div>
+</section>
+
+<nav class="outros-prod" aria-label="Outros produtos">
+<h2>Outros produtos</h2>
+<ul><li><a href="../produtos/fiscalize.html">Fiscalize</a></li><li><a href="../produtos/contratagov.html">ContrataGov</a></li><li><a href="../produtos/cestagov.html">CestaGov</a></li><li><a href="../produtos/jurisbusca.html">JurisBusca</a></li><li><a href="../produtos/gerador-14133.html">Gerador 14.133</a></li></ul>
+</nav>
+</div>
+</main>
+<footer class="rodape">
+<div class="int">
+<p>LS AGI Brasil · GovTech · Fundador: Leandro Santos</p>
+<p><a href="mailto:lslicitacoes22@gmail.com">lslicitacoes22@gmail.com</a> · <a href="https://github.com/LEANDRO2025-OFICIAL" rel="noopener">GitHub</a></p>
+<p>Esta página não usa cookies, rastreadores nem recursos externos.</p>
+</div>
+</footer>
+</body>
+</html>

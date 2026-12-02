@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>JurisBusca · LS AGI Brasil</title>
+<meta name="description" content="Case-law search with ruling reader and analysis scripts that forbid made-up precedents.">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="pt-BR" href="../../produtos/jurisbusca.html">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/marca.svg">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/hub.css">
+
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo">
+<div class="int">
+<a class="marca" href="../../en/index.html" aria-label="LS AGI Brasil, home page">
+<svg class="marca-elo" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="12" height="12" rx="2.5"/><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/></svg>
+<span>LS AGI Brasil</span><small>GovTech</small></a>
+<nav class="nav" aria-label="Sections"><ul><li><a href="../../en/index.html#products">Products</a></li><li><a href="../../en/index.html#open-source">Open source</a></li><li><a href="../../en/index.html#security">Security</a></li><li><a href="../../en/index.html#roadmap">Roadmap</a></li><li><a href="../../en/index.html#contact">Contact</a></li></ul></nav>
+<div class="idioma" role="group" aria-label="Language">
+<a href="../../produtos/jurisbusca.html" lang="pt-BR" hreflang="pt-BR" aria-label="Português">PT</a>
+<a href="../../en/products/jurisbusca.html" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a>
+</div>
+</div>
+</header>
+
+<main id="conteudo">
+<div class="int">
+<p class="trilho"><a href="../../en/index.html#products">Products</a> / JurisBusca</p>
+<header class="prod-abre">
+<p class="rotulo">Public attorneys and law firms · <span class="estado dev">In development, open source</span></p>
+<h1>JurisBusca</h1>
+<p class="entrada">Case-law research for law firms and public attorneys' offices.</p>
+<dl class="prod-ficha">
+<div><dt>Audience</dt><dd>Public attorneys and law firms</dd></div><div><dt>Status</dt><dd>In development</dd></div><div><dt>Code</dt><dd>Open, MIT licence</dd></div><div><dt>Stack</dt><dd>Python, FastAPI, SQLite FTS5</dd></div>
+</dl>
+</header>
+
+<section class="bloco">
+<h2>The problem</h2>
+<div class="corpo"><p>Whoever drafts a brief or a legal opinion needs to find the right ruling and read long decisions. It is slow work.</p><p>AI assistants speed up reading but carry a known risk: citing a case, precedent or theme that does not exist. JurisBusca organises the research and builds the AI request with rules against that.</p></div>
+</section>
+
+<section class="bloco">
+<h2>Who it is for</h2>
+<ul class="lista-tinta"><li>Public attorneys' offices.</li><li>Law firms and solo practitioners.</li></ul>
+</section>
+
+<section class="bloco">
+<h2>What it does</h2>
+<div>
+<ul class="feitos"><li><h3>Full text</h3><p>Search across ruling summaries, with the term highlighted and filters by court and area.</p></li><li><h3>Ruling panel</h3><p>Opened alongside, split into summary, report, vote and holding.</p></li><li><h3>PDF reader</h3><p>Extracts court, number, rapporteur, date and sections from a ruling in PDF.</p></li><li><h3>Eight analysis scripts</h3><p>They build the request for whichever AI assistant the user prefers. Those about precedents order the AI not to invent case numbers, precedents or themes.</p></li><li><h3>History and export</h3><p>History and saved rulings kept in the browser. Export to CSV and JSON.</p></li><li><h3>DataJud</h3><p>Queries to the public API of the National Council of Justice, with the user's own key.</p></li></ul>
+
+</div>
+</section>
+
+<section class="bloco largo">
+<h2>How it works</h2>
+<div class="diagrama"><svg class="dg-h" viewBox="0 0 1176 96" role="img" aria-label="How it works: JurisBusca: Rulings, Index, Search and reading, Analysis script, The lawyer checks."><g class="dg-fonte"><rect class="dg-caixa" x="2" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="104" y="40" text-anchor="middle">Rulings</text><text class="dg-s" x="104" y="61" text-anchor="middle">local base, DataJud (CNJ)</text></g><path class="dg-seta" d="M211 48H232"/><path class="dg-ponta" d="M239 48l-9 -5v10z"/><g class="dg-auto"><rect class="dg-caixa" x="244" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="346" y="32" text-anchor="middle">Index</text><text class="dg-s" x="346" y="53" text-anchor="middle">full text</text><text class="dg-s" x="346" y="70" text-anchor="middle">SQLite FTS5</text></g><path class="dg-seta" d="M453 48H474"/><path class="dg-ponta" d="M481 48l-9 -5v10z"/><g class="dg-auto"><rect class="dg-caixa" x="486" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="588" y="32" text-anchor="middle">Search and reading</text><text class="dg-s" x="588" y="53" text-anchor="middle">summary, report,</text><text class="dg-s" x="588" y="70" text-anchor="middle">vote and holding</text></g><path class="dg-seta" d="M695 48H716"/><path class="dg-ponta" d="M723 48l-9 -5v10z"/><g class="dg-auto"><rect class="dg-caixa" x="728" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="830" y="40" text-anchor="middle">Analysis script</text><text class="dg-s" x="830" y="61" text-anchor="middle">builds the AI request</text></g><path class="dg-seta" d="M937 48H958"/><path class="dg-ponta" d="M965 48l-9 -5v10z"/><g class="dg-humano"><rect class="dg-caixa" x="970" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="1072" y="32" text-anchor="middle">The lawyer checks</text><text class="dg-s" x="1072" y="53" text-anchor="middle">what lacks proof is</text><text class="dg-s" x="1072" y="70" text-anchor="middle">flagged “to verify”</text></g></svg><svg class="dg-v" viewBox="0 0 324 560" role="img" aria-label="How it works: JurisBusca: Rulings, Index, Search and reading, Analysis script, The lawyer checks."><g class="dg-fonte"><rect class="dg-caixa" x="2" y="2" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="36" text-anchor="middle">Rulings</text><text class="dg-s" x="162" y="57" text-anchor="middle">local base, DataJud (CNJ)</text></g><path class="dg-seta" d="M162 91V108"/><path class="dg-ponta" d="M162 115l-5 -9h10z"/><g class="dg-auto"><rect class="dg-caixa" x="2" y="120" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="146" text-anchor="middle">Index</text><text class="dg-s" x="162" y="167" text-anchor="middle">full text</text><text class="dg-s" x="162" y="184" text-anchor="middle">SQLite FTS5</text></g><path class="dg-seta" d="M162 209V226"/><path class="dg-ponta" d="M162 233l-5 -9h10z"/><g class="dg-auto"><rect class="dg-caixa" x="2" y="238" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="264" text-anchor="middle">Search and reading</text><text class="dg-s" x="162" y="285" text-anchor="middle">summary, report,</text><text class="dg-s" x="162" y="302" text-anchor="middle">vote and holding</text></g><path class="dg-seta" d="M162 327V344"/><path class="dg-ponta" d="M162 351l-5 -9h10z"/><g class="dg-auto"><rect class="dg-caixa" x="2" y="356" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="390" text-anchor="middle">Analysis script</text><text class="dg-s" x="162" y="411" text-anchor="middle">builds the AI request</text></g><path class="dg-seta" d="M162 445V462"/><path class="dg-ponta" d="M162 469l-5 -9h10z"/><g class="dg-humano"><rect class="dg-caixa" x="2" y="474" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="500" text-anchor="middle">The lawyer checks</text><text class="dg-s" x="162" y="521" text-anchor="middle">what lacks proof is</text><text class="dg-s" x="162" y="538" text-anchor="middle">flagged “to verify”</text></g></svg><ul class="legenda"><li><i class="l-fonte"></i>Public source</li><li><i class="l-auto"></i>Automated step</li><li><i class="l-humano"></i>A person decides</li></ul></div>
+</section>
+
+<section class="bloco largo">
+<h2>Screens</h2>
+<p>Screenshots of the running system, with demo data.</p>
+<div class="telas"><figure class="tela"><img src="../../assets/img/jurisbusca-busca.webp" width="2000" height="1264" loading="lazy" alt="Search with the term highlighted. The fictitious-data warning is shown on the screen itself."><figcaption>Search with the term highlighted. The fictitious-data warning is shown on the screen itself.</figcaption></figure><figure class="tela"><img src="../../assets/img/jurisbusca-detalhe.webp" width="2000" height="1264" loading="lazy" alt="Ruling opened in a panel, split by section."><figcaption>Ruling opened in a panel, split by section.</figcaption></figure><figure class="tela"><img src="../../assets/img/jurisbusca-roteiros.webp" width="2000" height="1264" loading="lazy" alt="Analysis scripts."><figcaption>Analysis scripts.</figcaption></figure></div>
+</section>
+
+<section class="bloco">
+<h2>Security</h2>
+<ul class="lista-tinta"><li>No pasted text or uploaded PDF is forwarded to an external AI service.</li><li>Per-IP rate limiting and size limits for text and files.</li><li>Content security policy and escaping of all displayed text.</li><li>Generic error messages and a non-root container.</li></ul>
+</section>
+
+<section class="bloco">
+<h2>Status, no gloss</h2>
+<div class="balanco">
+<div class="pronto"><h3>Ready today</h3><ul class="lista-tinta"><li>Full-text search, ruling panel, PDF reader and scripts.</li><li>Query integration with DataJud.</li><li>Tests with pytest. Runs locally or with Docker.</li></ul></div>
+<div class="falta"><h3>Limits and what is missing</h3><ul class="lista-tinta"><li>The base shipped with the repository has 24 fictitious rulings, flagged as such in the interface. Number, rapporteur and summary do not match real decisions.</li><li>Loading official rulings is in progress.</li><li>Semantic search is in progress.</li></ul></div>
+</div>
+</section>
+
+<section class="bloco">
+<h2>Access</h2>
+<div>
+<div class="acessos"><a class="botao fora" href="https://github.com/LEANDRO2025-OFICIAL/jurisbusca" rel="noopener">Repository on GitHub</a><a class="botao" href="mailto:lslicitacoes22@gmail.com?subject=JurisBusca">Talk about JurisBusca</a></div>
+
+</div>
+</section>
+
+<nav class="outros-prod" aria-label="Other products">
+<h2>Other products</h2>
+<ul><li><a href="../../en/products/ls-licitante.html">LS Licitante</a></li><li><a href="../../en/products/fiscalize.html">Fiscalize</a></li><li><a href="../../en/products/contratagov.html">ContrataGov</a></li><li><a href="../../en/products/cestagov.html">CestaGov</a></li><li><a href="../../en/products/gerador-14133.html">Gerador 14.133</a></li></ul>
+</nav>
+</div>
+</main>
+<footer class="rodape">
+<div class="int">
+<p>LS AGI Brasil · GovTech · Founder: Leandro Santos</p>
+<p><a href="mailto:lslicitacoes22@gmail.com">lslicitacoes22@gmail.com</a> · <a href="https://github.com/LEANDRO2025-OFICIAL" rel="noopener">GitHub</a></p>
+<p>This page uses no cookies, no trackers and no external resources.</p>
+</div>
+</footer>
+</body>
+</html>
