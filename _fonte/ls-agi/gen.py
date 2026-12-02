@@ -285,8 +285,8 @@ P = [
               ("Gestores públicos que precisam padronizar os documentos do órgão.", "Public managers who need to standardise their body's documents."),
               ("Empresas licitantes, para respostas e recursos.", "Bidding companies, for replies and appeals.")],
         feitos=[(("Nove tipos de documento", "Nine document types"), ("DFD, ETP, TR, edital, minuta de contrato, minuta de ata de registro, sugestão de parecer, resposta de impugnação e análise de recurso.", "DFD, ETP, TR, tender notice, draft contract, draft price-registration minutes, suggested opinion, reply to challenge and appeal analysis.")),
-                (("Tribunal de Contas aplicável", "Applicable Court of Accounts"), ("Identifica se o órgão responde a TCM, TCE ou TCU.", "Identifies whether the body answers to a municipal, state or federal Court of Accounts.")),
-                (("Análise crítica", "Critical analysis"), ("Revisão no padrão do Tribunal de Contas, apontando irregularidades típicas.", "A review in the style of the Court of Accounts, pointing out typical irregularities.")),
+                (("Tribunal de Contas aplicável", "Applicable Court of Accounts"), ("Indica o Tribunal de Contas provável pela esfera e pela UF informadas, para o usuário confirmar.", "Suggests the likely Court of Accounts from the government level and state entered, for the user to confirm.")),
+                (("Análise crítica", "Critical analysis"), ("Lista de pontos que os Tribunais de Contas costumam apontar. Apoia a revisão humana e não substitui parecer jurídico.", "A checklist of issues Courts of Accounts often flag. It supports human review and does not replace a legal opinion.")),
                 (("Entrada pequena", "Small input"), ("Um JSON com órgão, objeto, modalidade, valor, prazo e número do processo.", "One JSON with body, object, modality, value, deadline and case number.")),
                 (("Python puro", "Pure Python"), ("Python 3.10 ou superior, sem dependência externa de runtime. Testado com pytest.", "Python 3.10 or later, no external runtime dependencies. Tested with pytest."))],
         passos=[("humano", ("Dados do processo", "Case data"), ("um arquivo JSON", "one JSON file")),
@@ -461,8 +461,8 @@ def hub(lang):
 <div>
 <p class="rotulo">{L('O problema', 'The problem')}</p>
 <h2>{L('A lei mudou. A rotina do setor de compras, não.', 'The law changed. The purchasing office routine did not.')}</h2>
-<p class="entrada">{L('O Brasil tem 5.570 municípios. Com a Lei 14.133/2021, todos precisam planejar, pesquisar preços, licitar e fiscalizar contratos pelo mesmo rito, com mais documentos e mais controles do que antes. Muitos têm equipe pequena e nenhum sistema próprio para isso.',
- 'Brazil has 5,570 municipalities. Under Law 14.133/2021, all of them must plan, research prices, run tenders and oversee contracts by the same procedure, with more documents and more controls than before. Many have a small team and no system of their own for it.')}</p>
+<p class="entrada">{L('O Brasil tem 5.570 municípios (IBGE). Com a Lei 14.133/2021, todos os entes passam a planejar, pesquisar preços, licitar e fiscalizar contratos pelo mesmo rito, com mais documentos e mais controles do que antes. Muitos têm equipe pequena e nenhum sistema próprio para isso.',
+ 'Brazil has 5,570 municipalities (IBGE). Under Law 14.133/2021, every level of government now has to plan, research prices, run tenders and oversee contracts by the same procedure, with more documents and more controls than before. Many have a small team and no system of their own for it.')}</p>
 </div>
 <ul class="sintomas">
 {''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in sint)}
@@ -535,8 +535,8 @@ def hub(lang):
          L("Pesquisa de jurisprudência. Busca de texto completo, leitura de acórdão em PDF e camada de segurança própria. Testes com pytest.",
            "Case-law research. Full-text search, PDF ruling reader and its own security layer. Tests with pytest.")),
         ("licitacao-14133", ["Python 3.10+", L("sem dependência de runtime", "no runtime dependencies")],
-         L("Gerador 14.133. Nove tipos de documento do processo licitatório e análise crítica no padrão do Tribunal de Contas aplicável. Testes com pytest.",
-           "Gerador 14.133. Nine document types of the tender process and a critical analysis in the style of the applicable Court of Accounts. Tests with pytest.")),
+         L("Gerador 14.133. Nove tipos de documento do processo licitatório e lista de pontos que os Tribunais de Contas costumam apontar. Testes com pytest.",
+           "Gerador 14.133. Nine document types of the tender process and a checklist of issues Courts of Accounts often flag. Tests with pytest.")),
     ]
     cards = "".join(f"""<li class="repo">
 <h3><span>LEANDRO2025-OFICIAL/</span> {n}</h3>
