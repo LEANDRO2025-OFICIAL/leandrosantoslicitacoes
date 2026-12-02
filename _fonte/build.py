@@ -64,6 +64,7 @@ def header(root, current=''):
       {a('index.html#trajetoria', 'Trajetória', 'trajetoria')}
       {a('checklist-etp.html', 'Checklist do ETP', 'checklist')}
       {a('index.html#faq', 'Dúvidas', 'faq')}
+      {a('ls-agi/index.html', 'Softwares', 'softwares')}
     </ul>
     <a class="btn" href="{root}index.html#contato">Solicitar diagnóstico</a>
   </div>

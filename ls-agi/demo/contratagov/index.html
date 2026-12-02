@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="description" content="Demonstração navegável do ContrataGov: Plano de Contratações Anual com risco de inexecução, alertas, convênios e trilha de auditoria. Dados fictícios.">
+<title>ContrataGov · Demonstração</title>
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<p class="ficticio" role="note">Demonstração com dados fictícios · Demo with fictitious data</p>
+<header class="topo">
+  <div class="int topo-int">
+    <div class="marca">
+      <span class="marca-nome">ContrataGov</span>
+      <span class="marca-sub">Prefeitura de Vale Verde/XX · Plano anual em execução</span>
+    </div>
+    <nav class="topo-links" aria-label="Site">
+      <a href="../../produtos/contratagov.html">Sobre o produto</a>
+      <a href="../../index.html">LS AGI Brasil</a>
+    </nav>
+  </div>
+  <nav class="abas" aria-label="Telas da demonstração">
+    <div class="int abas-int">
+      <a href="#/pca" data-rota="pca">PCA</a>
+      <a href="#/risco" data-rota="risco">Risco</a>
+      <a href="#/alertas" data-rota="alertas">Alertas</a>
+      <a href="#/convenios" data-rota="convenios">Convênios</a>
+      <a href="#/auditoria" data-rota="auditoria">Auditoria</a>
+    </div>
+  </nav>
+</header>
+<main id="conteudo" class="int" tabindex="-1">
+  <noscript><p class="aviso">Esta demonstração precisa de JavaScript. Nenhum dado sai do seu navegador.</p></noscript>
+</main>
+<p id="vivo" class="so-leitor" aria-live="polite"></p>
+<dialog id="dlg" aria-labelledby="dlg-titulo">
+  <h2 id="dlg-titulo">Confirmar protocolo</h2>
+  <p id="dlg-texto"></p>
+  <div class="dlg-acoes">
+    <button type="button" class="btn btn-sec" id="dlg-cancelar">Voltar</button>
+    <button type="button" class="btn" id="dlg-confirmar">Confirmar protocolo</button>
+  </div>
+</dialog>
+<footer class="rodape">
+  <div class="int">
+    <p>Protótipo em desenvolvimento da LS AGI Brasil. Nada é enviado ou gravado: os dados vivem só nesta aba e voltam ao início ao recarregar.</p>
+    <p>As datas acompanham o dia de hoje (<strong id="ref-data"></strong>) para a simulação ficar sempre no meio do ciclo. No produto, o ciclo é o exercício financeiro do órgão. Contato: <a href="mailto:lslicitacoes22@gmail.com">lslicitacoes22@gmail.com</a></p>
+  </div>
+</footer>
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

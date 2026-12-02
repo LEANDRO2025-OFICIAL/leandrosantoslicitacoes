@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="description" content="Demonstração navegável do CestaGov: pesquisa de preços de referência para órgãos públicos, conforme o art. 23 da Lei 14.133/2021. Dados fictícios, sem cadastro.">
+<title>CestaGov · Demonstração</title>
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<p class="ficticio">Demonstração com dados fictícios · Demo with fictitious data</p>
+
+<header class="topo">
+  <div class="int topo-linha">
+    <a class="marca" href="#/pesquisa" aria-label="CestaGov, ir para a nova pesquisa">
+      <span class="marca-selo" aria-hidden="true">C</span>
+      <span class="marca-texto"><strong>CestaGov</strong><small>Prefeitura de Vale Verde/XX · Setor de Compras</small></span>
+    </a>
+    <p class="topo-resumo" id="topo-resumo" aria-live="polite"></p>
+  </div>
+  <nav class="menu" aria-label="Etapas da pesquisa de preços">
+    <div class="int menu-lista">
+      <a href="#/pesquisa" data-rota="pesquisa"><span class="passo" aria-hidden="true">1</span> Nova pesquisa</a>
+      <a href="#/coleta" data-rota="coleta"><span class="passo" aria-hidden="true">2</span> Coleta</a>
+      <a href="#/analise" data-rota="analise"><span class="passo" aria-hidden="true">3</span> Análise</a>
+      <a href="#/relatorio" data-rota="relatorio"><span class="passo" aria-hidden="true">4</span> Relatório</a>
+    </div>
+  </nav>
+</header>
+
+<div class="int" id="aviso" role="status" aria-live="polite"></div>
+
+<main class="int" id="conteudo" tabindex="-1">
+  <p class="carregando">Preparando a demonstração…</p>
+  <noscript><p class="vazio">Esta demonstração precisa de JavaScript. Nada é enviado: tudo roda no seu navegador.</p></noscript>
+</main>
+
+<footer class="rodape">
+  <div class="int rodape-linha">
+    <p>CestaGov é um produto da LS AGI Brasil (GovTech), em desenvolvimento. Esta tela é um protótipo: os preços são inventados e nada sai do seu navegador.</p>
+    <p class="rodape-links">
+      <a href="../../index.html">LS AGI Brasil</a>
+      <a href="../../produtos/cestagov.html">Sobre o CestaGov</a>
+      <a href="mailto:lslicitacoes22@gmail.com">lslicitacoes22@gmail.com</a>
+      <button type="button" class="botao-link" data-acao="reiniciar">Reiniciar demo</button>
+    </p>
+  </div>
+</footer>
+
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

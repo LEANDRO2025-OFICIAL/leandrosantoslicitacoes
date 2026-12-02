@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>LS Licitante · LS AGI Brasil</title>
+<meta name="description" content="Finds open tenders on Brazil&#x27;s PNCP portal that match a company&#x27;s line of business and warns in time to bid.">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="pt-BR" href="../../produtos/ls-licitante.html">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/marca.svg">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/hub.css">
+
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo">
+<div class="int">
+<a class="marca" href="../../en/index.html" aria-label="LS AGI Brasil, home page">
+<svg class="marca-elo" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="12" height="12" rx="2.5"/><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/></svg>
+<span>LS AGI Brasil</span><small>GovTech</small></a>
+<nav class="nav" aria-label="Sections"><ul><li><a href="../../en/index.html#products">Products</a></li><li><a href="../../en/index.html#open-source">Open source</a></li><li><a href="../../en/index.html#security">Security</a></li><li><a href="../../en/index.html#roadmap">Roadmap</a></li><li><a href="../../en/index.html#contact">Contact</a></li></ul></nav>
+<div class="idioma" role="group" aria-label="Language">
+<a href="../../produtos/ls-licitante.html" lang="pt-BR" hreflang="pt-BR" aria-label="Português">PT</a>
+<a href="../../en/products/ls-licitante.html" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a>
+</div>
+</div>
+</header>
+
+<main id="conteudo">
+<div class="int">
+<p class="trilho"><a href="../../en/index.html#products">Products</a> / LS Licitante</p>
+<header class="prod-abre">
+<p class="rotulo">Supplier · <span class="estado mvp">MVP, invite-only access</span></p>
+<h1>LS Licitante</h1>
+<p class="entrada">Tenders in your line of business, with the reason for the alert and the deadline to bid.</p>
+<dl class="prod-ficha">
+<div><dt>Audience</dt><dd>Suppliers to the public sector</dd></div><div><dt>Status</dt><dd>MVP, invite-only access</dd></div><div><dt>Code</dt><dd>Public showcase (MIT), private core</dd></div><div><dt>Stack</dt><dd>TypeScript, Node.js 22, PostgreSQL</dd></div>
+</dl>
+</header>
+
+<section class="bloco">
+<h2>The problem</h2>
+<div class="corpo"><p>Brazilian public purchasing is scattered across thousands of public bodies: city halls, states, agencies, universities. A company that wants to sell to the government has to check different portals every day.</p><p>Companies without a dedicated team miss the opportunity. Often the reason is simple: nobody saw the notice in time.</p></div>
+</section>
+
+<section class="bloco">
+<h2>Who it is for</h2>
+<ul class="lista-tinta"><li>Micro and small businesses that sell, or want to sell, to the public sector.</li><li>Sales teams that follow tender notices without dedicated staff.</li><li>The product used to be called LS Busca. The public repository keeps the name ls-busca.</li></ul>
+</section>
+
+<section class="bloco">
+<h2>What it does</h2>
+<div>
+<ul class="feitos"><li><h3>Search</h3><p>Terms, quoted phrases and exclusions, with filters for state, city, procurement modality and value.</p></li><li><h3>Alerts by line of business</h3><p>Automatic notice when a new tender matches what the company sells. The notice carries the reason.</p></li><li><h3>Fit score</h3><p>From 0 to 100, in high, medium and low bands, with the reasons explained. Not a black box.</p></li><li><h3>Deadline calendar</h3><p>Opening and closing dates for proposals in one place.</p></li><li><h3>Contracts</h3><p>Tracking of signed contracts.</p></li></ul>
+<div class="decisoes"><h3>Design rules found in the open code</h3><ul class="lista-tinta"><li>Matches at the start of a word: “cimento” finds “cimentos” but not “fornecimento”.</li><li>A tender with no estimated value never matches a value-range filter. There is no basis to claim it is in range.</li><li>PNCP sends dates without a time zone. The system treats them as Brasília time.</li><li>The PNCP client backs off and retries when the portal rate-limits requests.</li></ul></div>
+</div>
+</section>
+
+<section class="bloco largo">
+<h2>How it works</h2>
+<div class="diagrama"><svg class="dg-h" viewBox="0 0 1176 96" role="img" aria-label="How it works: LS Licitante: PNCP, Ingestion, Matching and score, Notice with reason, The company decides."><g class="dg-fonte"><rect class="dg-caixa" x="2" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="104" y="40" text-anchor="middle">PNCP</text><text class="dg-s" x="104" y="61" text-anchor="middle">public query API</text></g><path class="dg-seta" d="M211 48H232"/><path class="dg-ponta" d="M239 48l-9 -5v10z"/><g class="dg-auto"><rect class="dg-caixa" x="244" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="346" y="32" text-anchor="middle">Ingestion</text><text class="dg-s" x="346" y="53" text-anchor="middle">every 15 minutes</text><text class="dg-s" x="346" y="70" text-anchor="middle">normalises and stores</text></g><path class="dg-seta" d="M453 48H474"/><path class="dg-ponta" d="M481 48l-9 -5v10z"/><g class="dg-auto"><rect class="dg-caixa" x="486" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="588" y="32" text-anchor="middle">Matching and score</text><text class="dg-s" x="588" y="53" text-anchor="middle">alert against tender</text><text class="dg-s" x="588" y="70" text-anchor="middle">fit from 0 to 100</text></g><path class="dg-seta" d="M695 48H716"/><path class="dg-ponta" d="M723 48l-9 -5v10z"/><g class="dg-saida"><rect class="dg-caixa" x="728" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="830" y="40" text-anchor="middle">Notice with reason</text><text class="dg-s" x="830" y="61" text-anchor="middle">and the deadline to bid</text></g><path class="dg-seta" d="M937 48H958"/><path class="dg-ponta" d="M965 48l-9 -5v10z"/><g class="dg-humano"><rect class="dg-caixa" x="970" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="1072" y="40" text-anchor="middle">The company decides</text><text class="dg-s" x="1072" y="61" text-anchor="middle">to bid or not</text></g></svg><svg class="dg-v" viewBox="0 0 324 560" role="img" aria-label="How it works: LS Licitante: PNCP, Ingestion, Matching and score, Notice with reason, The company decides."><g class="dg-fonte"><rect class="dg-caixa" x="2" y="2" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="36" text-anchor="middle">PNCP</text><text class="dg-s" x="162" y="57" text-anchor="middle">public query API</text></g><path class="dg-seta" d="M162 91V108"/><path class="dg-ponta" d="M162 115l-5 -9h10z"/><g class="dg-auto"><rect class="dg-caixa" x="2" y="120" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="146" text-anchor="middle">Ingestion</text><text class="dg-s" x="162" y="167" text-anchor="middle">every 15 minutes</text><text class="dg-s" x="162" y="184" text-anchor="middle">normalises and stores</text></g><path class="dg-seta" d="M162 209V226"/><path class="dg-ponta" d="M162 233l-5 -9h10z"/><g class="dg-auto"><rect class="dg-caixa" x="2" y="238" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="264" text-anchor="middle">Matching and score</text><text class="dg-s" x="162" y="285" text-anchor="middle">alert against tender</text><text class="dg-s" x="162" y="302" text-anchor="middle">fit from 0 to 100</text></g><path class="dg-seta" d="M162 327V344"/><path class="dg-ponta" d="M162 351l-5 -9h10z"/><g class="dg-saida"><rect class="dg-caixa" x="2" y="356" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="390" text-anchor="middle">Notice with reason</text><text class="dg-s" x="162" y="411" text-anchor="middle">and the deadline to bid</text></g><path class="dg-seta" d="M162 445V462"/><path class="dg-ponta" d="M162 469l-5 -9h10z"/><g class="dg-humano"><rect class="dg-caixa" x="2" y="474" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="508" text-anchor="middle">The company decides</text><text class="dg-s" x="162" y="529" text-anchor="middle">to bid or not</text></g></svg><ul class="legenda"><li><i class="l-fonte"></i>Public source</li><li><i class="l-auto"></i>Automated step</li><li><i class="l-saida"></i>Proof or deliverable</li><li><i class="l-humano"></i>A person decides</li></ul></div>
+</section>
+
+<section class="bloco">
+<h2>Security</h2>
+<ul class="lista-tinta"><li>The system only reads public data, through the PNCP query API.</li><li>Matching and fit score are pure logic, separate from the database. They are tested with no network and no infrastructure.</li><li>The public showcase has no runtime dependencies.</li><li>Dashboard, scheduled ingestion, database and accounts stay in the private core.</li></ul>
+</section>
+
+<section class="bloco">
+<h2>Status, no gloss</h2>
+<div class="balanco">
+<div class="pronto"><h3>Ready today</h3><ul class="lista-tinta"><li>Search, alerts, fit score, calendar and contracts in the MVP.</li><li>Public showcase with the matching logic, the score and the PNCP client, with tests and CI.</li></ul></div>
+<div class="falta"><h3>Limits and what is missing</h3><ul class="lista-tinta"><li>Access to the product is by invitation.</li><li>There is a single source: PNCP.</li><li>If a public body sends a date in another time zone, the displayed deadline may be off by a few hours.</li></ul></div>
+</div>
+</section>
+
+<section class="bloco">
+<h2>Access</h2>
+<div>
+<div class="acessos"><a class="botao cheio seta" href="../../demo/ls-licitante/index.html">Open the demo</a><a class="botao fora" href="https://github.com/LEANDRO2025-OFICIAL/ls-busca" rel="noopener">Repository on GitHub</a><a class="botao" href="mailto:lslicitacoes22@gmail.com?subject=LS%20Licitante">Talk about LS Licitante</a></div>
+<p>The demo uses fictitious data.</p>
+</div>
+</section>
+
+<nav class="outros-prod" aria-label="Other products">
+<h2>Other products</h2>
+<ul><li><a href="../../en/products/fiscalize.html">Fiscalize</a></li><li><a href="../../en/products/contratagov.html">ContrataGov</a></li><li><a href="../../en/products/cestagov.html">CestaGov</a></li><li><a href="../../en/products/jurisbusca.html">JurisBusca</a></li><li><a href="../../en/products/gerador-14133.html">Gerador 14.133</a></li></ul>
+</nav>
+</div>
+</main>
+<footer class="rodape">
+<div class="int">
+<p>LS AGI Brasil · GovTech · Founder: Leandro Santos</p>
+<p><a href="mailto:lslicitacoes22@gmail.com">lslicitacoes22@gmail.com</a> · <a href="https://github.com/LEANDRO2025-OFICIAL" rel="noopener">GitHub</a></p>
+<p>This page uses no cookies, no trackers and no external resources.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,32 @@
+/* LS AGI Brasil: tokens compartilhados (hub e demos). Sem recurso externo. */
+@font-face { font-family: "Serifa"; src: url("fontes/serifa-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Plex"; src: url("fontes/plex-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex"; src: url("fontes/plex-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Plex"; src: url("fontes/plex-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+:root {
+  --fundo: #f6f5f2; --papel: #ffffff; --tinta: #1b1d22; --suave: #565b66; --fraco: #8a8f99;
+  --linha: #e3e0d9; --azul: #1e3a7b; --azul-escuro: #0f1c2e; --azul-suave: #e8edf7;
+  --verde: #1f6f4a; --verde-suave: #e5f2ea; --alerta: #a4461a; --alerta-suave: #fbeee6;
+  --perigo: #9b1c1c; --perigo-suave: #fbe9e9; --realce: #f3e3b5;
+  --serifa: "Serifa", Georgia, serif; --sans: "Plex", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --raio: 10px; --sombra: 0 1px 2px rgba(15,28,46,.06), 0 8px 24px rgba(15,28,46,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #0e1420; --papel: #151d2c; --tinta: #e8eaef; --suave: #a9b0bd; --fraco: #7d8594;
+    --linha: #263247; --azul: #8fb0f0; --azul-escuro: #070b12; --azul-suave: #1a2740;
+    --verde: #6cc79a; --verde-suave: #13291f; --alerta: #f0a070; --alerta-suave: #2e1c12;
+    --perigo: #f08a8a; --perigo-suave: #2e1414; --realce: #4a3d17;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: var(--sans); color: var(--tinta); background: var(--fundo); line-height: 1.6; font-size: 16px; -webkit-font-smoothing: antialiased; }
+a { color: var(--azul); }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--serifa); font-weight: 600; letter-spacing: -.015em; line-height: 1.15; }
+.int { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 720px) { .int { padding: 0 24px; } }
+.ficticio { background: var(--alerta-suave); color: var(--alerta); font-size: 14px; padding: 8px 16px; text-align: center; }
