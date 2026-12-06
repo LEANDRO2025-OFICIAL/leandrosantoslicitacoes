@@ -368,5 +368,25 @@
   "valor": "R$ 27.295.020,01",
   "valor_num": 27295020.01,
   "atuacao": "Agente de contratação/pregoeiro designado (Res. 013/2026); TR não incluído no PDF"
+ },
+ {
+  "orgao": "Consórcio Central MS",
+  "ano": "2024",
+  "doc": "Pregão Eletrônico nº 003/2024 (minuta)",
+  "modalidade": "Pregão eletrônico",
+  "objeto": "Locação de 01 pá carregadeira para a usina de asfalto do Consórcio Central MS",
+  "valor": "R$ 295.599,96",
+  "valor_num": 295599.96,
+  "atuacao": "Agente de contratação/pregoeiro designado no edital"
+ },
+ {
+  "orgao": "Consórcio Central MS",
+  "ano": "2025",
+  "doc": "Pregão Eletrônico nº 01/2025",
+  "modalidade": "Pregão eletrônico",
+  "objeto": "Aquisição de vibroacabadora para aplicação, nivelamento e compactação de asfalto",
+  "valor": "R$ 2.035.000,00",
+  "valor_num": 2035000.0,
+  "atuacao": "Agente de contratação da fase externa (Portaria 70/2024)"
  }
 ]

@@ -411,11 +411,12 @@ def processos():
         resumo += f'<tr><td>{nome}</td><td class="v">{len(ps)}</td><td class="v">{brl(sum(p["valor_num"] or 0 for p in ps))}</td></tr>'
     total = sum(p['valor_num'] or 0 for p in PROC)
     blocos = ''
-    for org in ['Campo Grande/MS', 'Antônio João/MS', 'Consórcio Sul Fronteira']:
+    for org in ['Campo Grande/MS', 'Consórcio Central MS', 'Antônio João/MS', 'Consórcio Sul Fronteira']:
         ps = [p for p in PROC if p['orgao'] == org]
         titulo = {'Campo Grande/MS': 'Prefeitura Municipal de Campo Grande/MS',
                   'Antônio João/MS': 'Prefeitura Municipal de Antônio João/MS',
-                  'Consórcio Sul Fronteira': 'Consórcio Intermunicipal Sul Fronteira (MS)'}[org]
+                  'Consórcio Sul Fronteira': 'Consórcio Intermunicipal Sul Fronteira (MS)',
+                  'Consórcio Central MS': 'Consórcio Intermunicipal Central MS'}[org]
         linhas = ''.join(
             f'<tr><td>{p["ano"]}</td><td>{esc(p["doc"])}</td><td>{esc(p["modalidade"])}</td><td>{esc(p["objeto"])}</td>'
             f'<td class="v">{esc(p["valor"])}</td><td>{esc(p["atuacao"])}</td></tr>' for p in ps)
@@ -436,7 +437,7 @@ def processos():
   <p class="crumbs"><a href="index.html">Início</a> / Acervo de processos</p>
   <div class="page-hero">
     <h1>Acervo de processos documentados</h1>
-    <p class="lead">{len(PROC)} processos de contratação de três entes públicos de Mato Grosso do Sul, entre 2024 e 2026, em que a participação técnica de Leandro Santos da Silva consta do próprio documento: autoria de estudo técnico preliminar e termo de referência, elaboração de edital, justificativa de inversão de fases ou designação como agente de contratação.</p>
+    <p class="lead">{len(PROC)} processos de contratação de quatro entes públicos de Mato Grosso do Sul, entre 2024 e 2026, em que a participação técnica de Leandro Santos da Silva consta do próprio documento: autoria de estudo técnico preliminar e termo de referência, elaboração de edital, justificativa de inversão de fases ou designação como agente de contratação.</p>
     {drive}
   </div>
 </div>
