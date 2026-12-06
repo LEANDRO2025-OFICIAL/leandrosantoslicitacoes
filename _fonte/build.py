@@ -403,7 +403,7 @@ def esc(s):
 
 def processos():
     r = ''
-    papeis = [('Elaboração do ETP e/ou TR', 'Elaborou'), ('Subscrição do edital', 'Subscreveu'),
+    papeis = [('Elaboração do ETP e/ou TR', 'Elaborou ETP'), ('Elaboração do TR', 'Elaborou o TR'), ('Elaboração do edital', 'Elaborou o edital'), ('Elaboração de minuta de edital', 'Elaborou a minuta'),
               ('Justificativa de inversão de fases', 'Assinou a justificativa'), ('Agente de contratação/pregoeiro', 'Agente')]
     resumo = ''
     for nome, chave in papeis:
@@ -436,7 +436,7 @@ def processos():
   <p class="crumbs"><a href="index.html">Início</a> / Acervo de processos</p>
   <div class="page-hero">
     <h1>Acervo de processos documentados</h1>
-    <p class="lead">{len(PROC)} processos de contratação de três entes públicos de Mato Grosso do Sul, entre 2024 e 2026, em que a participação técnica de Leandro Santos da Silva consta do próprio documento: autoria de estudo técnico preliminar e termo de referência, subscrição de edital, justificativa de inversão de fases ou designação como agente de contratação.</p>
+    <p class="lead">{len(PROC)} processos de contratação de três entes públicos de Mato Grosso do Sul, entre 2024 e 2026, em que a participação técnica de Leandro Santos da Silva consta do próprio documento: autoria de estudo técnico preliminar e termo de referência, elaboração de edital, justificativa de inversão de fases ou designação como agente de contratação.</p>
     {drive}
   </div>
 </div>
@@ -446,7 +446,7 @@ def processos():
       <div class="prose">
         <h2>Como ler este acervo</h2>
         <p>A atuação foi exercida na condição de servidor público, dentro das atribuições do cargo, e não como consultoria. Os processos são atos públicos, divulgados no Portal Nacional de Contratações Públicas (PNCP) e nos portais dos entes.</p>
-        <p>Cada linha registra apenas o que o documento comprova. Onde a peça foi elaborada por outro servidor, a atuação aparece como subscrição do edital, e não como autoria do termo de referência. Os valores são os estimados pela Administração, não os valores contratados.</p>
+        <p>Cada linha registra apenas o que o documento comprova. Onde a peça foi elaborada por outro servidor, a atuação aparece como elaboração do edital, e não como autoria do termo de referência. Os valores são os estimados pela Administração, não os valores contratados.</p>
         <div class="box">Experiência técnica comprovada não se confunde com a notória especialização do art. 74, § 3º, da Lei nº 14.133/2021, cuja caracterização, em cada contratação, compete à autoridade contratante.</div>
       </div>
       <div>
