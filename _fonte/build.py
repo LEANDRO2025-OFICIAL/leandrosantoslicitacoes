@@ -62,6 +62,7 @@ def header(root, current=''):
       {a('index.html#servicos', 'Serviços', 'servicos')}
       {a('index.html#metodo', 'Método', 'metodo')}
       {a('index.html#trajetoria', 'Trajetória', 'trajetoria')}
+      {a('processos.html', 'Processos', 'processos')}
       {a('checklist-etp.html', 'Checklist do ETP', 'checklist')}
       {a('index.html#faq', 'Dúvidas', 'faq')}
     </ul>
@@ -214,6 +215,7 @@ def home():
           <tfoot><tr><td>Total dos processos listados no portfólio</td><td class="v">R$ 30.735.819,29</td></tr></tfoot>
         </table>
         <p class="note">Valores estimados constantes dos processos publicados.</p>
+        <p class="mt14"><a class="btn ghost" href="processos.html">Ver o acervo de processos documentados</a></p>
       </div>
     </div>
   </div>
@@ -385,6 +387,86 @@ def checklist():
 ''' + footer(r)
 
 
+# ---------------- ACERVO DE PROCESSOS ----------------
+DRIVE_URL = os.environ.get('DRIVE_URL', '')
+PROC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'processos.json'), encoding='utf-8'))
+
+
+def brl(v):
+    s = f'{v:,.2f}'.replace(',', 'X').replace('.', ',').replace('X', '.')
+    return 'R$ ' + s
+
+
+def esc(s):
+    return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+
+def processos():
+    r = ''
+    papeis = [('Elaboração do ETP e/ou TR', 'Elaborou'), ('Subscrição do edital', 'Subscreveu'),
+              ('Justificativa de inversão de fases', 'Assinou a justificativa'), ('Agente de contratação/pregoeiro', 'Agente')]
+    resumo = ''
+    for nome, chave in papeis:
+        ps = [p for p in PROC if p['atuacao'].startswith(chave)]
+        resumo += f'<tr><td>{nome}</td><td class="v">{len(ps)}</td><td class="v">{brl(sum(p["valor_num"] or 0 for p in ps))}</td></tr>'
+    total = sum(p['valor_num'] or 0 for p in PROC)
+    blocos = ''
+    for org in ['Campo Grande/MS', 'Antônio João/MS', 'Consórcio Sul Fronteira']:
+        ps = [p for p in PROC if p['orgao'] == org]
+        titulo = {'Campo Grande/MS': 'Prefeitura Municipal de Campo Grande/MS',
+                  'Antônio João/MS': 'Prefeitura Municipal de Antônio João/MS',
+                  'Consórcio Sul Fronteira': 'Consórcio Intermunicipal Sul Fronteira (MS)'}[org]
+        linhas = ''.join(
+            f'<tr><td>{p["ano"]}</td><td>{esc(p["doc"])}</td><td>{esc(p["modalidade"])}</td><td>{esc(p["objeto"])}</td>'
+            f'<td class="v">{esc(p["valor"])}</td><td>{esc(p["atuacao"])}</td></tr>' for p in ps)
+        sub = sum(p['valor_num'] or 0 for p in ps)
+        blocos += f"""
+    <h2>{titulo}</h2>
+    <div class="tblwrap"><table class="tbl acervo">
+      <thead><tr><th>Ano</th><th>Documento</th><th>Modalidade</th><th>Objeto</th><th class="v">Valor estimado</th><th>Atuação comprovada no documento</th></tr></thead>
+      <tbody>{linhas}</tbody>
+      <tfoot><tr><td colspan="4">{len(ps)} processos</td><td class="v">{brl(sub)}</td><td></td></tr></tfoot>
+    </table></div>"""
+    drive = (f'<p class="mt14"><a class="btn ghost" href="{DRIVE_URL}" target="_blank" rel="noopener">Abrir os documentos (Google Drive)</a></p>'
+             if DRIVE_URL else '')
+    return head('Acervo de processos | Leandro Santos, LS Licitações',
+                f'{len(PROC)} processos de contratação pública documentados entre 2024 e 2026, com a atuação técnica de Leandro Santos da Silva em cada um, conforme a Lei nº 14.133/2021.',
+                r, 'processos.html') + header(r, 'processos') + f"""
+<div class="wrap">
+  <p class="crumbs"><a href="index.html">Início</a> / Acervo de processos</p>
+  <div class="page-hero">
+    <h1>Acervo de processos documentados</h1>
+    <p class="lead">{len(PROC)} processos de contratação de três entes públicos de Mato Grosso do Sul, entre 2024 e 2026, em que a participação técnica de Leandro Santos da Silva consta do próprio documento: autoria de estudo técnico preliminar e termo de referência, subscrição de edital, justificativa de inversão de fases ou designação como agente de contratação.</p>
+    {drive}
+  </div>
+</div>
+<section class="band paper">
+  <div class="wrap">
+    <div class="split">
+      <div class="prose">
+        <h2>Como ler este acervo</h2>
+        <p>A atuação foi exercida na condição de servidor público, dentro das atribuições do cargo, e não como consultoria. Os processos são atos públicos, divulgados no Portal Nacional de Contratações Públicas (PNCP) e nos portais dos entes.</p>
+        <p>Cada linha registra apenas o que o documento comprova. Onde a peça foi elaborada por outro servidor, a atuação aparece como subscrição do edital, e não como autoria do termo de referência. Os valores são os estimados pela Administração, não os valores contratados.</p>
+        <div class="box">Experiência técnica comprovada não se confunde com a notória especialização do art. 74, § 3º, da Lei nº 14.133/2021, cuja caracterização, em cada contratação, compete à autoridade contratante.</div>
+      </div>
+      <div>
+        <table class="tbl">
+          <thead><tr><th>Tipo de atuação</th><th class="v">Processos</th><th class="v">Valor estimado</th></tr></thead>
+          <tbody>{resumo}</tbody>
+          <tfoot><tr><td>Total</td><td class="v">{len(PROC)}</td><td class="v">{brl(total)}</td></tr></tfoot>
+        </table>
+        <p class="note">Um termo de referência de playground traz só valores por item e ficou fora da soma. Documentos marcados como minuta são a versão encaminhada à publicação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band paper pt0">
+  <div class="wrap">{blocos}
+  </div>
+</section>
+""" + footer(r)
+
+
 def nf():
     r = BASE
     return head('Página não encontrada | Leandro Santos', 'Página não encontrada.', r, '404.html') + header(r) + '''
@@ -403,9 +485,10 @@ write('index.html', home())
 for s, t, d in SERVICOS:
     write(f'servicos/{s}.html', service_page(s, t, d))
 write('checklist-etp.html', checklist())
+write('processos.html', processos())
 write('404.html', nf())
 write('assets/favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0d1924"/><rect x="6" y="6" width="52" height="52" fill="none" stroke="#c9a45c" stroke-width="2"/><text x="32" y="41" font-family="Georgia,serif" font-size="24" fill="#c9a45c" text-anchor="middle">LS</text></svg>')
-pages = [''] + [f'servicos/{s}.html' for s, _, _ in SERVICOS] + ['checklist-etp.html']
+pages = [''] + [f'servicos/{s}.html' for s, _, _ in SERVICOS] + ['checklist-etp.html', 'processos.html']
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{BASE}{p}</loc></url>\n' for p in pages) + '</urlset>\n')
 write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')
 write('.nojekyll', '')

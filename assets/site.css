@@ -175,3 +175,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold2)}
 .pt0{padding-top:0}.mt18{margin-top:18px}.mt14{margin-top:14px}.lead.mb{margin:16px 0 24px}
 .check label{color:inherit;font-size:1rem;margin:0}
 @media(max-width:600px){.seal{padding:10px 12px;max-width:210px}.seal span{display:none}}
+.tblwrap{overflow-x:auto;margin:8px 0 40px}
+.acervo{min-width:900px;font-size:.88rem}
+.acervo td{vertical-align:top}
