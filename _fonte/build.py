@@ -455,7 +455,7 @@ def processos():
           <tbody>{resumo}</tbody>
           <tfoot><tr><td>Total</td><td class="v">{len(PROC)}</td><td class="v">{brl(total)}</td></tr></tfoot>
         </table>
-        <p class="note">Um termo de referência de playground traz só valores por item e ficou fora da soma. Documentos marcados como minuta são a versão encaminhada à publicação.</p>
+        <p class="note">O termo de referência de playground não traz total global; o valor é a soma dos itens. Documentos marcados como minuta são a versão encaminhada à publicação.</p>
       </div>
     </div>
   </div>

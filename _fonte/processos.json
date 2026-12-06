@@ -155,8 +155,8 @@
   "doc": "Termo de Referência (pregão SRP)",
   "modalidade": "Pregão eletrônico SRP com cota ME/EPP",
   "objeto": "Registro de preços para aquisição de playgrounds infantis (parque 3 torres) com instalação, para Secretaria de Obras, 12 meses, com cota reservada e possibilidade de adesão",
-  "valor": "Itens com valores unitários, sem total global",
-  "valor_num": null,
+  "valor": "R$ 514.021,36 (soma dos itens do TR)",
+  "valor_num": 514021.36,
   "atuacao": "Elaborou o TR (sem edital no arquivo)"
  },
  {
