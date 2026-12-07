@@ -64,7 +64,6 @@ def header(root, current=''):
       {a('index.html#trajetoria', 'Trajetória', 'trajetoria')}
       {a('processos.html', 'Processos', 'processos')}
       {a('checklist-etp.html', 'Checklist do ETP', 'checklist')}
-      {a('empresas/index.html', 'Para empresas', 'empresas')}
       {a('index.html#faq', 'Dúvidas', 'faq')}
     </ul>
     {'<a class="btn" href="#contato">Falar com especialista</a>' if current == 'empresas' else f'<a class="btn" href="{root}index.html#contato">Solicitar diagnóstico</a>'}
@@ -82,14 +81,13 @@ def footer(root):
     <div class="foot">
       <div>
         <h3>Leandro Santos · LS Licitações</h3>
-        <p>Assessoria técnico-administrativa em licitações e contratos, conforme a Lei nº 14.133/2021, com páginas separadas para órgãos públicos e para empresas licitantes.</p>
+        <p>Assessoria técnico-administrativa em licitações e contratos para órgãos e entidades da Administração Pública, conforme a Lei nº 14.133/2021.</p>
       </div>
       <div><h3>Serviços</h3><ul>{serv}</ul></div>
       <div><h3>Contato</h3><ul>
         <li><a href="{WA}" target="_blank" rel="noopener">WhatsApp (67) 99326-4269</a></li>
         <li><a href="{IG}" target="_blank" rel="noopener">Instagram @oficialleandrosantos</a></li>
         <li><a href="{root}checklist-etp.html">Checklist gratuito do ETP</a></li>
-        <li><a href="{root}empresas/index.html">Assessoria a empresas licitantes</a></li>
       </ul></div>
     </div>
     <p class="legal">Os serviços são técnico-administrativos e não incluem consultoria jurídica, privativa da advocacia (Lei nº 8.906/1994, art. 1º, II), nem substituem o parecer jurídico do art. 53 da Lei nº 14.133/2021. A escolha da forma de contratação e a caracterização de dispensa ou inexigibilidade competem exclusivamente à autoridade contratante. © <span id="ano">2026</span> LS Licitações.</p>
@@ -470,8 +468,11 @@ def processos():
 
 
 # ---------------- EMPRESAS ----------------
+ORG_URL = 'https://leandro2025-oficial.github.io/leandrosantoslicitacoes/'
+
+
 def empresas():
-    r = '../'
+    r = ''
     total = sum(p['valor_num'] or 0 for p in PROC)
     perdas = [('I', 'Habilitação mal montada', 'Certidão vencida, documento faltando ou índice contábil fora do exigido eliminam antes do lance.'),
               ('II', 'Leitura rasa do edital', 'Cláusulas restritivas e critérios de aceitação passam despercebidos até a desclassificação.'),
@@ -489,7 +490,7 @@ def empresas():
     c2 = ''.join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t, d in dif)
     return head('Assessoria a empresas licitantes | LS Licitações, Leandro Santos',
                 'Assessoria a empresas em licitações públicas: análise de edital, habilitação, proposta, lances, impugnações e recursos, com a experiência de quem já foi pregoeiro. Lei nº 14.133/2021.',
-                r, 'empresas/index.html') + header(r, 'empresas') + f"""
+                r, '') + header_emp() + f"""
 <section class="hero">
   <div class="wrap">
     <div class="rise">
@@ -498,7 +499,7 @@ def empresas():
       <p class="lead">Atuação na ponta do licitante: prospecção, habilitação, proposta, lances e recursos, com a leitura de quem já esteve do outro lado do balcão.</p>
       <div class="cta">
         <a class="btn" href="#contato">Quero assessoria para minha empresa</a>
-        <a class="btn ghost" href="../assets/portfolio-empresas.pdf" download>Baixar o portfólio (PDF)</a>
+        <a class="btn ghost" href="assets/portfolio-empresas.pdf" download>Baixar o portfólio (PDF)</a>
       </div>
     </div>
   </div>
@@ -509,7 +510,7 @@ def empresas():
       <div><strong>R$ {total/1e6:.0f} mi+</strong><span>em valor estimado desses processos</span></div>
       <div><strong>2 lados</strong><span>órgão e fornecedor</span></div>
     </div>
-    <p class="note">Os números referem-se a processos do lado da Administração (2024–2026), com documentos públicos, e não a contratos ganhos por clientes. <a href="../processos.html">Ver o acervo</a>.</p>
+    <p class="note">Os números referem-se a processos do lado da Administração (2024–2026), com documentos públicos, e não a contratos ganhos por clientes. <a href="{ORG_URL}processos.html" target="_blank" rel="noopener">Ver o acervo</a>.</p>
   </div>
 </section>
 
@@ -553,7 +554,7 @@ def empresas():
     </div>
     <div class="grid g2 mt18">
       <div class="card"><span class="fl">Faixas de atuação</span><ul class="list"><li>Pregões eletrônicos de pequeno, médio e grande valor</li><li>Registro de preços e adesões a atas</li><li>Concorrências de obras e serviços de engenharia</li><li>Dispensas eletrônicas e credenciamentos</li><li>Certames municipais, estaduais e federais</li></ul></div>
-      <div class="card"><span class="fl">Quem está do seu lado</span><h3>Leandro Santos da Silva</h3><p>Nove anos em contratações públicas: Exército Brasileiro (9º B Sup), Prefeitura de Campo Grande/MS, Consórcio Intermunicipal Central/MS, Prefeitura de Antônio João/MS e Consórcio Intermunicipal Sul Fronteira/MS. Analista de licitações no Grupo Imagetech e na Sertão Comercial. Pós-graduado em Direito Público Licitatório e em Contabilidade, Auditoria e Gestão Tributária. Palestrante e coordenador técnico do 1º Congresso de Inovação e Transparência (AMV Licitações, 2025).</p><p class="mt14"><a href="../index.html#trajetoria">Ver a trajetória completa</a></p></div>
+      <div class="card"><span class="fl">Quem está do seu lado</span><h3>Leandro Santos da Silva</h3><p>Nove anos em contratações públicas: Exército Brasileiro (9º B Sup), Prefeitura de Campo Grande/MS, Consórcio Intermunicipal Central/MS, Prefeitura de Antônio João/MS e Consórcio Intermunicipal Sul Fronteira/MS. Analista de licitações no Grupo Imagetech e na Sertão Comercial. Pós-graduado em Direito Público Licitatório e em Contabilidade, Auditoria e Gestão Tributária. Palestrante e coordenador técnico do 1º Congresso de Inovação e Transparência (AMV Licitações, 2025).</p><p class="mt14"><a href="{ORG_URL}index.html#trajetoria" target="_blank" rel="noopener">Ver a trajetória completa</a></p></div>
     </div>
   </div>
 </section>
@@ -587,7 +588,7 @@ def empresas():
   <div class="wrap contact">
     <div>
       <p class="eyebrow">Contato</p>
-      <h2>Fale com a LS.</h2>
+      <h2>Fale com a LS.</h2><!--emp-->
       <p class="lead">Atendimento exclusivo para empresas e licitantes. A mensagem abre no WhatsApp já redigida.</p>
       <div class="direct">
         <p>WhatsApp: <a href="{WA}" target="_blank" rel="noopener">(67) 99326-4269</a></p>
@@ -604,7 +605,51 @@ def empresas():
     </form>
   </div>
 </section>
-""" + footer(r)
+""" + footer_emp()
+
+
+def header_emp():
+    return f'''</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="mark" aria-hidden="true">LS</span>
+      <span><b>LS Licitações</b><small>Assessoria a empresas licitantes</small></span>
+    </a>
+    <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+    <ul class="menu" id="menu">
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#diferenciais">Diferenciais</a></li>
+      <li><a href="#metodo">Como trabalhamos</a></li>
+      <li><a href="#integridade">Integridade</a></li>
+      <li><a href="#faq">Dúvidas</a></li>
+    </ul>
+    <a class="btn" href="#contato">Falar com especialista</a>
+  </div>
+</header>
+<main id="conteudo">
+'''
+
+
+def footer_emp():
+    return f'''</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><h3>LS Licitações · Leandro Santos da Silva</h3><p>Assessoria técnico-administrativa a empresas licitantes, conforme a Lei nº 14.133/2021.</p></div>
+      <div><h3>Serviços</h3><ul><li><a href="#servicos">Assessoria ao licitante</a></li><li><a href="#servicos">Consultoria e estruturação do setor</a></li><li><a href="assets/portfolio-empresas.pdf" download>Portfólio (PDF)</a></li></ul></div>
+      <div><h3>Contato</h3><ul><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp (67) 99326-4269</a></li><li>lslicitacoes22@gmail.com</li><li><a href="{IG}" target="_blank" rel="noopener">Instagram @oficialleandrosantos</a></li></ul></div>
+    </div>
+    <p class="legal">Material informativo, sem promessa de resultado em certame. Os serviços não abrangem consultoria jurídica, atividade privativa da advocacia (Lei nº 8.906/1994, art. 1º, II). © <span id="ano">2026</span> LS Licitações.</p>
+  </div>
+</footer>
+<a class="wa" href="{WA}" target="_blank" rel="noopener">WhatsApp</a>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
+'''
 
 
 def nf():
@@ -626,11 +671,26 @@ for s, t, d in SERVICOS:
     write(f'servicos/{s}.html', service_page(s, t, d))
 write('checklist-etp.html', checklist())
 write('processos.html', processos())
-write('empresas/index.html', empresas())
 write('404.html', nf())
 write('assets/favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0d1924"/><rect x="6" y="6" width="52" height="52" fill="none" stroke="#c9a45c" stroke-width="2"/><text x="32" y="41" font-family="Georgia,serif" font-size="24" fill="#c9a45c" text-anchor="middle">LS</text></svg>')
-pages = [''] + [f'servicos/{s}.html' for s, _, _ in SERVICOS] + ['checklist-etp.html', 'processos.html', 'empresas/index.html']
+pages = [''] + [f'servicos/{s}.html' for s, _, _ in SERVICOS] + ['checklist-etp.html', 'processos.html']
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{BASE}{p}</loc></url>\n' for p in pages) + '</urlset>\n')
 write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')
 write('.nojekyll', '')
+EMP_OUT = os.environ.get('EMPRESAS_OUT')
+if EMP_OUT:
+    import shutil
+    BASE_EMP = os.environ.get('BASE_EMP', 'https://leandro2025-oficial.github.io/ls-licitacoes-empresas/')
+    _b = BASE
+    BASE = BASE_EMP
+    html = empresas()
+    BASE = _b
+    os.makedirs(os.path.join(EMP_OUT, 'assets'), exist_ok=True)
+    open(os.path.join(EMP_OUT, 'index.html'), 'w', encoding='utf-8').write(html)
+    for f in ['site.css', 'site.js', 'favicon.svg', 'og.jpg']:
+        shutil.copy(os.path.join(OUT, 'assets', f), os.path.join(EMP_OUT, 'assets', f))
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'portfolio-empresas.pdf'), os.path.join(EMP_OUT, 'assets', 'portfolio-empresas.pdf'))
+    open(os.path.join(EMP_OUT, '.nojekyll'), 'w').close()
+    open(os.path.join(EMP_OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE_EMP}sitemap.xml\n')
+    open(os.path.join(EMP_OUT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{BASE_EMP}</loc></url>\n</urlset>\n')
 print('ok', OUT)
