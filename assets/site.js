@@ -22,12 +22,12 @@
       var out = document.getElementById('f-msg-out');
       out.textContent = '';
       if (!g('nome') || !g('inst') || !g('cid') || g('msg').length < 10) {
-        out.textContent = 'Preencha nome, órgão, cidade/UF e a necessidade (mínimo de 10 caracteres).';
+        out.textContent = 'Preencha nome, ' + (f.dataset.inst || 'órgão').toLowerCase() + ', cidade/UF e a necessidade (mínimo de 10 caracteres).';
         return;
       }
-      var t = 'Olá, Leandro. Gostaria de solicitar um diagnóstico institucional.\n\n' +
-        'Nome: ' + g('nome') + '\nÓrgão: ' + g('inst') +
-        (g('cargo') ? '\nCargo: ' + g('cargo') : '') +
+      var t = (f.dataset.intro || 'Olá, Leandro. Gostaria de solicitar um diagnóstico institucional.') + '\n\n' +
+        'Nome: ' + g('nome') + '\n' + (f.dataset.inst || 'Órgão') + ': ' + g('inst') +
+        (g('cargo') ? '\n' + (f.dataset.inst ? 'Ramo' : 'Cargo') + ': ' + g('cargo') : '') +
         '\nCidade/UF: ' + g('cid') + '\nNecessidade: ' + g('msg');
       var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
       var w = null;
