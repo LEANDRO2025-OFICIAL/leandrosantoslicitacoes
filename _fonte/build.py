@@ -55,7 +55,7 @@ def header(root, current=''):
   <div class="wrap nav">
     <a class="brand" href="{root}index.html">
       <span class="mark" aria-hidden="true">LS</span>
-      <span><b>Leandro Santos</b><small>LS Licitações · Setor público</small></span>
+      <span><b>Leandro Santos</b><small>LS Licitações · {'Empresas licitantes' if current == 'empresas' else 'Setor público'}</small></span>
     </a>
     <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
     <ul class="menu" id="menu">
@@ -64,9 +64,10 @@ def header(root, current=''):
       {a('index.html#trajetoria', 'Trajetória', 'trajetoria')}
       {a('processos.html', 'Processos', 'processos')}
       {a('checklist-etp.html', 'Checklist do ETP', 'checklist')}
+      {a('empresas/index.html', 'Para empresas', 'empresas')}
       {a('index.html#faq', 'Dúvidas', 'faq')}
     </ul>
-    <a class="btn" href="{root}index.html#contato">Solicitar diagnóstico</a>
+    {'<a class="btn" href="#contato">Falar com especialista</a>' if current == 'empresas' else f'<a class="btn" href="{root}index.html#contato">Solicitar diagnóstico</a>'}
   </div>
 </header>
 <main id="conteudo">
@@ -81,13 +82,14 @@ def footer(root):
     <div class="foot">
       <div>
         <h3>Leandro Santos · LS Licitações</h3>
-        <p>Assessoria técnico-administrativa em licitações e contratos, exclusivamente para órgãos e entidades da Administração Pública, conforme a Lei nº 14.133/2021.</p>
+        <p>Assessoria técnico-administrativa em licitações e contratos, conforme a Lei nº 14.133/2021, com páginas separadas para órgãos públicos e para empresas licitantes.</p>
       </div>
       <div><h3>Serviços</h3><ul>{serv}</ul></div>
       <div><h3>Contato</h3><ul>
         <li><a href="{WA}" target="_blank" rel="noopener">WhatsApp (67) 99326-4269</a></li>
         <li><a href="{IG}" target="_blank" rel="noopener">Instagram @oficialleandrosantos</a></li>
         <li><a href="{root}checklist-etp.html">Checklist gratuito do ETP</a></li>
+        <li><a href="{root}empresas/index.html">Assessoria a empresas licitantes</a></li>
       </ul></div>
     </div>
     <p class="legal">Os serviços são técnico-administrativos e não incluem consultoria jurídica, privativa da advocacia (Lei nº 8.906/1994, art. 1º, II), nem substituem o parecer jurídico do art. 53 da Lei nº 14.133/2021. A escolha da forma de contratação e a caracterização de dispensa ou inexigibilidade competem exclusivamente à autoridade contratante. © <span id="ano">2026</span> LS Licitações.</p>
@@ -112,6 +114,7 @@ def jsonld():
 # ---------------- HOME ----------------
 def home():
     r = ''
+    top = ''.join(f'<tr><td>{esc(p["objeto"])}</td><td class="v">{brl(p["valor_num"])}</td></tr>' for p in sorted(PROC, key=lambda x: -(x['valor_num'] or 0))[:3])
     cards = ''.join(f'<a class="card" href="servicos/{s}.html"><span class="fl">Serviço</span><h3>{t}</h3><p>{d}</p><span class="more">Ver detalhes</span></a>' for s, t, d in SERVICOS)
     cards += '<div class="card"><span class="fl">Também contratáveis</span><ul class="list"><li>Editais e minutas de contrato</li><li>Pesquisa de preços (art. 23)</li><li>Mapa de riscos</li><li>Instrução de dispensa e inexigibilidade</li><li>Registro de preços e gestão de atas</li><li>Notas técnicas</li></ul></div>'
     html = head('Leandro Santos | Licitações e Contratos para Órgãos Públicos',
@@ -141,7 +144,7 @@ def home():
   <div class="wrap">
     <div class="stats">
       <div><strong>9 anos</strong><span>de atuação em contratações públicas</span></div>
-      <div><strong>R$ 30 mi+</strong><span>em processos instruídos</span></div>
+      <div><strong>R$ 69 mi+</strong><span>em processos documentados (2024–2026)</span></div>
       <div><strong>3 esferas</strong><span>federal, municipal e consorcial</span></div>
       <div><strong>14.133</strong><span>atuação integral na nova lei</span></div>
     </div>
@@ -196,7 +199,7 @@ def home():
         <ul class="tl">
           <li><b>Exército Brasileiro · 9º Batalhão de Suprimento</b><span>2014 a 2022. Contratações e suprimento na esfera federal.</span></li>
           <li><b>Prefeitura Municipal de Campo Grande/MS</b><span>2024. Instrução de processos de grande porte.</span></li>
-          <li><b>Consórcio Intermunicipal Central/MS</b><span>Instrução e condução de certames consorciados.</span></li>
+          <li><b>Consórcio Intermunicipal Central/MS</b><span>2024 a 2025. Agente de contratação: certames consorciados da usina de asfalto e da frota.</span></li>
           <li><b>Atuação atual como agente público</b><span>Coordenação de compras em município e função de agente de contratação e pregoeiro em consórcio intermunicipal de MS.</span></li>
         </ul>
         <div class="grid g2 mt18">
@@ -207,16 +210,13 @@ def home():
       </div>
       <div>
         <table class="tbl">
-          <thead><tr><th>Processos de maior porte em que atuou</th><th class="v">Valor estimado</th></tr></thead>
-          <tbody>
-            <tr><td>Combustíveis para veículos e máquinas</td><td class="v">R$ 12.899.504,00</td></tr>
-            <tr><td>Fornecimento de pães</td><td class="v">R$ 3.700.000,00</td></tr>
-            <tr><td>Materiais esportivos e uniformes</td><td class="v">R$ 2.300.000,00</td></tr>
-          </tbody>
-          <tfoot><tr><td>Total dos processos listados no portfólio</td><td class="v">R$ 30.735.819,29</td></tr></tfoot>
+          <thead><tr><th>Processos de maior porte do acervo</th><th class="v">Valor estimado</th></tr></thead>
+          <tbody>{top}</tbody>
+          <tfoot><tr><td>Total dos {len(PROC)} processos do acervo</td><td class="v">{brl(sum(p['valor_num'] or 0 for p in PROC))}</td></tr></tfoot>
         </table>
         <p class="note">Valores estimados constantes dos processos publicados.</p>
         <p class="mt14"><a class="btn ghost" href="processos.html">Ver o acervo de processos documentados</a></p>
+        <p class="mt14"><a class="btn ghost" href="assets/portfolio-orgaos-publicos.pdf" download>Baixar o portfólio institucional (PDF)</a></p>
       </div>
     </div>
   </div>
@@ -227,7 +227,7 @@ def home():
     <p class="eyebrow">Integridade</p>
     <h2>Regras que sigo antes de aceitar um contrato.</h2>
     <ul class="seal-box">
-      <li>Atendo exclusivamente órgãos e entidades públicas. Não presto assessoria a empresas licitantes.</li>
+      <li>Órgãos públicos e empresas licitantes são atendidos em frentes separadas. Não assessoro empresa em certame de órgão que eu atenda ou em que exerça função pública.</li>
       <li>Não presto serviços ao ente em que exerço cargo ou função pública, nem aos entes integrantes do consórcio em que atuo como agente de contratação (Lei nº 14.133/2021, art. 9º, e Lei nº 8.429/1992, art. 9º, VIII).</li>
       <li>Não utilizo nem divulgo informações internas de processos em que atuei como agente público.</li>
       <li>O trabalho é técnico-administrativo: não substitui o parecer jurídico do art. 53 nem a decisão da autoridade competente.</li>
@@ -469,6 +469,144 @@ def processos():
 """ + footer(r)
 
 
+# ---------------- EMPRESAS ----------------
+def empresas():
+    r = '../'
+    total = sum(p['valor_num'] or 0 for p in PROC)
+    perdas = [('I', 'Habilitação mal montada', 'Certidão vencida, documento faltando ou índice contábil fora do exigido eliminam antes do lance.'),
+              ('II', 'Leitura rasa do edital', 'Cláusulas restritivas e critérios de aceitação passam despercebidos até a desclassificação.'),
+              ('III', 'Proposta desclassificável', 'Erro na composição de custos, inexequibilidade aparente e planilhas inconsistentes.'),
+              ('IV', 'Edital restritivo ignorado', 'Sem impugnação no prazo, a empresa disputa regras pensadas para outro fornecedor.'),
+              ('V', 'Lances sem estratégia', 'Entrar sem teto, piso e leitura da concorrência é disputar no escuro.'),
+              ('VI', 'Prazo perdido', 'Impugnação, recurso e assinatura têm prazos fatais. Perder o prazo é perder o certame.')]
+    dif = [('Visão de quem já julgou', 'Prática como pregoeiro, agente de contratação e presidente de comissão: como a Administração lê cada documento.'),
+           ('Visão de quem já escreveu', 'Autor de estudos técnicos, termos de referência e editais. Sabe onde estão as exigências que pesam.'),
+           ('Experiência de fornecedor', 'Analista de licitações em duas empresas: habilitação, propostas, lances e recursos.'),
+           ('Fase recursal', 'Recursos e contrarrazões no prazo e com fundamento na Lei nº 14.133/2021.'),
+           ('Tecnologia própria', 'Plataforma LS Licitante para buscar editais, controlar prazos e alertar sobre certidões a vencer.'),
+           ('Integridade documentada', 'Separação escrita entre a atuação pública e a privada, com lista de órgãos impedidos.')]
+    c1 = ''.join(f'<div class="card"><span class="fl">{n}</span><h3>{t}</h3><p>{d}</p></div>' for n, t, d in perdas)
+    c2 = ''.join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t, d in dif)
+    return head('Assessoria a empresas licitantes | LS Licitações, Leandro Santos',
+                'Assessoria a empresas em licitações públicas: análise de edital, habilitação, proposta, lances, impugnações e recursos, com a experiência de quem já foi pregoeiro. Lei nº 14.133/2021.',
+                r, 'empresas/index.html') + header(r, 'empresas') + f"""
+<section class="hero">
+  <div class="wrap">
+    <div class="rise">
+      <span class="tag">Assessoria a licitantes · Lei nº 14.133/2021</span>
+      <h1>Assessoria para empresas que querem <span>vencer, não apenas participar.</span></h1>
+      <p class="lead">Atuação na ponta do licitante: prospecção, habilitação, proposta, lances e recursos, com a leitura de quem já esteve do outro lado do balcão.</p>
+      <div class="cta">
+        <a class="btn" href="#contato">Quero assessoria para minha empresa</a>
+        <a class="btn ghost" href="../assets/portfolio-empresas.pdf" download>Baixar o portfólio (PDF)</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div><strong>9 anos</strong><span>em contratações públicas</span></div>
+      <div><strong>{len(PROC)}</strong><span>processos instruídos ou conduzidos no órgão</span></div>
+      <div><strong>R$ {total/1e6:.0f} mi+</strong><span>em valor estimado desses processos</span></div>
+      <div><strong>2 lados</strong><span>órgão e fornecedor</span></div>
+    </div>
+    <p class="note">Os números referem-se a processos do lado da Administração (2024–2026), com documentos públicos, e não a contratos ganhos por clientes. <a href="../processos.html">Ver o acervo</a>.</p>
+  </div>
+</section>
+
+<section class="band paper">
+  <div class="wrap">
+    <p class="eyebrow">Onde as empresas perdem licitações</p>
+    <h2>Seis pontos de perda evitáveis.</h2>
+    <p class="lead">Na maioria das derrotas o problema não foi o preço, e sim um detalhe de habilitação, de leitura ou de prazo.</p>
+    <div class="grid g3">{c1}</div>
+  </div>
+</section>
+
+<section class="band paper pt0" id="servicos">
+  <div class="wrap">
+    <p class="eyebrow">Duas linhas de serviço</p>
+    <h2>Como a LS atende a sua empresa.</h2>
+    <div class="grid g2">
+      <div class="card"><span class="fl">Por certame</span><h3>Assessoria ao licitante</h3><ul class="list"><li>Prospecção e triagem de oportunidades aderentes ao ramo</li><li>Análise técnica do edital e do termo de referência</li><li>Montagem da habilitação e da proposta</li><li>Pedidos de esclarecimento e impugnações</li><li>Acompanhamento da sessão e estratégia de lances</li><li>Recursos e contrarrazões</li><li>Diligências, ata e assinatura do contrato</li></ul></div>
+      <div class="card"><span class="fl">Contínua</span><h3>Consultoria e estruturação do setor</h3><ul class="list"><li>Diagnóstico do setor de licitações</li><li>Rotinas, modelos e controle de certidões</li><li>Terceirização do setor de licitações</li><li>Capacitação da equipe</li><li>Inteligência de mercado: órgãos, preços praticados e concorrentes</li><li>Acompanhamento por assinatura mensal</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="diferenciais">
+  <div class="wrap">
+    <p class="eyebrow">Diferenciais</p>
+    <h2>Por que a LS disputa para vencer.</h2>
+    <div class="grid g3">{c2}</div>
+  </div>
+</section>
+
+<section class="band paper" id="metodo">
+  <div class="wrap">
+    <p class="eyebrow">Como trabalhamos</p>
+    <h2>Quatro passos, da conversa à continuidade.</h2>
+    <div class="steps">
+      <div class="step"><span class="k">I</span><h3>Conversa inicial</h3><p>Sem custo. Entendemos o ramo, a documentação e o objetivo.</p></div>
+      <div class="step"><span class="k">II</span><h3>Proposta sob medida</h3><p>Escopo e preço por certame, por projeto ou por assinatura.</p></div>
+      <div class="step"><span class="k">III</span><h3>Execução conjunta</h3><p>Trabalho lado a lado em cada etapa do certame.</p></div>
+      <div class="step"><span class="k">IV</span><h3>Contrato e continuidade</h3><p>Acompanhamento da ata e do contrato depois da vitória.</p></div>
+    </div>
+    <div class="grid g2 mt18">
+      <div class="card"><span class="fl">Faixas de atuação</span><ul class="list"><li>Pregões eletrônicos de pequeno, médio e grande valor</li><li>Registro de preços e adesões a atas</li><li>Concorrências de obras e serviços de engenharia</li><li>Dispensas eletrônicas e credenciamentos</li><li>Certames municipais, estaduais e federais</li></ul></div>
+      <div class="card"><span class="fl">Quem está do seu lado</span><h3>Leandro Santos da Silva</h3><p>Nove anos em contratações públicas: Exército Brasileiro (9º B Sup), Prefeitura de Campo Grande/MS, Consórcio Intermunicipal Central/MS, Prefeitura de Antônio João/MS e Consórcio Intermunicipal Sul Fronteira/MS. Analista de licitações no Grupo Imagetech e na Sertão Comercial. Pós-graduado em Direito Público Licitatório e em Contabilidade, Auditoria e Gestão Tributária. Palestrante e coordenador técnico do 1º Congresso de Inovação e Transparência (AMV Licitações, 2025).</p><p class="mt14"><a href="../index.html#trajetoria">Ver a trajetória completa</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="integridade">
+  <div class="wrap">
+    <p class="eyebrow">Compromisso de integridade</p>
+    <h2>Regras que valem para todo cliente.</h2>
+    <ul class="seal-box">
+      <li>Não assessoro licitantes em certames do Município de Antônio João/MS, do Consórcio Intermunicipal Sul Fronteira e dos municípios consorciados, nem de qualquer órgão em que eu exerça função pública (Lei nº 14.133/2021, art. 9º).</li>
+      <li>Nenhuma informação interna de processos em que atuei como agente público é usada a favor de clientes.</li>
+      <li>Peças que exijam advogado são assinadas por profissional habilitado. A assessoria é técnico-administrativa.</li>
+      <li>Nenhuma assessoria séria garante resultado: o compromisso é reduzir o risco de inabilitação e desclassificação.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band paper" id="faq">
+  <div class="wrap prose">
+    <p class="eyebrow">Perguntas frequentes</p>
+    <h2>Antes de falar conosco.</h2>
+    <details><summary>A LS atende empresa que nunca licitou?</summary><p>Sim. A conversa inicial avalia documentação, porte e as oportunidades adequadas para começar.</p></details>
+    <details><summary>A LS atende certames de qualquer órgão?</summary><p>Não. Os órgãos em que o fundador exerce função pública ficam fora, conforme o compromisso de integridade.</p></details>
+    <details><summary>Como é cobrado?</summary><p>Por certame, por projeto ou por assinatura mensal. A proposta vem depois da conversa inicial.</p></details>
+    <details><summary>O atendimento é remoto?</summary><p>Sim, com etapas presenciais quando necessário.</p></details>
+    <details><summary>A LS garante a vitória?</summary><p>Não. O compromisso é aumentar a competitividade da proposta e reduzir o risco de inabilitação e desclassificação.</p></details>
+  </div>
+</section>
+
+<section class="band" id="contato">
+  <div class="wrap contact">
+    <div>
+      <p class="eyebrow">Contato</p>
+      <h2>Fale com a LS.</h2>
+      <p class="lead">Atendimento exclusivo para empresas e licitantes. A mensagem abre no WhatsApp já redigida.</p>
+      <div class="direct">
+        <p>WhatsApp: <a href="{WA}" target="_blank" rel="noopener">(67) 99326-4269</a></p>
+        <p>E-mail: lslicitacoes22@gmail.com</p>
+      </div>
+    </div>
+    <form id="f" novalidate data-intro="Olá, Leandro. Tenho uma empresa e quero assessoria em licitações." data-inst="Empresa">
+      <div><label for="nome">Nome</label><input id="nome" autocomplete="name" maxlength="120" required></div>
+      <div><label for="inst">Empresa</label><input id="inst" autocomplete="organization" maxlength="160" required></div>
+      <div><label for="cargo">Ramo de atuação</label><input id="cargo" maxlength="120"></div>
+      <div><label for="cid">Cidade/UF</label><input id="cid" maxlength="80" required></div>
+      <div class="full"><label for="msg">Qual é a demanda?</label><textarea id="msg" maxlength="600" required placeholder="Ex.: análise do edital do pregão X; recurso contra inabilitação"></textarea></div>
+      <div class="full"><button class="btn" type="submit">Enviar pelo WhatsApp</button><span id="f-msg-out" role="status" aria-live="polite"></span></div>
+    </form>
+  </div>
+</section>
+""" + footer(r)
+
+
 def nf():
     r = BASE
     return head('Página não encontrada | Leandro Santos', 'Página não encontrada.', r, '404.html') + header(r) + '''
@@ -488,9 +626,10 @@ for s, t, d in SERVICOS:
     write(f'servicos/{s}.html', service_page(s, t, d))
 write('checklist-etp.html', checklist())
 write('processos.html', processos())
+write('empresas/index.html', empresas())
 write('404.html', nf())
 write('assets/favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0d1924"/><rect x="6" y="6" width="52" height="52" fill="none" stroke="#c9a45c" stroke-width="2"/><text x="32" y="41" font-family="Georgia,serif" font-size="24" fill="#c9a45c" text-anchor="middle">LS</text></svg>')
-pages = [''] + [f'servicos/{s}.html' for s, _, _ in SERVICOS] + ['checklist-etp.html', 'processos.html']
+pages = [''] + [f'servicos/{s}.html' for s, _, _ in SERVICOS] + ['checklist-etp.html', 'processos.html', 'empresas/index.html']
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{BASE}{p}</loc></url>\n' for p in pages) + '</urlset>\n')
 write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')
 write('.nojekyll', '')
