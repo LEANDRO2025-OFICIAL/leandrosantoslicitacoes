@@ -225,7 +225,6 @@ def home():
     <p class="eyebrow">Integridade</p>
     <h2>Regras que sigo antes de aceitar um contrato.</h2>
     <ul class="seal-box">
-      <li>Órgãos públicos e empresas licitantes são atendidos em frentes separadas. Não assessoro empresa em certame de órgão que eu atenda ou em que exerça função pública.</li>
       <li>Não presto serviços ao ente em que exerço cargo ou função pública, nem aos entes integrantes do consórcio em que atuo como agente de contratação (Lei nº 14.133/2021, art. 9º, e Lei nº 8.429/1992, art. 9º, VIII).</li>
       <li>Não utilizo nem divulgo informações internas de processos em que atuei como agente público.</li>
       <li>O trabalho é técnico-administrativo: não substitui o parecer jurídico do art. 53 nem a decisão da autoridade competente.</li>
