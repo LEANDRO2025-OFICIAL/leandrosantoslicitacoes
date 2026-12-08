@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>LS Licitante: demonstração do radar de licitações | LS AGI Brasil</title>
+<meta name="description" content="Demonstração navegável do LS Licitante, radar de licitações públicas para empresas fornecedoras. Dados fictícios.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<p class="ficticio" role="note">Demonstração com dados fictícios · Demo with fictitious data</p>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="int topo-linha">
+    <div class="marca">
+      <span class="marca-selo" aria-hidden="true">LS</span>
+      <div>
+        <p class="marca-nome">LS Licitante</p>
+        <p class="marca-sub">Radar de licitações do PNCP · protótipo</p>
+      </div>
+    </div>
+    <nav class="saida" aria-label="Site LS AGI Brasil">
+      <a href="../../index.html">Voltar ao LS AGI Brasil</a>
+      <a href="../../produtos/ls-licitante.html">Ver produto</a>
+    </nav>
+  </div>
+  <div class="int">
+    <nav class="abas" aria-label="Telas da demonstração">
+      <a href="#radar" data-aba="radar">Radar</a>
+      <a href="#funil" data-aba="funil">Funil <span class="conta" id="conta-funil">0</span></a>
+      <a href="#calendario" data-aba="calendario">Calendário</a>
+      <a href="#perfil" data-aba="perfil">Perfil</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo" class="int">
+
+  <section id="tela-radar" aria-labelledby="t-radar">
+    <div class="cabeca">
+      <h1 id="t-radar">Licitações com tempo para participar</h1>
+      <p class="lede">O radar só mostra, por padrão, o que encerra em 8 dias ou mais. Assim sobra prazo para ler o edital, reunir os documentos e enviar a proposta.</p>
+    </div>
+
+    <div class="filtros" role="search" aria-label="Filtrar licitações">
+      <div class="campo campo-busca">
+        <label for="f-busca">Buscar no objeto e no órgão</label>
+        <input id="f-busca" type="search" autocomplete="off" placeholder='limpeza -obra "copa e cozinha"' aria-describedby="dica-busca">
+        <p class="dica" id="dica-busca">Use <kbd>-palavra</kbd> para excluir e aspas para frase exata.</p>
+      </div>
+      <fieldset class="campo prazo-min">
+        <legend>Prazo mínimo até o encerramento</legend>
+        <div class="segmento" id="f-prazo">
+          <label><input type="radio" name="prazo" value="8" checked><span>8 dias</span></label>
+          <label><input type="radio" name="prazo" value="10"><span>10 dias</span></label>
+          <label><input type="radio" name="prazo" value="15"><span>15 dias</span></label>
+          <label><input type="radio" name="prazo" value="0"><span>Todos</span></label>
+        </div>
+      </fieldset>
+      <details class="mais" id="mais-filtros">
+        <summary>Mais filtros <span class="conta" id="conta-filtros" hidden>0</span></summary>
+        <div class="grade-filtros">
+          <div class="campo"><label for="f-uf">UF</label>
+            <select id="f-uf"><option value="">Todas</option></select></div>
+          <div class="campo"><label for="f-mod">Modalidade</label>
+            <select id="f-mod"><option value="">Todas</option></select></div>
+          <div class="campo"><label for="f-valor">Faixa de valor</label>
+            <select id="f-valor">
+              <option value="">Qualquer valor</option>
+              <option value="0-80000">Até R$ 80 mil</option>
+              <option value="80000-500000">R$ 80 mil a R$ 500 mil</option>
+              <option value="500000-2000000">R$ 500 mil a R$ 2 milhões</option>
+              <option value="2000000-">Acima de R$ 2 milhões</option>
+            </select></div>
+          <div class="campo"><label for="f-porte">Porte</label>
+            <select id="f-porte">
+              <option value="">Todos</option>
+              <option value="pequeno">Pequeno (até R$ 200 mil)</option>
+              <option value="medio">Médio (até R$ 2 milhões)</option>
+              <option value="grande">Grande (acima de R$ 2 milhões)</option>
+            </select></div>
+          <div class="campo"><label for="f-ordem">Ordenar por</label>
+            <select id="f-ordem">
+              <option value="nota">Maior aderência</option>
+              <option value="prazo">Encerra primeiro</option>
+              <option value="valor">Maior valor</option>
+            </select></div>
+          <div class="campo campo-acao"><button type="button" class="bt bt-fantasma" id="f-limpar">Limpar filtros</button></div>
+        </div>
+      </details>
+    </div>
+
+    <p class="resumo" id="resumo" role="status" aria-live="polite"></p>
+    <ul class="lista" id="lista" aria-label="Licitações encontradas"></ul>
+    <div class="vazio" id="vazio" hidden>
+      <p><strong>Nenhuma licitação com esses filtros.</strong></p>
+      <p>Diminua o prazo mínimo ou limpe a busca para ver mais resultados.</p>
+    </div>
+  </section>
+
+  <section id="tela-funil" aria-labelledby="t-funil" hidden>
+    <div class="cabeca cabeca-linha">
+      <div>
+        <h1 id="t-funil">Funil de oportunidades</h1>
+        <p class="lede">Acompanhe cada licitação da descoberta ao resultado. O funil fica salvo neste navegador.</p>
+      </div>
+      <button type="button" class="bt bt-fantasma" id="funil-restaurar">Restaurar exemplo</button>
+    </div>
+    <div class="funil" id="funil"></div>
+  </section>
+
+  <section id="tela-calendario" aria-labelledby="t-cal" hidden>
+    <div class="cabeca cabeca-linha">
+      <div>
+        <h1 id="t-cal">Calendário de prazos</h1>
+        <p class="lede">Encerramento das propostas, semana a semana. Respeita o prazo mínimo escolhido no radar.</p>
+      </div>
+      <label class="marcar"><input type="checkbox" id="cal-salvas"> <span>Só as salvas no funil</span></label>
+    </div>
+    <div id="calendario"></div>
+  </section>
+
+  <section id="tela-perfil" aria-labelledby="t-perfil" hidden>
+    <div class="cabeca">
+      <h1 id="t-perfil">Perfil da empresa</h1>
+      <p class="lede">A nota de aderência compara cada licitação com este perfil. Edite e veja o radar se reordenar.</p>
+    </div>
+    <div class="perfil">
+      <div class="cartao perfil-form">
+        <div class="campo"><label for="p-nome">Empresa</label>
+          <input id="p-nome" type="text" autocomplete="off"></div>
+        <p class="dica">CNPJ fictício: <span class="mono" id="p-cnpj"></span></p>
+        <div class="campo"><label for="p-termos">Ramo: palavras-chave, separadas por vírgula</label>
+          <textarea id="p-termos" rows="3"></textarea></div>
+        <div class="campo"><label for="p-excluir">Nunca me interessa (termos a excluir)</label>
+          <input id="p-excluir" type="text" autocomplete="off"></div>
+        <fieldset class="campo">
+          <legend>UFs de atuação <span class="dica-in">(nenhuma marcada = todo o Brasil)</span></legend>
+          <div class="ufs" id="p-ufs"></div>
+        </fieldset>
+        <div class="acoes">
+          <button type="button" class="bt bt-fantasma" id="p-padrao">Voltar ao perfil de exemplo</button>
+          <a class="bt bt-cheio" href="#radar">Ver radar com este perfil</a>
+        </div>
+      </div>
+      <aside class="cartao como" aria-labelledby="t-como">
+        <h2 id="t-como">Como a nota é calculada</h2>
+        <ol>
+          <li><strong>50 pontos</strong> se o objeto contém uma palavra-chave do ramo. Cada palavra a mais soma 15, até 80.</li>
+          <li><strong>10 pontos</strong> se a UF está na área de atuação.</li>
+          <li><strong>10 pontos</strong> pela modalidade aceita. Nesta demo, todas.</li>
+          <li><strong>Zero</strong> se o objeto contém um termo que você exclui.</li>
+        </ol>
+        <p class="dica">Sem nenhuma palavra do ramo, a nota não passa de 20. Faixas: alta a partir de 70, média a partir de 40.</p>
+        <p class="previa" id="p-previa" role="status" aria-live="polite"></p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<dialog id="detalhe" class="detalhe" aria-labelledby="d-titulo">
+  <div class="detalhe-topo">
+    <p class="rotulo" id="d-rotulo"></p>
+    <button type="button" class="fechar" id="d-fechar" aria-label="Fechar detalhe">Fechar</button>
+  </div>
+  <div class="detalhe-corpo" id="d-corpo"></div>
+</dialog>
+
+<footer class="rodape">
+  <div class="int">
+    <p><strong>LS Licitante</strong> é um produto da LS AGI Brasil (GovTech), em desenvolvimento. No produto real os dados vêm da base pública do PNCP. Nesta página, órgãos, valores e a empresa são inventados.</p>
+    <p>Contato: <a href="mailto:lslicitacoes22@gmail.com">lslicitacoes22@gmail.com</a></p>
+  </div>
+</footer>
+
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

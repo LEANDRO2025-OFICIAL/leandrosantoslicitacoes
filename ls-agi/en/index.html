@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>LS AGI Brasil: software for public procurement</title>
+<meta name="description" content="Brazilian GovTech. Six products for public bodies and suppliers, built on open public data with an auditable trail. Three open-source repositories.">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="pt-BR" href="../index.html">
+<link rel="icon" type="image/svg+xml" href="../assets/img/marca.svg">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/hub.css">
+<script src="../assets/hub.js" defer></script>
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo">
+<div class="int">
+<a class="marca" href="../en/index.html" aria-label="LS AGI Brasil, home page">
+<svg class="marca-elo" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="12" height="12" rx="2.5"/><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/></svg>
+<span>LS AGI Brasil</span><small>GovTech</small></a>
+<nav class="nav" aria-label="Sections"><ul><li><a href="#products">Products</a></li><li><a href="#open-source">Open source</a></li><li><a href="#security">Security</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<div class="idioma" role="group" aria-label="Language">
+<a href="../index.html" lang="pt-BR" hreflang="pt-BR" aria-label="Português">PT</a>
+<a href="../en/index.html" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a>
+</div>
+</div>
+</header>
+
+<main id="conteudo">
+<section class="abre">
+<div class="int abre-grade">
+<div>
+<p class="rotulo">GovTech · Brazil · Law 14.133/2021</p>
+<h1>Every step of public procurement, <em>with proof.</em></h1>
+<p class="entrada">LS AGI Brasil builds software for both sides of the counter: the public body that plans, contracts and oversees, and the company that wants to sell to government. Everything starts from open public data and leaves an auditable trail.</p>
+<div class="botoes">
+<a class="botao cheio seta" href="#products">See the products</a>
+<a class="botao fora" href="https://github.com/LEANDRO2025-OFICIAL" rel="noopener">Code on GitHub</a>
+</div>
+</div>
+<div>
+<dl class="ficha">
+<div><dt>5,570</dt><dd>municipalities contract under the same law</dd></div>
+<div><dt class="menor">14.133/2021</dt><dd>the Public Procurement and Contracts Law, the basis of every product</dd></div>
+<div><dt>6</dt><dd>products: 3 MVPs, 1 prototype, 2 in development</dd></div>
+<div><dt>3</dt><dd>open-source repositories, MIT licence</dd></div>
+</dl>
+<p class="estagio">Early-stage company. The status of each product is described as it is, with no gloss.</p>
+</div>
+</div>
+</section>
+<section class="secao" id="problem">
+<div class="int duas">
+<div>
+<p class="rotulo">The problem</p>
+<h2>The law changed. The purchasing office routine did not.</h2>
+<p class="entrada">Brazil has 5,570 municipalities (IBGE). Under Law 14.133/2021, every level of government now has to plan, research prices, run tenders and oversee contracts by the same procedure, with more documents and more controls than before. Many have a small team and no system of their own for it.</p>
+</div>
+<ul class="sintomas">
+<li><h3>Paper</h3><p>Physical case files, signatures in folders, oversight evidence kept in a drawer.</p></li><li><h3>Spreadsheets</h3><p>Contract balances, measurements and price research in loose files, with no record of who changed what.</p></li><li><h3>Scattered portals</h3><p>On the selling side, tender notices are spread across thousands of bodies. Companies without a dedicated team miss the deadline.</p></li><li><h3>Audit findings</h3><p>When the Court of Accounts asks for proof, the body cannot reconstruct what was done. Then come the audit finding, the fine and the rework.</p></li>
+</ul>
+</div>
+</section>
+<section class="secao" id="thesis">
+<div class="int">
+<p class="rotulo">The thesis</p>
+<h2>Open public data, auditable automation.</h2>
+<div class="pilares">
+<div class="pilar">
+<h3>The data is already public</h3>
+<p>PNCP, Compras.gov.br and DataJud already publish what the sector needs. What is missing is turning that data into a working routine.</p>
+<p>Our products read official sources through their public query interfaces.</p>
+</div>
+<div class="pilar">
+<h3>The automation is accountable</h3>
+<p>The system does the repetitive work: importing, checking balances, computing, assembling the document.</p>
+<p>Every action is recorded with author, date and hash. Whatever was automated can be checked later by whoever audits it.</p>
+</div>
+</div>
+<div class="limite">
+<h3>What the automation does not do</h3>
+<p>It does not decide on behalf of the public officer. High-impact acts require review by a person. Where a language model is involved, it helps to draft and organise. It does not sign, and whatever cannot be proven is flagged “to verify”.</p>
+</div>
+</div>
+</section>
+<section class="secao" id="products">
+<div class="int">
+<p class="rotulo">Products</p>
+<h2>Six products, from planning to oversight.</h2>
+<p class="entrada">Five serve public bodies and legal teams. One serves those who sell to government. Filter by audience.</p>
+<div class="filtro" role="group" aria-label="Filter products by audience">
+<button type="button" data-filtro="todos" aria-pressed="true">All</button>
+<button type="button" data-filtro="orgao" aria-pressed="false">Public body</button>
+<button type="button" data-filtro="fornecedor" aria-pressed="false">Supplier</button>
+</div>
+<ul class="catalogo">
+<li class="cat-linha" data-publico="fornecedor">
+<div><h3><a href="../en/products/ls-licitante.html">LS Licitante</a></h3><p class="cat-desc">Finds open tenders on Brazil's PNCP portal that match a company's line of business and warns in time to bid.</p></div>
+<div class="cat-meta"><span class="publico">Supplier</span><span class="estado mvp">MVP, invite-only access</span></div>
+<div class="cat-links"><a class="seta" href="../en/products/ls-licitante.html" aria-label="Page for LS Licitante">Product page</a><a class="seta" href="../demo/ls-licitante/index.html" aria-label="Demo of LS Licitante">Demo</a><a class="fora" href="https://github.com/LEANDRO2025-OFICIAL/ls-busca" rel="noopener" aria-label="Repository of LS Licitante">Repository</a></div>
+</li><li class="cat-linha" data-publico="orgao">
+<div><h3><a href="../en/products/fiscalize.html">Fiscalize</a></h3><p class="cat-desc">Contract management and oversight, from appointing the inspector to the PDF dossier for the Court of Accounts.</p></div>
+<div class="cat-meta"><span class="publico">Public body</span><span class="estado mvp">Open-source MVP</span></div>
+<div class="cat-links"><a class="seta" href="../en/products/fiscalize.html" aria-label="Page for Fiscalize">Product page</a><a class="seta" href="../demo/fiscalize/index.html" aria-label="Demo of Fiscalize">Demo</a><a class="fora" href="https://github.com/LEANDRO2025-OFICIAL/fiscalize" rel="noopener" aria-label="Repository of Fiscalize">Repository</a></div>
+</li><li class="cat-linha" data-publico="orgao">
+<div><h3><a href="../en/products/contratagov.html">ContrataGov</a></h3><p class="cat-desc">Procurement planning for public bodies: non-execution risk of the annual plan, grant agreements and fundraising.</p></div>
+<div class="cat-meta"><span class="publico">Public body</span><span class="estado mvp">Private MVP</span></div>
+<div class="cat-links"><a class="seta" href="../en/products/contratagov.html" aria-label="Page for ContrataGov">Product page</a><a class="seta" href="../demo/contratagov/index.html" aria-label="Demo of ContrataGov">Demo</a><span>Private code</span></div>
+</li><li class="cat-linha" data-publico="orgao">
+<div><h3><a href="../en/products/cestagov.html">CestaGov</a></h3><p class="cat-desc">Reference price research from public sources, statistics to discard distortions and a report for the case file.</p></div>
+<div class="cat-meta"><span class="publico">Public body</span><span class="estado dev">In development</span></div>
+<div class="cat-links"><a class="seta" href="../en/products/cestagov.html" aria-label="Page for CestaGov">Product page</a><a class="seta" href="../demo/cestagov/index.html" aria-label="Demo of CestaGov">Demo</a><span>Private code</span></div>
+</li><li class="cat-linha" data-publico="orgao">
+<div><h3><a href="../en/products/jurisbusca.html">JurisBusca</a></h3><p class="cat-desc">Case-law search with ruling reader and analysis scripts that forbid made-up precedents.</p></div>
+<div class="cat-meta"><span class="publico">Public attorneys and law firms</span><span class="estado dev">In development, open source</span></div>
+<div class="cat-links"><a class="seta" href="../en/products/jurisbusca.html" aria-label="Page for JurisBusca">Product page</a><a class="fora" href="https://github.com/LEANDRO2025-OFICIAL/jurisbusca" rel="noopener" aria-label="Repository of JurisBusca">Repository</a></div>
+</li><li class="cat-linha" data-publico="orgao">
+<div><h3><a href="../en/products/gerador-14133.html">Gerador 14.133</a></h3><p class="cat-desc">Command-line tool that generates the draft documents of a tender process from a JSON file.</p></div>
+<div class="cat-meta"><span class="publico">Public body</span><span class="estado ">Working prototype (CLI), open source</span></div>
+<div class="cat-links"><a class="seta" href="../en/products/gerador-14133.html" aria-label="Page for Gerador 14.133">Product page</a><a class="fora" href="https://github.com/LEANDRO2025-OFICIAL/licitacao-14133" rel="noopener" aria-label="Repository of Gerador 14.133">Repository</a></div>
+</li>
+</ul>
+</div>
+</section>
+<section class="secao" id="open-source">
+<div class="int">
+<p class="rotulo">Open source</p>
+<h2>Three repositories anyone can audit.</h2>
+<p class="entrada">Software that enters a public process should be readable by those who answer for it. Three projects are fully open, under the MIT licence.</p>
+<ul class="repos"><li class="repo">
+<h3><span>LEANDRO2025-OFICIAL/</span> fiscalize</h3>
+<ul class="pilha"><li>TypeScript</li><li>Next.js</li><li>PostgreSQL with RLS</li><li>MIT</li></ul>
+<p>Contract management and oversight. Monorepo with domain, audit and database in separate packages. Unit and end-to-end tests, CI on GitHub Actions.</p>
+<a class="fora" href="https://github.com/LEANDRO2025-OFICIAL/fiscalize" rel="noopener">Open on GitHub<span class="sr"> (fiscalize)</span></a>
+</li><li class="repo">
+<h3><span>LEANDRO2025-OFICIAL/</span> jurisbusca</h3>
+<ul class="pilha"><li>Python</li><li>FastAPI</li><li>SQLite FTS5</li><li>MIT</li></ul>
+<p>Case-law research. Full-text search, PDF ruling reader and its own security layer. Tests with pytest.</p>
+<a class="fora" href="https://github.com/LEANDRO2025-OFICIAL/jurisbusca" rel="noopener">Open on GitHub<span class="sr"> (jurisbusca)</span></a>
+</li><li class="repo">
+<h3><span>LEANDRO2025-OFICIAL/</span> licitacao-14133</h3>
+<ul class="pilha"><li>Python 3.10+</li><li>no runtime dependencies</li><li>MIT</li></ul>
+<p>Gerador 14.133. Nine document types of the tender process and a checklist of issues Courts of Accounts often flag. Tests with pytest.</p>
+<a class="fora" href="https://github.com/LEANDRO2025-OFICIAL/licitacao-14133" rel="noopener">Open on GitHub<span class="sr"> (licitacao-14133)</span></a>
+</li></ul>
+<p class="nota">LS Licitante also keeps a <a href="https://github.com/LEANDRO2025-OFICIAL/ls-busca" rel="noopener">public showcase</a> with the matching logic, the fit score and the PNCP client, all tested. The commercial core stays in a private repository.</p>
+<figure class="tela">
+<img src="../assets/img/fiscalize-painel.webp" width="1800" height="1000" loading="lazy" alt="Fiscalize dashboard: four contract indicators, a list of items needing attention and a chart of measured value per month.">
+<figcaption>Fiscalize, dashboard. Screenshot of the running system, with demo data.</figcaption>
+</figure>
+</div>
+</section>
+<section class="secao escura" id="security">
+<div class="int">
+<p class="rotulo">Security</p>
+<h2>Security as a design rule, not a final step.</h2>
+<p class="entrada">Four principles apply to everything the company writes.</p>
+<ul class="principios">
+<li><h3>Per-organisation isolation</h3><p>Each public body or company sees only its own data. In Fiscalize the database itself enforces the separation, with PostgreSQL Row-Level Security.</p></li><li><h3>Hash-chained audit trail</h3><p>Every event stores the hash of the previous one. Changing an old record breaks the chain, and the break is visible.</p></li><li><h3>No secrets in code</h3><p>Keys and passwords stay out of the repository. What is public can be read in full without exposing anything from production.</p></li><li><h3>Strict content policy (CSP)</h3><p>The browser only accepts resources from the site itself. This page follows the rule: no inline script, no CDN, no tracker.</p></li>
+</ul>
+<div class="cadeia" data-cadeia
+ data-msg-integra="Chain intact: 4 of 4 records verify."
+ data-msg-quebrada="Chain broken from record {n} onward. The change does not go unnoticed."
+ data-msg-alterado="Content changed. Recomputed hash:"
+ data-msg-anterior="Previous hash no longer matches. Recomputed:"
+ data-sem-suporte="This browser does not offer SHA-256 on this page. The demo needs it.">
+<h3>See the chain at work</h3>
+<p>The hash of each record below is computed in your browser, with SHA-256, from its content and the previous hash. Edit the measurement value and watch what happens to the records that follow.</p>
+<p class="ficticio">Demonstração com dados fictícios · Demo with fictitious data</p>
+<ol class="elos">
+<li class="elo" data-elo="1" data-quando="2026-03-02 09:14 UTC" data-ator="admin.demo" data-acao="Contract CT-0000/2026 registered">
+<div><p class="elo-quem">#1 · 2026-03-02 09:14 UTC · admin.demo</p><div class="elo-acao"><span>Contract CT-0000/2026 registered</span></div></div>
+<p class="elo-hash"><span>previous <b data-anterior>…</b></span><span>hash <b data-hash>…</b></span><span class="elo-aviso" data-aviso></span></p>
+</li><li class="elo" data-elo="2" data-quando="2026-04-01 14:30 UTC" data-ator="fiscal.demo" data-acao="Measurement 01 entered, value">
+<div><p class="elo-quem">#2 · 2026-04-01 14:30 UTC · fiscal.demo</p><div class="elo-acao"><label for="campo-cadeia">Measurement 01 entered, value</label><input id="campo-cadeia" type="text" value="R$ 79.000,00" maxlength="20" autocomplete="off" spellcheck="false"></div></div>
+<p class="elo-hash"><span>previous <b data-anterior>…</b></span><span>hash <b data-hash>…</b></span><span class="elo-aviso" data-aviso></span></p>
+</li><li class="elo" data-elo="3" data-quando="2026-04-03 10:02 UTC" data-ator="controlador.demo" data-acao="Measurement 01 approved">
+<div><p class="elo-quem">#3 · 2026-04-03 10:02 UTC · controlador.demo</p><div class="elo-acao"><span>Measurement 01 approved</span></div></div>
+<p class="elo-hash"><span>previous <b data-anterior>…</b></span><span>hash <b data-hash>…</b></span><span class="elo-aviso" data-aviso></span></p>
+</li><li class="elo" data-elo="4" data-quando="2026-04-03 10:05 UTC" data-ator="admin.demo" data-acao="PDF dossier generated">
+<div><p class="elo-quem">#4 · 2026-04-03 10:05 UTC · admin.demo</p><div class="elo-acao"><span>PDF dossier generated</span></div></div>
+<p class="elo-hash"><span>previous <b data-anterior>…</b></span><span>hash <b data-hash>…</b></span><span class="elo-aviso" data-aviso></span></p>
+</li>
+</ol>
+<div class="cadeia-pe">
+<p class="veredito" data-veredito role="status" aria-live="polite">Computing…</p>
+<button type="button" data-restaurar hidden>Restore the original value</button>
+</div>
+</div>
+</div>
+</section>
+<section class="secao" id="roadmap">
+<div class="int">
+<p class="rotulo">Roadmap</p>
+<h2>What comes next.</h2>
+<p class="entrada">No promised dates. The order below is the order of work.</p>
+<ul class="rota">
+<li><h3>CestaGov</h3><span class="fase dev">In development</span><p>Reference price research under article 23 of Law 14.133: public sources, price basket, statistics and report.</p></li><li><h3>JurisBusca</h3><span class="fase dev">In development</span><p>Loading of official rulings and semantic search.</p></li><li><h3>EngiPlan</h3><span class="fase ">Planned</span><p>Public works budgeting: overhead and profit (BDI), detailed and summary sheets, unit cost breakdown (CPU), ABC curve and schedule. Today it exists as an early module inside ContrataGov.</p></li><li><h3>ConvênioGestão</h3><span class="fase ">Planned</span><p>Grant agreement management, starting from what ContrataGov already has: funding call radar, proposal and work plan.</p></li>
+</ul>
+</div>
+</section>
+<section class="secao contato" id="contact">
+<div class="int">
+<p class="rotulo">Contact</p>
+<h2>Talk to the founder.</h2>
+<p class="entrada">Leandro Santos answers at this address. To talk about investment, a pilot in a public body or code contributions.</p>
+<a class="email" href="mailto:lslicitacoes22@gmail.com">lslicitacoes22@gmail.com</a>
+<p class="outros">Code and work history: <a class="fora" href="https://github.com/LEANDRO2025-OFICIAL" rel="noopener">github.com/LEANDRO2025-OFICIAL</a></p>
+</div>
+</section>
+</main>
+<footer class="rodape">
+<div class="int">
+<p>LS AGI Brasil · GovTech · Founder: Leandro Santos</p>
+<p><a href="mailto:lslicitacoes22@gmail.com">lslicitacoes22@gmail.com</a> · <a href="https://github.com/LEANDRO2025-OFICIAL" rel="noopener">GitHub</a></p>
+<p>This page uses no cookies, no trackers and no external resources.</p>
+</div>
+</footer>
+</body>
+</html>

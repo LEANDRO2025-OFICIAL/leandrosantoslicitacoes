@@ -65,6 +65,7 @@ def header(root, current=''):
       {a('processos.html', 'Processos', 'processos')}
       {a('checklist-etp.html', 'Checklist do ETP', 'checklist')}
       {a('index.html#faq', 'Dúvidas', 'faq')}
+      {a('ls-agi/index.html', 'Softwares', 'softwares')}
     </ul>
     {'<a class="btn" href="#contato">Falar com especialista</a>' if current == 'empresas' else f'<a class="btn" href="{root}index.html#contato">Solicitar diagnóstico</a>'}
   </div>

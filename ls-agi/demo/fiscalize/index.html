@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="description" content="Demonstração navegável do Fiscalize: gestão e fiscalização de contratos públicos conforme a Lei 14.133/2021. Dados fictícios, sem cadastro.">
+<title>Fiscalize · Demonstração</title>
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<p class="ficticio">Demonstração com dados fictícios · Demo with fictitious data</p>
+
+<header class="topo">
+  <div class="int topo-linha">
+    <a class="marca" href="#/painel" aria-label="Fiscalize, ir para o painel">
+      <span class="marca-selo" aria-hidden="true">F</span>
+      <span class="marca-texto"><strong>Fiscalize</strong><small>Prefeitura de Vale Verde/XX</small></span>
+    </a>
+    <fieldset class="papeis">
+      <legend>Você está como</legend>
+      <div class="papeis-opcoes">
+        <label><input type="radio" name="papel" value="fiscal"><span>Fiscal</span></label>
+        <label><input type="radio" name="papel" value="controlador"><span>Gestor / Controle</span></label>
+        <label><input type="radio" name="papel" value="administrador"><span>Administrador</span></label>
+      </div>
+    </fieldset>
+  </div>
+  <nav class="menu" aria-label="Telas da demonstração">
+    <div class="int menu-lista">
+      <a href="#/painel" data-rota="painel">Painel</a>
+      <a href="#/contratos" data-rota="contratos">Contratos</a>
+      <a href="#/medicoes" data-rota="medicoes">Medições</a>
+      <a href="#/evidencias" data-rota="evidencias">Evidências</a>
+      <a href="#/trilha" data-rota="trilha">Trilha</a>
+      <a href="#/dossie" data-rota="dossie">Dossiê</a>
+    </div>
+  </nav>
+</header>
+
+<div class="int faixa-papel" id="faixa-papel" aria-live="polite"></div>
+<div class="int" id="aviso" role="status" aria-live="polite"></div>
+
+<main class="int" id="conteudo" tabindex="-1">
+  <p class="carregando">Preparando a demonstração…</p>
+  <noscript><p class="vazio">Esta demonstração precisa de JavaScript. Nada é enviado: tudo roda no seu navegador.</p></noscript>
+</main>
+
+<footer class="rodape">
+  <div class="int rodape-linha">
+    <p>Fiscalize é um produto da LS AGI Brasil (GovTech). MVP em desenvolvimento. Nesta demonstração nada sai do seu navegador.</p>
+    <p class="rodape-links">
+      <a href="../../index.html">LS AGI Brasil</a>
+      <a href="../../produtos/fiscalize.html">Sobre o Fiscalize</a>
+      <a href="https://github.com/LEANDRO2025-OFICIAL/fiscalize" rel="noopener">Código no GitHub</a>
+      <a href="mailto:lslicitacoes22@gmail.com">lslicitacoes22@gmail.com</a>
+      <button type="button" class="botao-link" data-acao="reiniciar">Reiniciar demo</button>
+    </p>
+  </div>
+</footer>
+
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

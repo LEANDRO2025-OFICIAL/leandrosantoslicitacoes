@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Fiscalize · LS AGI Brasil</title>
+<meta name="description" content="Gestão e fiscalização de contratos, da designação do fiscal ao dossiê em PDF para o Tribunal de Contas.">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="en" href="../en/products/fiscalize.html">
+<link rel="icon" type="image/svg+xml" href="../assets/img/marca.svg">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../assets/hub.css">
+
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+<div class="int">
+<a class="marca" href="../index.html" aria-label="LS AGI Brasil, página inicial">
+<svg class="marca-elo" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="12" height="12" rx="2.5"/><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/></svg>
+<span>LS AGI Brasil</span><small>GovTech</small></a>
+<nav class="nav" aria-label="Seções"><ul><li><a href="../index.html#produtos">Produtos</a></li><li><a href="../index.html#codigo-aberto">Código aberto</a></li><li><a href="../index.html#seguranca">Segurança</a></li><li><a href="../index.html#roadmap">Roadmap</a></li><li><a href="../index.html#contato">Contato</a></li></ul></nav>
+<div class="idioma" role="group" aria-label="Idioma">
+<a href="../produtos/fiscalize.html" lang="pt-BR" hreflang="pt-BR" aria-label="Português" aria-current="true">PT</a>
+<a href="../en/products/fiscalize.html" lang="en" hreflang="en" aria-label="English">EN</a>
+</div>
+</div>
+</header>
+
+<main id="conteudo">
+<div class="int">
+<p class="trilho"><a href="../index.html#produtos">Produtos</a> / Fiscalize</p>
+<header class="prod-abre">
+<p class="rotulo">Órgão público · <span class="estado mvp">MVP de código aberto</span></p>
+<h1>Fiscalize</h1>
+<p class="entrada">Fiscalização de contratos públicos com prova para o Tribunal de Contas.</p>
+<dl class="prod-ficha">
+<div><dt>Público</dt><dd>Órgãos públicos</dd></div><div><dt>Status</dt><dd>MVP de código aberto</dd></div><div><dt>Código</dt><dd>Aberto, licença MIT</dd></div><div><dt>Base técnica</dt><dd>TypeScript, Next.js, PostgreSQL com RLS</dd></div>
+</dl>
+</header>
+
+<section class="bloco">
+<h2>O problema</h2>
+<div class="corpo"><p>Fiscalizar contrato é uma das atividades mais auditadas da administração pública. Para cada contrato, o fiscal precisa acompanhar medições, glosas, recebimentos, evidências e ocorrências. No fim, precisa entregar um dossiê completo ao Tribunal de Contas.</p><p>A maior parte desse trabalho ainda é feita em planilha e papel. O resultado aparece depois: apontamento, multa e contrato anulado.</p></div>
+</section>
+
+<section class="bloco">
+<h2>Para quem</h2>
+<ul class="lista-tinta"><li>Fiscais e gestores de contrato.</li><li>Controle interno, que aprova o que o fiscal mediu.</li><li>Administradores do órgão.</li><li>Fornecedores, por um portal de consulta somente leitura, por CNPJ.</li></ul>
+</section>
+
+<section class="bloco">
+<h2>O que faz</h2>
+<div>
+<ul class="feitos"><li><h3>Contratos</h3><p>Cadastro manual ou importação do PNCP, com itens e designação de fiscal.</p></li><li><h3>Medições</h3><p>Saldo por item, glosa, aprovação com segregação de funções e recebimento.</p></li><li><h3>Evidências</h3><p>PDF, TXT, Word, PNG e JPG. Cada arquivo recebe um SHA-256.</p></li><li><h3>Ocorrências</h3><p>Registro com foto e geolocalização.</p></li><li><h3>Mapa 3D da obra</h3><p>Onde cada obra fiscalizada está.</p></li><li><h3>Trilha de auditoria</h3><p>Eventos encadeados por hash. Alteração posterior fica detectável.</p></li><li><h3>Dossiê em PDF</h3><p>O conjunto do contrato, pronto para o Tribunal de Contas.</p></li><li><h3>Portal do fornecedor</h3><p>Consulta somente leitura, por CNPJ.</p></li></ul>
+
+</div>
+</section>
+
+<section class="bloco largo">
+<h2>Como funciona</h2>
+<div class="diagrama"><svg class="dg-h" viewBox="0 0 1176 96" role="img" aria-label="Como funciona o Fiscalize: PNCP, O fiscal mede, O controlador aprova, Trilha encadeada, Dossiê em PDF."><g class="dg-fonte"><rect class="dg-caixa" x="2" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="104" y="32" text-anchor="middle">PNCP</text><text class="dg-s" x="104" y="53" text-anchor="middle">importação do contrato</text><text class="dg-s" x="104" y="70" text-anchor="middle">somente leitura</text></g><path class="dg-seta" d="M211 48H232"/><path class="dg-ponta" d="M239 48l-9 -5v10z"/><g class="dg-humano"><rect class="dg-caixa" x="244" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="346" y="32" text-anchor="middle">O fiscal mede</text><text class="dg-s" x="346" y="53" text-anchor="middle">saldo por item, glosa</text><text class="dg-s" x="346" y="70" text-anchor="middle">evidência anexada</text></g><path class="dg-seta" d="M453 48H474"/><path class="dg-ponta" d="M481 48l-9 -5v10z"/><g class="dg-humano"><rect class="dg-caixa" x="486" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="588" y="40" text-anchor="middle">O controlador aprova</text><text class="dg-s" x="588" y="61" text-anchor="middle">segregação de funções</text></g><path class="dg-seta" d="M695 48H716"/><path class="dg-ponta" d="M723 48l-9 -5v10z"/><g class="dg-auto"><rect class="dg-caixa" x="728" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="830" y="40" text-anchor="middle">Trilha encadeada</text><text class="dg-s" x="830" y="61" text-anchor="middle">SHA-256 em cada evento</text></g><path class="dg-seta" d="M937 48H958"/><path class="dg-ponta" d="M965 48l-9 -5v10z"/><g class="dg-saida"><rect class="dg-caixa" x="970" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="1072" y="40" text-anchor="middle">Dossiê em PDF</text><text class="dg-s" x="1072" y="61" text-anchor="middle">para o Tribunal de Contas</text></g></svg><svg class="dg-v" viewBox="0 0 324 560" role="img" aria-label="Como funciona o Fiscalize: PNCP, O fiscal mede, O controlador aprova, Trilha encadeada, Dossiê em PDF."><g class="dg-fonte"><rect class="dg-caixa" x="2" y="2" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="28" text-anchor="middle">PNCP</text><text class="dg-s" x="162" y="49" text-anchor="middle">importação do contrato</text><text class="dg-s" x="162" y="66" text-anchor="middle">somente leitura</text></g><path class="dg-seta" d="M162 91V108"/><path class="dg-ponta" d="M162 115l-5 -9h10z"/><g class="dg-humano"><rect class="dg-caixa" x="2" y="120" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="146" text-anchor="middle">O fiscal mede</text><text class="dg-s" x="162" y="167" text-anchor="middle">saldo por item, glosa</text><text class="dg-s" x="162" y="184" text-anchor="middle">evidência anexada</text></g><path class="dg-seta" d="M162 209V226"/><path class="dg-ponta" d="M162 233l-5 -9h10z"/><g class="dg-humano"><rect class="dg-caixa" x="2" y="238" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="272" text-anchor="middle">O controlador aprova</text><text class="dg-s" x="162" y="293" text-anchor="middle">segregação de funções</text></g><path class="dg-seta" d="M162 327V344"/><path class="dg-ponta" d="M162 351l-5 -9h10z"/><g class="dg-auto"><rect class="dg-caixa" x="2" y="356" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="390" text-anchor="middle">Trilha encadeada</text><text class="dg-s" x="162" y="411" text-anchor="middle">SHA-256 em cada evento</text></g><path class="dg-seta" d="M162 445V462"/><path class="dg-ponta" d="M162 469l-5 -9h10z"/><g class="dg-saida"><rect class="dg-caixa" x="2" y="474" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="508" text-anchor="middle">Dossiê em PDF</text><text class="dg-s" x="162" y="529" text-anchor="middle">para o Tribunal de Contas</text></g></svg><ul class="legenda"><li><i class="l-fonte"></i>Fonte pública</li><li><i class="l-humano"></i>Decisão de uma pessoa</li><li><i class="l-auto"></i>Passo automático</li><li><i class="l-saida"></i>Prova ou entrega</li></ul></div>
+</section>
+
+<section class="bloco largo">
+<h2>Telas</h2>
+<p>Capturas do sistema em execução, com dados de demonstração.</p>
+<div class="telas"><figure class="tela"><img src="../assets/img/fiscalize-painel.webp" width="1800" height="1000" loading="lazy" alt="Painel do órgão: contratos vigentes, valor medido e pontos de atenção."><figcaption>Painel do órgão: contratos vigentes, valor medido e pontos de atenção.</figcaption></figure><figure class="tela"><img src="../assets/img/fiscalize-medicoes.webp" width="1400" height="744" loading="lazy" alt="Medições, com saldo por item e aprovação."><figcaption>Medições, com saldo por item e aprovação.</figcaption></figure><figure class="tela"><img src="../assets/img/fiscalize-trilha.webp" width="1400" height="744" loading="lazy" alt="Trilha de auditoria: cada evento carrega o hash do anterior."><figcaption>Trilha de auditoria: cada evento carrega o hash do anterior.</figcaption></figure></div>
+</section>
+
+<section class="bloco">
+<h2>Segurança</h2>
+<ul class="lista-tinta"><li>Isolamento por organização no próprio banco: Row-Level Security do PostgreSQL. Cada órgão vê só os seus dados.</li><li>Segregação de funções entre fiscal, controlador e administrador.</li><li>Trilha de auditoria com eventos SHA-256 encadeados.</li><li>Integridade de evidência: todo arquivo enviado tem checksum SHA-256.</li><li>A integração com o PNCP é somente leitura.</li></ul>
+</section>
+
+<section class="bloco">
+<h2>Status, sem enfeite</h2>
+<div class="balanco">
+<div class="pronto"><h3>Pronto hoje</h3><ul class="lista-tinta"><li>As funcionalidades desta página estão no repositório.</li><li>Testes unitários e de ponta a ponta, TypeScript estrito e CI no GitHub Actions.</li><li>Roda localmente ou com Docker, com usuários de demonstração.</li></ul></div>
+<div class="falta"><h3>Limites e o que falta</h3><ul class="lista-tinta"><li>É um MVP. As capturas desta página usam dados de demonstração.</li><li>A demonstração deste site é estática: mostra as telas, não grava nada.</li></ul></div>
+</div>
+</section>
+
+<section class="bloco">
+<h2>Acesso</h2>
+<div>
+<div class="acessos"><a class="botao cheio seta" href="../demo/fiscalize/index.html">Abrir a demonstração</a><a class="botao fora" href="https://github.com/LEANDRO2025-OFICIAL/fiscalize" rel="noopener">Repositório no GitHub</a><a class="botao" href="mailto:lslicitacoes22@gmail.com?subject=Fiscalize">Falar sobre o Fiscalize</a></div>
+<p>A demonstração usa dados fictícios.</p>
+</div>
+</section>
+
+<nav class="outros-prod" aria-label="Outros produtos">
+<h2>Outros produtos</h2>
+<ul><li><a href="../produtos/ls-licitante.html">LS Licitante</a></li><li><a href="../produtos/contratagov.html">ContrataGov</a></li><li><a href="../produtos/cestagov.html">CestaGov</a></li><li><a href="../produtos/jurisbusca.html">JurisBusca</a></li><li><a href="../produtos/gerador-14133.html">Gerador 14.133</a></li></ul>
+</nav>
+</div>
+</main>
+<footer class="rodape">
+<div class="int">
+<p>LS AGI Brasil · GovTech · Fundador: Leandro Santos</p>
+<p><a href="mailto:lslicitacoes22@gmail.com">lslicitacoes22@gmail.com</a> · <a href="https://github.com/LEANDRO2025-OFICIAL" rel="noopener">GitHub</a></p>
+<p>Esta página não usa cookies, rastreadores nem recursos externos.</p>
+</div>
+</footer>
+</body>
+</html>

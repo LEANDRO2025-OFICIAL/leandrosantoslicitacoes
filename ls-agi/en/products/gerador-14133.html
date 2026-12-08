@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Gerador 14.133 · LS AGI Brasil</title>
+<meta name="description" content="Command-line tool that generates the draft documents of a tender process from a JSON file.">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="pt-BR" href="../../produtos/gerador-14133.html">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/marca.svg">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/hub.css">
+
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo">
+<div class="int">
+<a class="marca" href="../../en/index.html" aria-label="LS AGI Brasil, home page">
+<svg class="marca-elo" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="12" height="12" rx="2.5"/><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/></svg>
+<span>LS AGI Brasil</span><small>GovTech</small></a>
+<nav class="nav" aria-label="Sections"><ul><li><a href="../../en/index.html#products">Products</a></li><li><a href="../../en/index.html#open-source">Open source</a></li><li><a href="../../en/index.html#security">Security</a></li><li><a href="../../en/index.html#roadmap">Roadmap</a></li><li><a href="../../en/index.html#contact">Contact</a></li></ul></nav>
+<div class="idioma" role="group" aria-label="Language">
+<a href="../../produtos/gerador-14133.html" lang="pt-BR" hreflang="pt-BR" aria-label="Português">PT</a>
+<a href="../../en/products/gerador-14133.html" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a>
+</div>
+</div>
+</header>
+
+<main id="conteudo">
+<div class="int">
+<p class="trilho"><a href="../../en/index.html#products">Products</a> / Gerador 14.133</p>
+<header class="prod-abre">
+<p class="rotulo">Public body · <span class="estado ">Working prototype (CLI), open source</span></p>
+<h1>Gerador 14.133</h1>
+<p class="entrada">The draft documents of a tender process, generated from a single data file.</p>
+<dl class="prod-ficha">
+<div><dt>Audience</dt><dd>Public bodies</dd></div><div><dt>Status</dt><dd>Working prototype (CLI)</dd></div><div><dt>Code</dt><dd>Open, MIT licence</dd></div><div><dt>Stack</dt><dd>Python 3.10+, no runtime dependencies</dd></div>
+</dl>
+</header>
+
+<section class="bloco">
+<h2>The problem</h2>
+<div class="corpo"><p>Every procurement requires a large set of standardised documents: demand request (DFD), preliminary study (ETP), terms of reference (TR), tender notice, draft contracts. The requirement applies from small towns to federal agencies.</p><p>Most of it is still written by hand, inconsistently. It is a major source of the irregularities flagged by the Courts of Accounts.</p></div>
+</section>
+
+<section class="bloco">
+<h2>Who it is for</h2>
+<ul class="lista-tinta"><li>Procurement agents and tender departments.</li><li>Public managers who need to standardise their body's documents.</li><li>Bidding companies, for replies and appeals.</li></ul>
+</section>
+
+<section class="bloco">
+<h2>What it does</h2>
+<div>
+<ul class="feitos"><li><h3>Nine document types</h3><p>DFD, ETP, TR, tender notice, draft contract, draft price-registration minutes, suggested opinion, reply to challenge and appeal analysis.</p></li><li><h3>Applicable Court of Accounts</h3><p>Suggests the likely Court of Accounts from the government level and state entered, for the user to confirm.</p></li><li><h3>Critical analysis</h3><p>A checklist of issues Courts of Accounts often flag. It supports human review and does not replace a legal opinion.</p></li><li><h3>Small input</h3><p>One JSON with body, object, modality, value, deadline and case number.</p></li><li><h3>Pure Python</h3><p>Python 3.10 or later, no external runtime dependencies. Tested with pytest.</p></li></ul>
+
+</div>
+</section>
+
+<section class="bloco largo">
+<h2>How it works</h2>
+<div class="diagrama"><svg class="dg-h" viewBox="0 0 1176 96" role="img" aria-label="How it works: Gerador 14.133: Case data, Generator, Applicable court, Draft and analysis, The agent reviews."><g class="dg-humano"><rect class="dg-caixa" x="2" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="104" y="40" text-anchor="middle">Case data</text><text class="dg-s" x="104" y="61" text-anchor="middle">one JSON file</text></g><path class="dg-seta" d="M211 48H232"/><path class="dg-ponta" d="M239 48l-9 -5v10z"/><g class="dg-auto"><rect class="dg-caixa" x="244" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="346" y="40" text-anchor="middle">Generator</text><text class="dg-s" x="346" y="61" text-anchor="middle">nine document types</text></g><path class="dg-seta" d="M453 48H474"/><path class="dg-ponta" d="M481 48l-9 -5v10z"/><g class="dg-auto"><rect class="dg-caixa" x="486" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="588" y="40" text-anchor="middle">Applicable court</text><text class="dg-s" x="588" y="61" text-anchor="middle">municipal, state, federal</text></g><path class="dg-seta" d="M695 48H716"/><path class="dg-ponta" d="M723 48l-9 -5v10z"/><g class="dg-saida"><rect class="dg-caixa" x="728" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="830" y="32" text-anchor="middle">Draft and analysis</text><text class="dg-s" x="830" y="53" text-anchor="middle">typical irregularities</text><text class="dg-s" x="830" y="70" text-anchor="middle">flagged</text></g><path class="dg-seta" d="M937 48H958"/><path class="dg-ponta" d="M965 48l-9 -5v10z"/><g class="dg-humano"><rect class="dg-caixa" x="970" y="2" width="204" height="92" rx="8"/><text class="dg-t" x="1072" y="32" text-anchor="middle">The agent reviews</text><text class="dg-s" x="1072" y="53" text-anchor="middle">and signs. The draft</text><text class="dg-s" x="1072" y="70" text-anchor="middle">decides nothing.</text></g></svg><svg class="dg-v" viewBox="0 0 324 560" role="img" aria-label="How it works: Gerador 14.133: Case data, Generator, Applicable court, Draft and analysis, The agent reviews."><g class="dg-humano"><rect class="dg-caixa" x="2" y="2" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="36" text-anchor="middle">Case data</text><text class="dg-s" x="162" y="57" text-anchor="middle">one JSON file</text></g><path class="dg-seta" d="M162 91V108"/><path class="dg-ponta" d="M162 115l-5 -9h10z"/><g class="dg-auto"><rect class="dg-caixa" x="2" y="120" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="154" text-anchor="middle">Generator</text><text class="dg-s" x="162" y="175" text-anchor="middle">nine document types</text></g><path class="dg-seta" d="M162 209V226"/><path class="dg-ponta" d="M162 233l-5 -9h10z"/><g class="dg-auto"><rect class="dg-caixa" x="2" y="238" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="272" text-anchor="middle">Applicable court</text><text class="dg-s" x="162" y="293" text-anchor="middle">municipal, state, federal</text></g><path class="dg-seta" d="M162 327V344"/><path class="dg-ponta" d="M162 351l-5 -9h10z"/><g class="dg-saida"><rect class="dg-caixa" x="2" y="356" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="382" text-anchor="middle">Draft and analysis</text><text class="dg-s" x="162" y="403" text-anchor="middle">typical irregularities</text><text class="dg-s" x="162" y="420" text-anchor="middle">flagged</text></g><path class="dg-seta" d="M162 445V462"/><path class="dg-ponta" d="M162 469l-5 -9h10z"/><g class="dg-humano"><rect class="dg-caixa" x="2" y="474" width="320" height="84" rx="8"/><text class="dg-t" x="162" y="500" text-anchor="middle">The agent reviews</text><text class="dg-s" x="162" y="521" text-anchor="middle">and signs. The draft</text><text class="dg-s" x="162" y="538" text-anchor="middle">decides nothing.</text></g></svg><ul class="legenda"><li><i class="l-humano"></i>A person decides</li><li><i class="l-auto"></i>Automated step</li><li><i class="l-saida"></i>Proof or deliverable</li></ul></div>
+</section>
+
+<section class="bloco">
+<h2>Security</h2>
+<ul class="lista-tinta"><li>Runs on the user's machine, from the command line. The code makes no network calls.</li><li>No external runtime dependencies: less third-party code to audit.</li><li>The output is a draft. Review and signature belong to a public agent.</li></ul>
+</section>
+
+<section class="bloco">
+<h2>Status, no gloss</h2>
+<div class="balanco">
+<div class="pronto"><h3>Ready today</h3><ul class="lista-tinta"><li>Generators for the nine document types and the critical analysis, with tests.</li><li>Installation with pip from the repository.</li></ul></div>
+<div class="falta"><h3>Limits and what is missing</h3><ul class="lista-tinta"><li>It only exists as a command-line tool. There is no web interface.</li><li>There is no demo on this site: it is used locally, from the repository.</li><li>The generated texts start from templates. Each body must adapt and review them.</li></ul></div>
+</div>
+</section>
+
+<section class="bloco">
+<h2>Access</h2>
+<div>
+<div class="acessos"><a class="botao fora" href="https://github.com/LEANDRO2025-OFICIAL/licitacao-14133" rel="noopener">Repository on GitHub</a><a class="botao" href="mailto:lslicitacoes22@gmail.com?subject=Gerador%2014.133">Talk about Gerador 14.133</a></div>
+
+</div>
+</section>
+
+<nav class="outros-prod" aria-label="Other products">
+<h2>Other products</h2>
+<ul><li><a href="../../en/products/ls-licitante.html">LS Licitante</a></li><li><a href="../../en/products/fiscalize.html">Fiscalize</a></li><li><a href="../../en/products/contratagov.html">ContrataGov</a></li><li><a href="../../en/products/cestagov.html">CestaGov</a></li><li><a href="../../en/products/jurisbusca.html">JurisBusca</a></li></ul>
+</nav>
+</div>
+</main>
+<footer class="rodape">
+<div class="int">
+<p>LS AGI Brasil · GovTech · Founder: Leandro Santos</p>
+<p><a href="mailto:lslicitacoes22@gmail.com">lslicitacoes22@gmail.com</a> · <a href="https://github.com/LEANDRO2025-OFICIAL" rel="noopener">GitHub</a></p>
+<p>This page uses no cookies, no trackers and no external resources.</p>
+</div>
+</footer>
+</body>
+</html>
