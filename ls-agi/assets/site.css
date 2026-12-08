@@ -253,3 +253,7 @@ h2 { font-size: clamp(30px, 4vw, 42px); margin-bottom: 18px; }
 .selo-mapa { background: transparent; color: var(--fraco); border: 1px dashed var(--fraco); }
 .mapa-nota { margin-top: 24px; color: var(--suave); }
 @media (prefers-reduced-motion: reduce) { .sol, .filtro, .camada-itens span { transition: none; } .sol:hover, .filtro:hover, .camada-itens span:hover { transform: none; } }
+
+.fundador-numeros { display: grid; gap: 32px; }
+.fundador-orgao { border-left-color: var(--azul); }
+.fundador-numero span a { font-weight: 600; }
