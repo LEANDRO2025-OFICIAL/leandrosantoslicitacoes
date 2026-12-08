@@ -257,3 +257,4 @@ h2 { font-size: clamp(30px, 4vw, 42px); margin-bottom: 18px; }
 .fundador-numeros { display: grid; gap: 32px; }
 .fundador-orgao { border-left-color: var(--azul); }
 .fundador-numero span a { font-weight: 600; }
+.fundador-fonte { font-size: 13px; color: var(--fraco); }
