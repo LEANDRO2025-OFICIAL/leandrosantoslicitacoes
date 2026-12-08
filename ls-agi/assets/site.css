@@ -244,7 +244,7 @@ h2 { font-size: clamp(30px, 4vw, 42px); margin-bottom: 18px; }
 @media (min-width: 1040px) { .sols { grid-template-columns: 1fr 1fr 1fr; } }
 .sol { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: 12px; border: 1px solid var(--linha); background: var(--fundo); transition: transform .2s, box-shadow .2s, opacity .3s; }
 .sol:hover { transform: translateY(-2px); box-shadow: var(--sombra); }
-.sol[data-status="mapa"] { border-style: dashed; background: transparent; }
+.sol[data-status="mapa"], .sol[data-status="hibrida"] { border-style: dashed; background: transparent; }
 .sol[hidden] { display: none; }
 .sol-nome { font-weight: 600; line-height: 1.3; }
 .sol-desc { font-size: 14.5px; color: var(--suave); line-height: 1.5; flex: 1; }
