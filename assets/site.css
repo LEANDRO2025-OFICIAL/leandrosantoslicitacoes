@@ -178,3 +178,81 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold2)}
 .tblwrap{overflow-x:auto;margin:8px 0 40px}
 .acervo{min-width:900px;font-size:.88rem}
 .acervo td{vertical-align:top}
+
+/* ===== Redesenho 15/12: "os autos" =====
+   Gesto de assinatura: a página é um processo autuado. Uma lombada à esquerda
+   enche conforme a leitura e numera as folhas (fls.) de cada seção; no Método,
+   as quatro peças se empilham num dossiê fixo. Tudo decorativo fica aria-hidden. */
+@font-face{font-family:"Serifa";src:url("fontes/serifa-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Plex";src:url("fontes/plex-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex";src:url("fontes/plex-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Plex";src:url("fontes/plex-600.woff2") format("woff2");font-weight:600 700;font-display:swap}
+:root{--navy:#0a141e;--navy2:#0f1d2a;--card:#132434;--gold:#c9a45c;--gold2:#e6cb93;--paper:#f4f1ea}
+body{font-family:"Plex",system-ui,sans-serif;font-size:17px}
+h1,h2,h3,.brand b,.seal b,.stats strong,.step .k{font-family:"Serifa",Georgia,serif;font-weight:600;letter-spacing:-.015em}
+h1{font-size:clamp(2.5rem,6.2vw,5.2rem);line-height:1.02;letter-spacing:-.03em}
+h2{font-size:clamp(2rem,4.2vw,3.3rem);line-height:1.05;letter-spacing:-.025em}
+.hero h1 span{color:var(--gold2);display:block}
+.band{position:relative}
+
+/* lombada dos autos */
+.autos{position:fixed;left:0;top:0;bottom:0;width:clamp(10px,1.4vw,18px);z-index:30;background:var(--navy2);border-right:1px solid var(--line);pointer-events:none}
+.autos i{position:absolute;left:0;right:0;top:0;height:calc(var(--lido,0)*100%);background:linear-gradient(var(--gold),#8a6a2c)}
+.fls{position:absolute;right:max(4vw,18px);top:clamp(20px,3vw,34px);font-family:"Serifa",Georgia,serif;font-size:.85rem;color:var(--gold);letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.fls::before{content:"";width:46px;height:1px;background:currentColor;opacity:.6}
+.paper .fls{color:#8a6a2c}
+@media(max-width:700px){.autos{display:none}.fls{position:static;margin:0 0 14px;justify-content:flex-end}}
+
+/* hero: retrato como ficha autuada */
+.hero{padding-top:clamp(56px,8vw,110px);background:radial-gradient(ellipse 60% 50% at 80% 30%,rgba(201,164,92,.10),transparent 70%),var(--navy)}
+.portrait picture{border:1px solid rgba(201,164,92,.45);box-shadow:24px 24px 0 -1px var(--navy2),24px 24px 0 0 rgba(201,164,92,.35)}
+.carimbo{position:absolute;right:-18px;top:28px;width:132px;height:132px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--gold);font-family:"Serifa",Georgia,serif;font-size:.78rem;line-height:1.25;transform:rotate(-12deg);background:rgba(10,20,30,.55);backdrop-filter:none}
+.carimbo::before{content:"";position:absolute;inset:7px;border:1px dashed rgba(201,164,92,.7);border-radius:50%}
+.carimbo b{display:block;font-size:1.5rem;letter-spacing:.02em}
+@media(max-width:900px){.carimbo{right:10px;top:10px;width:104px;height:104px;font-size:.68rem}.carimbo b{font-size:1.15rem}}
+.stats strong{font-size:clamp(1.8rem,3.4vw,2.7rem)}
+
+/* cards como folhas pautadas */
+.paper .card{background:#fffdf8;border-color:var(--rule);box-shadow:0 1px 0 var(--rule),0 18px 30px -24px rgba(27,37,48,.35);position:relative}
+.paper .card::after{content:attr(data-fl);position:absolute;right:16px;top:14px;font-family:"Serifa",Georgia,serif;font-size:.78rem;color:#b39c6f}
+#dores .card{border-top:3px solid #8a6a2c}
+a.card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .2s}
+a.card:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 26px 40px -26px rgba(27,37,48,.55)}
+
+/* Método: dossiê fixo que recebe as peças */
+.metodo-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:44px;align-items:start}
+.metodo-grade .steps{grid-template-columns:1fr;margin-top:0;gap:0}
+.metodo-grade .step{min-height:46vh;padding:28px 0;border-top:1px solid var(--line)}
+html.mov .metodo-grade .step{opacity:.45;transition:opacity .4s}
+html.mov .metodo-grade .step.viva{opacity:1}
+.metodo-grade .step .k{font-size:3.2rem;display:block;line-height:1}
+.dossie{position:sticky;top:120px;height:min(62vh,520px)}
+.dossie .capa{position:absolute;inset:0;border:1px solid rgba(201,164,92,.5);background:var(--navy2);padding:26px;color:var(--mut);font-family:"Serifa",Georgia,serif}
+.dossie .capa b{display:block;color:var(--gold2);font-size:1.3rem;margin-top:6px}
+.dossie .folha{position:absolute;left:8%;right:8%;height:62%;bottom:6%;background:var(--paper);color:var(--ink);padding:20px 22px;border:1px solid var(--rule);box-shadow:0 20px 30px -18px rgba(0,0,0,.6);transform-origin:50% 100%}
+.dossie .folha small{font-family:"Serifa",Georgia,serif;color:#8a6a2c;font-size:.8rem}
+.dossie .folha strong{display:block;font-family:"Serifa",Georgia,serif;font-size:1.25rem;margin:6px 0 12px}
+.dossie .folha span{display:block;height:7px;background:#e5ddcf;margin:9px 0;border-radius:2px}
+.dossie .folha span:nth-child(odd){width:82%}
+.dossie .folha:nth-of-type(2){transform:translate(-2%,-8%) rotate(-2deg)}
+.dossie .folha:nth-of-type(3){transform:translate(2%,-16%) rotate(1.5deg)}
+.dossie .folha:nth-of-type(4){transform:translate(-1%,-24%) rotate(-1deg)}
+.dossie .folha:nth-of-type(5){transform:translate(1%,-32%) rotate(.6deg)}
+.dossie .selo{position:absolute;right:6%;bottom:2%;width:96px;height:96px;border:2px solid #8a6a2c;border-radius:50%;color:#8a6a2c;display:grid;place-items:center;font-family:"Serifa",Georgia,serif;font-size:.8rem;transform:rotate(-14deg);background:rgba(244,241,234,.85)}
+@media(max-width:900px){.metodo-grade{grid-template-columns:1fr}.dossie{display:none}.metodo-grade .step,html.mov .metodo-grade .step{min-height:0;opacity:1}}
+
+/* estados ocultos só com movimento */
+html.mov .dossie .folha{opacity:0;transform:translateY(40px) rotate(4deg)}
+html.mov .dossie .folha.entra{opacity:1;transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+html.mov .dossie .folha.entra:nth-of-type(2){transform:translate(-2%,-8%) rotate(-2deg)}
+html.mov .dossie .folha.entra:nth-of-type(3){transform:translate(2%,-16%) rotate(1.5deg)}
+html.mov .dossie .folha.entra:nth-of-type(4){transform:translate(-1%,-24%) rotate(-1deg)}
+html.mov .dossie .folha.entra:nth-of-type(5){transform:translate(1%,-32%) rotate(.6deg)}
+html.mov .dossie .selo{opacity:0;transform:rotate(-14deg) scale(1.8)}
+html.mov .dossie .selo.bate{opacity:1;transform:rotate(-14deg) scale(1);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+html.mov .carimbo{opacity:0;transform:rotate(-12deg) scale(1.9)}
+html.mov .carimbo.bate{opacity:1;transform:rotate(-12deg) scale(1);transition:transform .4s cubic-bezier(.3,1.6,.5,1) .6s,opacity .2s .6s}
+html.mov .revela{opacity:0;transform:translateY(22px)}
+html.mov .revela.visto{opacity:1;transform:none;transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.btn{transition:background .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
