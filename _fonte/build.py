@@ -3,7 +3,7 @@
 import os, sys, json
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/site'
-BASE = os.environ.get('BASE', 'https://leandro2025-oficial.github.io/leandrosantoslicitacoes/')
+BASE = os.environ.get('BASE', 'https://orgaos.lsagi.com.br/')
 WA = 'https://wa.me/5567993264269'
 IG = 'https://www.instagram.com/oficialleandrosantos/'
 
@@ -467,7 +467,7 @@ def processos():
 
 
 # ---------------- EMPRESAS ----------------
-ORG_URL = 'https://leandro2025-oficial.github.io/leandrosantoslicitacoes/'
+ORG_URL = 'https://orgaos.lsagi.com.br/'
 
 
 def empresas():
