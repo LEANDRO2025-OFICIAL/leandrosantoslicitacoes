@@ -219,7 +219,7 @@ def home():
       <div>
         <ul class="linha-tempo">
           <li><b>Exército Brasileiro, batalhão de suprimento</b><span>2014 a 2022. Contratações e suprimento na esfera federal.</span></li>
-          <li><b>Prefeitura de capital de MS</b><span>2024. Instrução de processos de grande porte.</span></li>
+          <li><b>Prefeitura de capital estadual</b><span>2024. Instrução de processos de grande porte.</span></li>
           <li><b>Consórcio intermunicipal de MS</b><span>2024 a 2025. Agente de contratação: certames consorciados da usina de asfalto e da frota.</span></li>
           <li><b>Atuação atual como agente público</b><span>Coordenação de compras em município e função de agente de contratação e pregoeiro em consórcio intermunicipal de MS.</span></li>
         </ul>
@@ -425,7 +425,7 @@ def checklist():
 
 
 
-GRUPOS = [('capital', 'Prefeitura de capital de MS'),
+GRUPOS = [('capital', 'Prefeitura de capital estadual'),
           ('municipio', 'Prefeitura de município de MS'),
           ('consorcio', 'Consórcios intermunicipais de MS')]
 COLS = ['Ano', 'Documento', 'Modalidade', 'Objeto', 'Valor estimado', 'Atuação comprovada no documento']
