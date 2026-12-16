@@ -1,19 +1,83 @@
 (function () {
-  var WA = '5567993264269';
+  'use strict';
+  var EMAIL = 'lslicitacoes22@gmail.com';
+  var doc = document.documentElement;
+  doc.classList.add('js');
+
+  /* Tema */
+  var temaBotao = document.querySelector('.tema-botao');
+  function temaAtual() {
+    var t = doc.getAttribute('data-tema');
+    if (t) return t;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+  }
+  function rotular() {
+    if (!temaBotao) return;
+    var atual = temaAtual();
+    var proximo = atual === 'escuro' ? 'claro' : 'escuro';
+    temaBotao.textContent = temaBotao.getAttribute('data-rotulo-' + proximo);
+    temaBotao.setAttribute('aria-pressed', atual === 'escuro' ? 'true' : 'false');
+  }
+  if (temaBotao) {
+    temaBotao.addEventListener('click', function () {
+      var novo = temaAtual() === 'escuro' ? 'claro' : 'escuro';
+      doc.setAttribute('data-tema', novo);
+      try { localStorage.setItem('ls-tema', novo); } catch (e) {}
+      rotular();
+    });
+    rotular();
+  }
+
+  /* Ano do rodapé */
   var y = document.getElementById('ano');
   if (y) y.textContent = new Date().getFullYear();
 
-  var b = document.querySelector('.burger'), m = document.querySelector('.menu');
-  if (b && m) {
-    b.addEventListener('click', function () {
-      var open = m.classList.toggle('open');
-      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  /* Menu */
+  var topo = document.getElementById('topo');
+  var botao = document.querySelector('.menu-botao');
+  var menu = document.getElementById('menu');
+  function fechar() { if (menu) menu.classList.remove('aberto'); if (botao) botao.setAttribute('aria-expanded', 'false'); }
+  if (botao && menu) {
+    botao.addEventListener('click', function () {
+      var aberto = menu.classList.toggle('aberto');
+      botao.setAttribute('aria-expanded', aberto ? 'true' : 'false');
     });
-    m.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') { m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') fechar(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.classList.contains('aberto')) { fechar(); botao.focus(); }
     });
   }
 
+  function aoRolar() { if (topo) topo.classList.toggle('rolou', window.scrollY > 8); }
+  window.addEventListener('scroll', aoRolar, { passive: true });
+  aoRolar();
+
+  /* Seção atual no menu da página inicial (não é animação, vale sempre) */
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.topo .menu a[href^="#"], .topo .menu a[href^="index.html#"]'));
+    if (!document.body.classList.contains('inicio') || !links.length) return;
+    var secoes = [];
+    Array.prototype.forEach.call(document.querySelectorAll('main > section[id]'), function (el) {
+      var l = links.filter(function (a) { return a.getAttribute('href').split('#')[1] === el.id; })[0];
+      if (l) secoes.push({ el: el, link: l });
+    });
+    var agendado = false;
+    function atualizar() {
+      agendado = false;
+      var linha = window.innerHeight * 0.35, atual = null;
+      secoes.forEach(function (s) {
+        var r = s.el.getBoundingClientRect();
+        if (r.top <= linha && r.bottom > linha) atual = s.link;
+      });
+      links.forEach(function (a) { if (a === atual) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+    }
+    function pedir() { if (!agendado) { agendado = true; window.requestAnimationFrame(atualizar); } }
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir);
+    atualizar();
+  })();
+
+  /* Formulário: abre o e-mail do visitante já redigido */
   var f = document.getElementById('f');
   if (f) {
     f.addEventListener('submit', function (e) {
@@ -22,106 +86,19 @@
       var out = document.getElementById('f-msg-out');
       out.textContent = '';
       if (!g('nome') || !g('inst') || !g('cid') || g('msg').length < 10) {
-        out.textContent = 'Preencha nome, ' + (f.dataset.inst || 'órgão').toLowerCase() + ', cidade/UF e a necessidade (mínimo de 10 caracteres).';
+        out.textContent = 'Preencha nome, órgão, cidade/UF e a necessidade (mínimo de 10 caracteres).';
         return;
       }
-      var t = (f.dataset.intro || 'Olá, Leandro. Gostaria de solicitar um diagnóstico institucional.') + '\n\n' +
-        'Nome: ' + g('nome') + '\n' + (f.dataset.inst || 'Órgão') + ': ' + g('inst') +
-        (g('cargo') ? '\n' + (f.dataset.inst ? 'Ramo' : 'Cargo') + ': ' + g('cargo') : '') +
+      var t = 'Olá, Leandro. Gostaria de solicitar um diagnóstico institucional.\n\n' +
+        'Nome: ' + g('nome') + '\nÓrgão: ' + g('inst') +
+        (g('cargo') ? '\nCargo: ' + g('cargo') : '') +
         '\nCidade/UF: ' + g('cid') + '\nNecessidade: ' + g('msg');
-      var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
-      var w = null;
-      try { w = window.open(url, '_blank', 'noopener'); } catch (x) { w = null; }
-      if (!w) {
-        var a = document.createElement('a');
-        a.href = url; a.target = '_blank'; a.rel = 'noopener';
-        a.textContent = 'Toque aqui para abrir a mensagem no WhatsApp';
-        out.appendChild(a);
-      }
+      var url = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Diagnóstico institucional: ' + g('inst')) + '&body=' + encodeURIComponent(t);
+      var a = document.createElement('a');
+      a.href = url;
+      a.textContent = 'Toque aqui para abrir a mensagem no seu e-mail';
+      out.appendChild(a);
+      window.location.href = url;
     });
-  }
-})();
-
-/* Redesenho 15/12: os autos (decorativo, aria-hidden; respeita prefers-reduced-motion) */
-(function () {
-  var h = document.documentElement;
-  var mov = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) && 'IntersectionObserver' in window;
-  if (mov) h.classList.add('mov');
-  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
-  function fl(n) { return 'fls. ' + (n < 10 ? '0' + n : n); }
-
-  // lombada que enche com a leitura
-  var lomb = el('div', 'autos'); lomb.setAttribute('aria-hidden', 'true'); lomb.appendChild(el('i'));
-  document.body.appendChild(lomb);
-  var pend = false;
-  function lido() {
-    pend = false;
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    lomb.style.setProperty('--lido', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
-  }
-  window.addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(lido); } }, { passive: true });
-  lido();
-
-  // numeração das folhas por seção e por cartão
-  var n = 1;
-  document.querySelectorAll('main > section').forEach(function (s) {
-    var w = s.querySelector('.wrap');
-    if (!w || s.classList.contains('hero')) return;
-    n += 1;
-    var f = el('span', 'fls', fl(n)); f.setAttribute('aria-hidden', 'true');
-    w.insertBefore(f, w.firstChild);
-    s.querySelectorAll('.card').forEach(function (c, i) { c.setAttribute('data-fl', fl(n) + '.' + (i + 1)); });
-    if (mov) s.querySelectorAll('h2, .lead, .card, .step, .tl li, .tbl, details').forEach(function (x) { x.classList.add('revela'); });
-  });
-
-  // carimbo no retrato
-  var p = document.querySelector('.portrait');
-  if (p) {
-    var c = el('div', 'carimbo'); c.setAttribute('aria-hidden', 'true');
-    c.appendChild(el('b', null, 'fls. 01')); c.appendChild(document.createTextNode('autos em ordem'));
-    p.appendChild(c);
-    if (mov) requestAnimationFrame(function () { c.classList.add('bate'); });
-  }
-
-  // Método: dossiê fixo que recebe uma peça por etapa
-  var steps = document.querySelector('#metodo .steps');
-  var dos = null;
-  if (steps) {
-    var grade = el('div', 'metodo-grade');
-    steps.parentNode.insertBefore(grade, steps);
-    grade.appendChild(steps);
-    dos = el('div', 'dossie'); dos.setAttribute('aria-hidden', 'true');
-    var capa = el('div', 'capa', 'Processo administrativo'); capa.appendChild(el('b', null, 'Contratação pública'));
-    dos.appendChild(capa);
-    steps.querySelectorAll('.step').forEach(function (st, i) {
-      var t = st.querySelector('h3'), k = st.querySelector('.k');
-      var fo = el('div', 'folha');
-      fo.appendChild(el('small', null, (k ? k.textContent : i + 1) + ', ' + fl(i + 2)));
-      fo.appendChild(el('strong', null, t ? t.textContent : ''));
-      for (var j = 0; j < 5; j++) fo.appendChild(el('span'));
-      dos.appendChild(fo);
-    });
-    var selo = el('div', 'selo', 'conferido'); dos.appendChild(selo);
-    grade.appendChild(dos);
-  }
-
-  if (!mov) return;
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -10% 0px' });
-  document.querySelectorAll('.revela').forEach(function (x) { io.observe(x); });
-
-  if (steps && dos) {
-    var folhas = dos.querySelectorAll('.folha'), lista = steps.querySelectorAll('.step');
-    var io2 = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var i = Array.prototype.indexOf.call(lista, e.target);
-        lista.forEach(function (s, k) { s.classList.toggle('viva', k === i); });
-        folhas.forEach(function (f, k) { f.classList.toggle('entra', k <= i); });
-        dos.querySelector('.selo').classList.toggle('bate', i === lista.length - 1);
-      });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    lista.forEach(function (s) { io2.observe(s); });
   }
 })();
