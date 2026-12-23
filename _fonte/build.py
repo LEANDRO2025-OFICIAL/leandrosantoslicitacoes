@@ -7,7 +7,6 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else '.'
 BASE = os.environ.get('BASE', 'https://leandro2025-oficial.github.io/leandrosantoslicitacoes/')
 IG = 'https://www.instagram.com/oficialleandrosantos/'
 EMAIL = 'lslicitacoes22@gmail.com'
-EMPRESAS = 'https://leandro2025-oficial.github.io/Site-Empresas/'
 BLOG = 'https://leandro2025-oficial.github.io/blog-lslicitacoes'
 
 CSP = ("default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; "
@@ -183,7 +182,7 @@ def home():
         <div class="lado lado-vende"><h3>Na empresa que vende</h3><p>Assessorou empresas licitantes. Sabe qual exigência vira impugnação e o que afasta um bom fornecedor.</p></div>
       </div>
     </div>
-    <figure class="retrato">
+    <figure class="foto-links">
       <picture>
         <source srcset="assets/leandro-santos.webp" type="image/webp">
         <img src="assets/leandro-santos.jpg" width="720" height="1260" alt="Leandro Santos, especialista em licitações e contratos públicos" loading="lazy">
@@ -545,33 +544,21 @@ def links():
     def folha(href, titulo, texto, tipo):
         return f'''<li><a class="folha" href="{href}"><span class="folha-tipo">{tipo}</span><strong>{titulo}</strong><span class="folha-texto">{texto}</span></a></li>'''
 
-    desc = 'Todos os links de Leandro Santos: site e blog para órgãos públicos, site e blog para empresas que vendem ao governo.'
-    return head('Links de Leandro Santos, LS Licitações', desc, '../', 'links/').replace(
+    desc = 'Site e blog de Leandro Santos para quem compra pelo órgão público: estudo técnico, termo de referência, edital e fiscalização.'
+    return head('Leandro Santos: links para órgãos públicos', desc, '../', 'links/').replace(
         '<script src="../assets/site.js" defer></script>', '<link rel="stylesheet" href="../assets/links.css">') + f'''</head>
-<body class="links noite">
+<body class="links links-orgao">
 <main>
-  <header class="quem">
-    <img src="../assets/leandro-santos.webp" width="720" height="1260" alt="Leandro Santos">
+  <div class="foto-links"><img src="../assets/leandro-santos.webp" width="720" height="1260" alt="Leandro Santos"></div>
+  <div class="lista-links">
     <h1>Leandro Santos</h1>
-    <p>Os dois lados da licitação. <b>Escolha o seu.</b></p>
-  </header>
-  <div class="escolha">
-    <section class="lado lado-orgao" aria-labelledby="t-orgao">
-      <h2 id="t-orgao">Eu compro pelo órgão público</h2>
-      <ul>
-        {folha('../', 'Assessoria para órgãos', 'Estudo técnico, termo de referência e edital.', 'Site')}
-        {folha(BLOG + '/para-orgaos-publicos/', 'Blog para órgãos', 'Planejamento, preços, edital e fiscalização.', 'Blog')}
-      </ul>
-    </section>
-    <section class="lado lado-empresa" aria-labelledby="t-empresa">
-      <h2 id="t-empresa">Minha empresa vende para o governo</h2>
-      <ul>
-        {folha(EMPRESAS, 'Assessoria para empresas', 'Habilitação, proposta, lances, recursos e contrato.', 'Site')}
-        {folha(BLOG + '/para-fornecedores/', 'Blog para fornecedores', 'Prazos, impugnação, recursos e oportunidades.', 'Blog')}
-      </ul>
-    </section>
+    <p class="fala-links">Licitação e contratos para quem compra pelo órgão público.</p>
+    <ul>
+      {folha('../', 'Assessoria para órgãos', 'Estudo técnico, termo de referência e edital.', 'Site')}
+      {folha(BLOG + '/para-orgaos-publicos/', 'Blog para órgãos', 'Planejamento, preços, edital e fiscalização.', 'Blog')}
+      {folha('mailto:' + EMAIL, 'Falar comigo', EMAIL, 'E-mail')}
+    </ul>
   </div>
-  <p class="contato"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
 </main>
 </body>
 </html>
