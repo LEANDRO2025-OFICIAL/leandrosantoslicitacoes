@@ -8,7 +8,7 @@ BASE = os.environ.get('BASE', 'https://leandro2025-oficial.github.io/leandrosant
 IG = 'https://www.instagram.com/oficialleandrosantos/'
 EMAIL = 'lslicitacoes22@gmail.com'
 
-CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; "
+CSP = ("default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; "
        "connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; "
        "upgrade-insecure-requests")
 
@@ -19,6 +19,13 @@ SERVICOS = [
     ('saneamento-e-controle', 'Saneamento e Tribunais de Contas', 'Correção de processos e subsídios técnicos para responder a apontamentos.'),
     ('capacitacao', 'Capacitação de servidores', 'Treinamento in loco para agentes de contratação, equipes de apoio e fiscais.'),
 ]
+
+
+ABERTURA = '''<link rel="stylesheet" href="assets/abertura.css">
+<script src="assets/cena3d.js" defer></script>
+<script src="assets/cena-tema.js" defer></script>
+<script src="assets/abertura.js" defer></script>
+'''
 
 
 def head(title, desc, root, path, home=False):
@@ -39,17 +46,15 @@ def head(title, desc, root, path, home=False):
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}assets/og.jpg">
-<meta name="theme-color" content="#10203a">
+<meta name="theme-color" content="#08162b">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{root}assets/fontes/serifa-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{root}assets/fontes/plex-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/site.css">
 <script src="{root}assets/tema.js"></script>
-<script src="{root}assets/vendor/gsap.min.js" defer></script>
-<script src="{root}assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="{root}assets/endereco.js" defer></script>
 <script src="{root}assets/site.js" defer></script>
-<script src="{root}assets/movimento.js" defer></script>
-{f'<script src="{root}assets/home-efeitos.js" defer></script>' + chr(10) if home else ''}'''
+{ABERTURA if home else ''}'''
 
 
 def header(root, current='', home=False):
@@ -98,7 +103,7 @@ def footer(root):
         <li><a href="{root}checklist-etp.html">Checklist gratuito do ETP</a></li>
       </ul></div>
     </div>
-    <p class="rodape-nota">Os serviços são técnico-administrativos e não incluem consultoria jurídica, privativa da advocacia (Lei nº 8.906/1994, art. 1º, II), nem substituem o parecer jurídico do art. 53 da Lei nº 14.133/2021. A escolha da forma de contratação e a caracterização de dispensa ou inexigibilidade competem exclusivamente à autoridade contratante. © <span id="ano">2026</span> LS Licitações.</p>
+    <p class="rodape-nota">Os serviços são técnico-administrativos e não incluem consultoria jurídica, privativa da advocacia, nem substituem o parecer jurídico do órgão. A escolha da forma de contratação e a caracterização de dispensa ou inexigibilidade competem exclusivamente à autoridade contratante. © <span id="ano">2026</span> LS Licitações.</p>
   </div>
 </footer>
 </body>
@@ -135,44 +140,80 @@ def esc(s):
 def home():
     r = ''
     top = ''.join(f'<tr><td>{esc(p["objeto"])}</td><td class="v">{brl(p["valor_num"])}</td></tr>' for p in sorted(PROC, key=lambda x: -(x['valor_num'] or 0))[:3])
-    cards = ''.join(f'<a class="servico" href="servicos/{s}.html"><span class="servico-brilho" aria-hidden="true"></span><span class="rotulo">Serviço</span><h3>{t}</h3><p>{d}</p><span class="mais">Ver detalhes</span></a>' for s, t, d in SERVICOS)
-    cards += '<div class="servico servico-extra"><span class="rotulo">Também contratáveis</span><ul class="lista"><li>Editais e minutas de contrato</li><li>Pesquisa de preços (art. 23)</li><li>Mapa de riscos</li><li>Instrução de dispensa e inexigibilidade</li><li>Registro de preços e gestão de atas</li><li>Notas técnicas</li></ul></div>'
+    cards = ''.join(f'<a class="servico" href="servicos/{s}.html"><h3>{t}</h3><p>{d}</p><span class="mais">Ver detalhes</span></a>' for s, t, d in SERVICOS)
+    cards += '<div class="servico servico-extra"><span class="rotulo">Também contratáveis</span><ul class="lista"><li>Editais e minutas de contrato</li><li>Pesquisa de preços</li><li>Mapa de riscos</li><li>Instrução de dispensa e inexigibilidade</li><li>Registro de preços e gestão de atas</li><li>Notas técnicas</li></ul></div>'
     html = head('Leandro Santos | Licitações e Contratos para Órgãos Públicos',
                 'Leandro Santos, LS Licitações: ETP, termo de referência, editais, PCA e saneamento de processos para órgãos públicos, conforme a Lei nº 14.133/2021. 9 anos de atuação.',
                 r, '', home=True).replace('</head>', '', 0) + jsonld() + header(r, home=True) + f'''
-<section class="abertura">
+<section class="palco3d" id="inicio" aria-label="Apresentação">
+  <div class="palco3d-fixo">
+    <canvas class="palco3d-tela" aria-hidden="true"></canvas>
+    <div class="fala fala-abre">
+      <p class="cena-publico">Assessoria em licitações para órgãos públicos</p>
+      <h1>Feito por quem já esteve dos dois lados da licitação.</h1>
+      <p>No órgão que compra e na empresa que vende. Leandro Santos pega a demanda da secretaria e ajuda a sua equipe a montar o processo inteiro: estudo técnico, termo de referência, pesquisa de preços, edital e plano anual.</p>
+      <div class="cena-acoes"><a href="#contato">Solicitar diagnóstico</a><a href="#o-que-faz">Entender o serviço</a></div>
+    </div>
+    <div class="fala">
+      <h2>Cada folha é lida pelos dois lados.</h2>
+      <p>Quem compra precisa justificar a escolha. Quem vende procura a exigência que não se explica. O processo é revisto com os dois olhares antes de sair do órgão.</p>
+    </div>
+    <div class="fala">
+      <h2>Na ordem, numerado e conferido.</h2>
+      <p>Demanda, estudo, preços, termo e edital dizem a mesma coisa. A minuta é entregue à equipe, que revisa, decide e assina.</p>
+    </div>
+    <div class="fala">
+      <h2>Processo bem instruído sustenta o órgão.</h2>
+      <p>Quando o controle perguntar, a resposta já está nos autos.</p>
+      <div class="cena-acoes"><a href="#contato">Solicitar diagnóstico</a><a href="#servicos">Ver os serviços</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="abertura sobe" id="quem">
   <div class="int abertura-grade">
     <div class="abertura-texto">
-      <p class="sobretitulo">Lei nº 14.133/2021, municípios, consórcios e órgãos federais</p>
-      <h1>Processos de contratação instruídos para <span class="destaque">resistir ao controle.<svg class="traco" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 6 C 18 1, 34 10, 52 5 S 86 3, 99 6"/></svg></span></h1>
-      <p class="lead">Planejamento, editais e governança das contratações para órgãos públicos. Da demanda à homologação, com documentos coerentes entre si e prontos para a análise do Tribunal de Contas.</p>
-      <div class="acoes">
-        <a class="botao botao-cheio" href="#contato">Solicitar diagnóstico institucional</a>
-        <a class="botao botao-linha" href="checklist-etp.html">Baixar checklist do ETP</a>
+      <p class="sobretitulo">Quem faz</p>
+      <h2 class="titulo-grande">Duas cadeiras, o mesmo processo.</h2>
+      <p class="lead">Leandro Santos trabalha com contratações públicas há 9 anos. Conhece a mesa de quem precisa comprar e a de quem lê o edital para decidir se participa.</p>
+      <div class="lados">
+        <div class="lado"><h3>No órgão que compra</h3><p>Coordenou compras, conduziu pregões e foi agente de contratação. Sabe como a demanda chega e onde o processo trava.</p></div>
+        <div class="lado lado-vende"><h3>Na empresa que vende</h3><p>Assessorou empresas licitantes. Sabe qual exigência vira impugnação e o que afasta um bom fornecedor.</p></div>
       </div>
     </div>
     <figure class="retrato">
-      <div class="retrato-moldura">
-        <svg class="folha" viewBox="0 0 100 123" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 0 H89 L100 10 V123 H0 Z M89 0 V10 H100"/></svg>
-        <picture>
-          <source srcset="assets/leandro-santos.webp" type="image/webp">
-          <img src="assets/leandro-santos.jpg" width="720" height="1260" alt="Leandro Santos, especialista em licitações e contratos públicos" fetchpriority="high">
-        </picture>
-      </div>
+      <picture>
+        <source srcset="assets/leandro-santos.webp" type="image/webp">
+        <img src="assets/leandro-santos.jpg" width="720" height="1260" alt="Leandro Santos, especialista em licitações e contratos públicos" loading="lazy">
+      </picture>
       <figcaption class="retrato-legenda"><b>Leandro Santos da Silva</b><span>Agente de contratação e pregoeiro, com 9 anos de atuação em contratações públicas.</span></figcaption>
     </figure>
   </div>
   <div class="int numeros">
     <div class="numeros-grade">
-      <div class="numero"><strong><span class="cont" data-fim="9">9</span> anos</strong><span>de atuação em contratações públicas</span></div>
-      <div class="numero"><strong>R$ <span class="cont" data-fim="69">69</span> mi+</strong><span>em processos documentados (2024–2026)</span></div>
-      <div class="numero"><strong><span class="cont" data-fim="3">3</span> esferas</strong><span>federal, municipal e consorcial</span></div>
+      <div class="numero"><strong>9 anos</strong><span>de atuação em contratações públicas</span></div>
+      <div class="numero"><strong>R$ 69 mi+</strong><span>em processos documentados (2024 a 2026)</span></div>
+      <div class="numero"><strong>3 esferas</strong><span>federal, municipal e consorcial</span></div>
       <div class="numero"><strong>14.133</strong><span>atuação integral na nova lei</span></div>
     </div>
   </div>
 </section>
 
-<section class="secao secao-papel" id="dores">
+<section class="secao secao-papel" id="o-que-faz">
+  <div class="int">
+    <p class="sobretitulo">O serviço, sem rodeio</p>
+    <h2 class="secao-titulo">O que Leandro faz para o órgão.</h2>
+    <dl class="resumo">
+      <div class="resumo-linha"><dt>O que é</dt><dd>Assessoria técnica feita por uma pessoa, não um software. Ele trabalha junto com a equipe de compras na preparação dos processos de licitação.</dd></div>
+      <div class="resumo-linha"><dt>Para quem</dt><dd>Prefeituras, câmaras, consórcios e outros órgãos com equipe pequena, processo parado ou apontamento para responder.</dd></div>
+      <div class="resumo-linha"><dt>O que resolve</dt><dd>Documento que contradiz outro, preço sem base, termo de referência copiado e edital que volta com impugnação.</dd></div>
+      <div class="resumo-linha"><dt>O que entrega</dt><dd>Minutas de estudo técnico, termo de referência, edital e plano anual, relatório de conformidade e treinamento da equipe.</dd></div>
+      <div class="resumo-linha"><dt>O que não faz</dt><dd>Não decide pelo órgão, não assina no lugar do servidor e não substitui o parecer jurídico. Também não promete resultado de julgamento.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="secao noite" id="dores">
   <div class="int">
     <p class="sobretitulo">Onde os processos falham</p>
     <h2 class="secao-titulo">Seis problemas que se repetem nos órgãos.</h2>
@@ -192,7 +233,7 @@ def home():
   <div class="int">
     <p class="sobretitulo">Serviços</p>
     <h2 class="secao-titulo">O que o órgão pode contratar.</h2>
-    <p class="lead">Frentes contratáveis isoladamente ou em conjunto, conforme a necessidade da unidade.</p>
+    <p class="lead">Cada serviço pode ser contratado sozinho ou em conjunto, conforme a necessidade do órgão.</p>
     <div class="servicos-grade">{cards}</div>
   </div>
 </section>
@@ -201,7 +242,7 @@ def home():
   <div class="int">
     <p class="sobretitulo">Método</p>
     <h2 class="secao-titulo">Quatro etapas, um processo rastreável.</h2>
-    <div class="etapas">
+    <div class="etapas" data-rola>
       <div class="etapa"><span class="num">I</span><h3>Diagnóstico</h3><p>Leitura dos processos, da estrutura e dos apontamentos já recebidos.</p><em>Entrega: relatório com matriz de prioridades</em></div>
       <div class="etapa"><span class="num">II</span><h3>Planejamento</h3><p>DFD, ETP, pesquisa de preços, TR e mapa de riscos encadeados.</p><em>Entrega: conjunto documental rastreável</em></div>
       <div class="etapa"><span class="num">III</span><h3>Edital e certame</h3><p>Edital coerente com o TR e apoio técnico até a homologação.</p><em>Entrega: edital consistente e certame acompanhado</em></div>
@@ -242,14 +283,14 @@ def home():
   </div>
 </section>
 
-<section class="secao secao-papel" id="integridade">
+<section class="secao noite" id="integridade">
   <div class="int">
     <p class="sobretitulo">Integridade</p>
     <h2 class="secao-titulo">Regras que sigo antes de aceitar um contrato.</h2>
     <ul class="selo-caixa">
-      <li>Não presto serviços ao ente em que exerço cargo ou função pública, nem aos entes integrantes do consórcio em que atuo como agente de contratação (Lei nº 14.133/2021, art. 9º, e Lei nº 8.429/1992, art. 9º, VIII).</li>
+      <li>Não presto serviços ao ente em que exerço cargo ou função pública, nem aos entes integrantes do consórcio em que atuo como agente de contratação.</li>
       <li>Não utilizo nem divulgo informações internas de processos em que atuei como agente público.</li>
-      <li>O trabalho é técnico-administrativo: não substitui o parecer jurídico do art. 53 nem a decisão da autoridade competente.</li>
+      <li>O trabalho é técnico-administrativo: não substitui o parecer jurídico nem a decisão da autoridade competente.</li>
     </ul>
   </div>
 </section>
@@ -259,11 +300,11 @@ def home():
     <p class="sobretitulo">Dúvidas frequentes</p>
     <h2 class="secao-titulo">Perguntas que os gestores fazem.</h2>
     <div class="perguntas">
-    <details><summary>Como o órgão pode contratar o serviço?<span class="traco-faq" aria-hidden="true"></span></summary><p>A forma é definida pelo próprio órgão, após sua análise. Conforme o valor e o objeto, pode ser dispensa em razão do valor (art. 75, II) ou, quando presentes os requisitos legais, inexigibilidade (art. 74, III, com a notória especialização definida no § 3º). A caracterização é sempre da Administração.</p></details>
-    <details><summary>A assessoria substitui a procuradoria ou o parecer jurídico?<span class="traco-faq" aria-hidden="true"></span></summary><p>Não. O trabalho é técnico-administrativo e não envolve consultoria jurídica, privativa da advocacia (Lei nº 8.906/1994, art. 1º, II). O parecer do art. 53 continua com o órgão de assessoramento jurídico.</p></details>
-    <details><summary>Atende municípios pequenos?<span class="traco-faq" aria-hidden="true"></span></summary><p>Sim. Boa parte do método foi construída em municípios de pequeno porte, com equipes reduzidas.</p></details>
-    <details><summary>O trabalho é remoto ou presencial?<span class="traco-faq" aria-hidden="true"></span></summary><p>Remoto estruturado, com etapas presenciais quando o diagnóstico ou a capacitação exigirem.</p></details>
-    <details><summary>Por que começar pelo PCA?<span class="traco-faq" aria-hidden="true"></span></summary><p>O Plano de Contratações Anual (art. 12, VII) reúne as demandas do exercício. Sem ele, o órgão compra por urgência, corre risco de fracionamento e perde escala.</p></details>
+    <details><summary>Como o órgão pode contratar o serviço?</summary><p>A forma é definida pelo próprio órgão, após sua análise. Conforme o valor e o objeto, pode ser dispensa em razão do valor ou, quando presentes os requisitos legais, inexigibilidade. A caracterização é sempre da Administração.</p></details>
+    <details><summary>A assessoria substitui a procuradoria ou o parecer jurídico?</summary><p>Não. O trabalho é técnico-administrativo e não envolve consultoria jurídica, privativa da advocacia. O parecer jurídico continua com o órgão de assessoramento jurídico.</p></details>
+    <details><summary>Atende municípios pequenos?</summary><p>Sim. Boa parte do método foi construída em municípios de pequeno porte, com equipes reduzidas.</p></details>
+    <details><summary>O trabalho é remoto ou presencial?</summary><p>Remoto estruturado, com etapas presenciais quando o diagnóstico ou a capacitação exigirem.</p></details>
+    <details><summary>Por que começar pelo PCA?</summary><p>O Plano de Contratações Anual (art. 12, VII) reúne as demandas do exercício. Sem ele, o órgão compra por urgência, corre risco de fracionamento e perde escala.</p></details>
     </div>
   </div>
 </section>
@@ -271,7 +312,6 @@ def home():
 <section class="secao contato" id="contato">
   <div class="int">
     <div class="contato-caixa">
-      <span class="tom" aria-hidden="true"></span>
       <div>
         <p class="sobretitulo">Contato</p>
         <h2>Solicite um diagnóstico institucional.</h2>
@@ -301,7 +341,7 @@ def home():
 # ---------------- SERVICE PAGES ----------------
 CONTEUDO = {
 'etp': '''
-<p>O Estudo Técnico Preliminar (art. 6º, XX) é o documento que demonstra o problema a resolver e justifica a solução escolhida. É a peça mais exigida pelos Tribunais de Contas e a mais negligenciada na prática: quando o ETP é fraco, o termo de referência, a pesquisa de preços e o edital herdam o defeito.</p>
+<p>O Estudo Técnico Preliminar é o documento que demonstra o problema a resolver e justifica a solução escolhida. É a peça mais exigida pelos Tribunais de Contas e a mais negligenciada na prática: quando o ETP é fraco, o termo de referência, a pesquisa de preços e o edital herdam o defeito.</p>
 <h2>O que a lei exige</h2>
 <p>O art. 18, § 1º, lista treze elementos. Pelo § 2º, cinco são obrigatórios em qualquer caso (necessidade, quantidades, estimativa de valor, parcelamento e posicionamento conclusivo); a ausência dos demais precisa ser justificada.</p>
 <div class="aviso">Use o <a href="../checklist-etp.html">checklist gratuito do ETP</a> para conferir os treze elementos antes de enviar o processo.</div>
@@ -325,7 +365,7 @@ CONTEUDO = {
 <ul><li>Levantamento das demandas com cada secretaria</li><li>Consolidação por objeto, com estimativa e cronograma</li><li>Minuta de regulamento municipal do PCA, quando o órgão ainda não tiver</li><li>Rotina de acompanhamento e revisão durante o exercício</li></ul>
 ''',
 'saneamento-e-controle': '''
-<p>A Lei nº 14.133/2021 organiza o controle das contratações em linhas de defesa (art. 169) e prevê o retorno dos autos para saneamento de irregularidades antes da homologação (art. 71, I). Corrigir cedo custa menos do que responder a uma representação depois.</p>
+<p>A Lei nº 14.133/2021 organiza o controle das contratações em linhas de defesa e prevê o retorno dos autos para saneamento de irregularidades antes da homologação. Corrigir cedo custa menos do que responder a uma representação depois.</p>
 <h2>Situações em que atuo</h2>
 <ul><li>Processo em andamento com falha de instrução identificada pela autoridade ou pelo controle interno</li><li>Apontamento ou diligência do Tribunal de Contas</li><li>Revisão preventiva de processos antes da publicação</li><li>Padronização de modelos para evitar a repetição dos mesmos vícios</li></ul>
 <h2>O que entrego</h2>
@@ -333,11 +373,11 @@ CONTEUDO = {
 <div class="aviso">A defesa jurídica perante o Tribunal de Contas é feita pela procuradoria ou por advogado. Meu trabalho fornece a base técnica dessa resposta.</div>
 ''',
 'capacitacao': '''
-<p>A lei exige que as funções essenciais da contratação sejam exercidas por servidores com atribuições relacionadas a licitações e contratos ou com formação compatível (art. 7º). Equipe sem treinamento produz o mesmo erro em todos os processos.</p>
+<p>A lei exige que as funções essenciais da contratação sejam exercidas por servidores com atribuições relacionadas a licitações e contratos ou com formação compatível. Equipe sem treinamento produz o mesmo erro em todos os processos.</p>
 <h2>Formatos</h2>
 <ul><li>Oficina presencial com os processos reais do órgão</li><li>Trilha curta para agentes de contratação e pregoeiros</li><li>Treinamento de fiscais e gestores de contrato</li><li>Encontro de planejamento com as secretarias demandantes</li></ul>
 <h2>Temas mais pedidos</h2>
-<ul><li>DFD, ETP e termo de referência na prática</li><li>Pesquisa de preços conforme o art. 23</li><li>Condução do pregão eletrônico</li><li>Dispensa e inexigibilidade: quando cabem e como instruir</li><li>Fiscalização e gestão contratual</li></ul>
+<ul><li>DFD, ETP e termo de referência na prática</li><li>Pesquisa de preços</li><li>Condução do pregão eletrônico</li><li>Dispensa e inexigibilidade: quando cabem e como instruir</li><li>Fiscalização e gestão contratual</li></ul>
 ''',
 }
 
@@ -472,7 +512,7 @@ def processos():
         <h2>Como ler este acervo</h2>
         <p>A atuação foi exercida na condição de servidor público, dentro das atribuições do cargo, e não como consultoria. Os processos são atos públicos, divulgados no Portal Nacional de Contratações Públicas (PNCP) e nos portais dos entes.</p>
         <p>Cada linha registra apenas o que o documento comprova. Onde a peça foi elaborada por outro servidor, a atuação aparece como elaboração do edital, e não como autoria do termo de referência. Os valores são os estimados pela Administração, não os valores contratados.</p>
-        <div class="aviso">Experiência técnica comprovada não se confunde com a notória especialização do art. 74, § 3º, da Lei nº 14.133/2021, cuja caracterização, em cada contratação, compete à autoridade contratante.</div>
+        <div class="aviso">Experiência técnica comprovada não se confunde com a notória especialização, cuja caracterização, em cada contratação, compete à autoridade contratante.</div>
       </div>
       <div>
         <table class="tabela">
