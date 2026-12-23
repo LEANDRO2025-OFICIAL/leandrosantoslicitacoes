@@ -1,0 +1,45 @@
+/* Página de links: retrato de um lado, folhas do outro. A cor diz o público: azul para órgão, verde para empresa. */
+.links { margin: 0; color: #fff; }
+.links-orgao { --campo: #123a86; --faixa: #114fae; background: #123a86; }
+.links-empresa { --campo: #0b5a50; --faixa: #00695d; background: #0b5a50; }
+.links main { min-height: 100svh; display: flex; flex-direction: column; }
+.foto-links { position: relative; height: 36svh; min-height: 230px; overflow: clip; }
+.foto-links img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 26%; display: block; max-width: none; border: 0; border-radius: 0; }
+.links-empresa .foto-links img { object-position: 50% 10%; }
+.foto-links::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, var(--campo)); }
+.lista-links { position: relative; margin-top: -34px; padding: 0 20px 28px; }
+.lista-links h1 { margin: 0; color: #fff; font-family: var(--serifa); font-size: 38px; line-height: 1.05; letter-spacing: -.02em; }
+.fala-links { margin: 8px 0 20px; font-size: 18px; line-height: 1.4; color: #e8f0f8; max-width: 26em; text-wrap: balance; }
+.lista-links ul { list-style: none; margin: 0; padding: 0; }
+.folha { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; align-items: baseline; background: #fbfaf5; color: #0d213d; text-decoration: none; padding: 14px 18px 15px; border-radius: 5px; box-shadow: 0 10px 22px #00000040; transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
+.folha strong { font-family: var(--serifa); font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; }
+.folha-tipo { grid-area: 1 / 2; font-size: 14px; font-weight: 600; color: var(--faixa); }
+.folha-texto { grid-column: 1 / -1; font-size: 15px; line-height: 1.45; color: #3e5164; overflow-wrap: anywhere; }
+.lista-links li + li { margin-top: 12px; }
+.lista-links li:nth-child(odd) .folha { transform: rotate(-.6deg); }
+.lista-links li:nth-child(even) .folha { transform: rotate(.6deg); }
+.lista-links .folha:hover, .lista-links .folha:focus-visible { transform: translateY(-5px); box-shadow: 0 20px 34px #00000059; }
+.lista-links .folha:active { transform: scale(.985); }
+.lista-links .folha:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+@media (min-width: 860px) {
+  .links main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .foto-links { height: 100svh; min-height: 620px; }
+  .foto-links img { object-position: 50% 30%; }
+  .foto-links::after { inset: 0 0 0 55%; background: linear-gradient(90deg, transparent, var(--campo)); }
+  .lista-links { margin: 0; align-self: center; padding: 40px clamp(36px, 6vw, 110px); }
+  .lista-links h1 { font-size: clamp(48px, 5vw, 76px); }
+  .fala-links { font-size: 21px; margin: 14px 0 34px; }
+  .lista-links ul { max-width: 520px; }
+  .folha { padding: 20px 26px 22px; }
+  .folha strong { font-size: 25px; }
+  .folha-texto { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lista-links li { animation: sai .7s .15s cubic-bezier(.2, .8, .2, 1) both; }
+  .lista-links li:nth-child(2) { animation-delay: .27s; }
+  .lista-links li:nth-child(3) { animation-delay: .39s; }
+  @keyframes sai { from { transform: translateY(90px); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) { .folha { transition: none; } }
