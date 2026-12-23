@@ -7,6 +7,8 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else '.'
 BASE = os.environ.get('BASE', 'https://leandro2025-oficial.github.io/leandrosantoslicitacoes/')
 IG = 'https://www.instagram.com/oficialleandrosantos/'
 EMAIL = 'lslicitacoes22@gmail.com'
+EMPRESAS = 'https://leandro2025-oficial.github.io/Site-Empresas/'
+BLOG = 'https://leandro2025-oficial.github.io/blog-lslicitacoes'
 
 CSP = ("default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; "
        "connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; "
@@ -539,6 +541,43 @@ def nf():
 ''' + footer(r)
 
 
+def links():
+    def folha(href, titulo, texto, tipo):
+        return f'''<li><a class="folha" href="{href}"><span class="folha-tipo">{tipo}</span><strong>{titulo}</strong><span class="folha-texto">{texto}</span></a></li>'''
+
+    desc = 'Todos os links de Leandro Santos: site e blog para órgãos públicos, site e blog para empresas que vendem ao governo.'
+    return head('Links de Leandro Santos, LS Licitações', desc, '../', 'links/').replace(
+        '<script src="../assets/site.js" defer></script>', '<link rel="stylesheet" href="../assets/links.css">') + f'''</head>
+<body class="links noite">
+<main>
+  <header class="quem">
+    <img src="../assets/leandro-santos.webp" width="720" height="1260" alt="Leandro Santos">
+    <h1>Leandro Santos</h1>
+    <p>Os dois lados da licitação. <b>Escolha o seu.</b></p>
+  </header>
+  <div class="escolha">
+    <section class="lado lado-orgao" aria-labelledby="t-orgao">
+      <h2 id="t-orgao">Eu compro pelo órgão público</h2>
+      <ul>
+        {folha('../', 'Assessoria para órgãos', 'Estudo técnico, termo de referência e edital.', 'Site')}
+        {folha(BLOG + '/para-orgaos-publicos/', 'Blog para órgãos', 'Planejamento, preços, edital e fiscalização.', 'Blog')}
+      </ul>
+    </section>
+    <section class="lado lado-empresa" aria-labelledby="t-empresa">
+      <h2 id="t-empresa">Minha empresa vende para o governo</h2>
+      <ul>
+        {folha(EMPRESAS, 'Assessoria para empresas', 'Habilitação, proposta, lances, recursos e contrato.', 'Site')}
+        {folha(BLOG + '/para-fornecedores/', 'Blog para fornecedores', 'Prazos, impugnação, recursos e oportunidades.', 'Blog')}
+      </ul>
+    </section>
+  </div>
+  <p class="contato"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+</main>
+</body>
+</html>
+'''
+
+
 def write(p, s):
     full = os.path.join(OUT, p)
     os.makedirs(os.path.dirname(full) or '.', exist_ok=True)
@@ -551,6 +590,7 @@ for s, t, d in SERVICOS:
     write(f'servicos/{s}.html', service_page(s, t, d))
 write('checklist-etp.html', checklist())
 write('processos.html', processos())
+write('links/index.html', links())
 write('404.html', nf())
 write('assets/favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1e3a7b"/><text x="32" y="43" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#f4efe4">LS</text></svg>')
 pages = [''] + [f'servicos/{s}.html' for s, _, _ in SERVICOS] + ['checklist-etp.html', 'processos.html']
