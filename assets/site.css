@@ -136,7 +136,7 @@ h3 { font-size: 22px; }
 @media (min-width: 860px) { .resumo-linha { grid-template-columns: 4fr 8fr; gap: 32px; align-items: baseline; } }
 
 /* Números */
-.numeros { padding-bottom: 56px; }
+.numeros { padding-top: 56px; padding-bottom: 56px; }
 .numeros-grade { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); }
 @media (min-width: 900px) { .numeros-grade { grid-template-columns: repeat(4, 1fr); } }
 .numero { position: relative; padding: 26px 16px 24px 0; }
@@ -221,7 +221,7 @@ a.servico:hover h3 { color: var(--azul); }
   .acervo, .acervo tbody, .acervo tr, .acervo td, .acervo tfoot { display: block; }
   .acervo thead { position: absolute; left: -9999px; }
   .acervo tr { padding: 14px 0; border-bottom: 1px solid var(--linha); }
-  .acervo td { padding: 3px 0; border: 0; }
+  .acervo td { padding: 3px 0; border: 0; overflow-wrap: anywhere; }
   .acervo td[data-r]::before { content: attr(data-r) ": "; font-weight: 600; color: var(--suave); }
   .acervo td.v { text-align: left; }
   .acervo tfoot tr { border-bottom: 0; border-top: 2px solid var(--tinta); }
@@ -319,3 +319,4 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid #b2d1fb; outlin
 }
 @media (max-width: 520px) { .tabela { font-size: 15px; } .tabela th, .tabela td { padding-right: 8px; } .tabela .v { padding-left: 4px; } .tabela th.v { white-space: normal; } .tabela { font-size: 14px; } }
 @media print { .topo, .controles { display: none; } }
+@media (max-width: 360px) { .tabela { font-size: 12.5px; } .tabela .v { white-space: normal; } .tabela th, .tabela td { overflow-wrap: anywhere; } }

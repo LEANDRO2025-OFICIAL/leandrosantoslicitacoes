@@ -15,10 +15,10 @@
   }
   /* 2. Livro aberto: metade das folhas para o lado de quem compra, metade para o lado de quem vende. */
   function livro(i) {
-    var k = i >> 1, lado = i % 2 ? 1 : -1, e = 1.42, solto = k > 21, base = solto ? .92 + (k - 22) * .34 : -.34 + k * .026;
+    var k = i >> 1, lado = i % 2 ? 1 : -1, e = 1.62, solto = k > 21, base = solto ? 1.14 + (k - 22) * .27 : -.34 + k * .026;
     return function (t) {
       var a = base + (solto ? Math.sin(t * .6 + k + lado) * .09 : 0);
-      return { p: [lado * Math.cos(a) * 1.1 * e, .85, Math.sin(a) * 1.1 * e], r: [0, -lado * a, 0], e: e };
+      return { p: [lado * Math.cos(a) * 1.1 * e, 1, Math.sin(a) * 1.1 * e], r: [0, -lado * a, 0], e: e };
     };
   }
   /* 4. Seis colunas de oito camadas: cada folha engrossa e vira pedra. */

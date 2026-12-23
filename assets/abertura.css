@@ -55,4 +55,4 @@ html.cena-mov .assenta { transform: perspective(1500px) rotateX(calc((1 - var(--
 }
 @media (prefers-reduced-motion: reduce) { .palco3d-tela { transition: none; } .cena-acoes a { transition: none; } }
 /* Menu aberto no celular tem fundo próprio: o texto volta à cor dele */
-@media (max-width: 1060px) { html.sobre-cena header.topo nav.menu > a:not(.menu-cta) { color: var(--tinta); } }
+@media (max-width: 1060px) { html.sobre-cena header.topo nav.menu > a:not(.menu-cta) { color: var(--tinta); } html.sobre-cena header.topo nav.menu > .menu-cta { background: var(--noite); color: #fff; } }
