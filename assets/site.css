@@ -111,7 +111,7 @@ h3 { font-size: 22px; }
 /* Abertura */
 .abertura { padding: 56px 0 56px; }
 .abertura-grade { display: grid; gap: 48px; align-items: center; }
-@media (min-width: 980px) { .abertura-grade { grid-template-columns: 1.1fr .9fr; gap: 64px; } .abertura { padding: 84px 0 64px; } }
+@media (min-width: 980px) { .abertura-grade { grid-template-columns: 1.1fr .9fr; gap: 64px; } .abertura { padding: 84px 0 64px; } .abertura .foto-links { max-width: 460px; width: 100%; justify-self: end; } }
 .titulo-grande { font-size: clamp(36px, 5.2vw, 66px); line-height: 1.03; letter-spacing: -.035em; text-wrap: balance; }
 .lados { display: grid; gap: 28px; margin-top: 40px; }
 @media (min-width: 640px) { .lados { grid-template-columns: 1fr 1fr; gap: 32px; } }
@@ -146,16 +146,14 @@ h3 { font-size: 22px; }
 .numero > span { display: block; margin-top: 12px; color: var(--suave); font-size: 15.5px; line-height: 1.4; max-width: 13em; }
 .numero-maior > span { max-width: none; }
 
-/* Dores: a única seção escura da página */
-.noite { background: #0b1a33; color: #f3f6f8; }
-.noite h2 { color: #fff; }
-.noite .lead { color: #c3cfe2; }
-.dores-grade { display: grid; margin-top: 56px; border-top: 1px solid rgb(255 255 255 / .22); }
+/* Dores */
+.noite { background: var(--fundo); }
+.dores-grade { display: grid; margin-top: 56px; border-top: 1px solid var(--linha); }
 @media (min-width: 700px) { .dores-grade { grid-template-columns: 1fr 1fr; column-gap: 56px; } }
 @media (min-width: 1040px) { .dores-grade { grid-template-columns: repeat(3, 1fr); } }
-.dor { padding: 30px 0 36px; border-bottom: 1px solid rgb(255 255 255 / .22); }
-.dor h3 { font-size: 26px; margin-bottom: 10px; color: #fff; }
-.dor p { color: #c3cfe2; }
+.dor { padding: 30px 0 36px; border-bottom: 1px solid var(--linha); }
+.dor h3 { font-size: 26px; margin-bottom: 10px; }
+.dor p { color: var(--suave); }
 
 /* Serviços */
 .servicos-grade { margin-top: 48px; }

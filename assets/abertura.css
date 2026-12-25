@@ -40,8 +40,9 @@ html.sobre-cena :is(header.barra, header.topo) :is(.btn, .menu-cta) { background
 html.cena-mov .sobe { position: relative; z-index: 2; margin-top: -40px; border-radius: 40px 40px 0 0; background-color: var(--sobe); }
 
 /* Entradas das seções e painéis que assentam com a rolagem */
-html.cena-mov .surge { opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity .5s ease-out, transform .6s cubic-bezier(.16, .8, .24, 1); }
-html.cena-mov .surge.visto { opacity: 1; transform: none; }
+/* Só desloca: o texto nunca fica escondido à espera da rolagem */
+html.cena-mov .surge { transform: translate3d(0, 22px, 0); transition: transform .6s cubic-bezier(.16, .8, .24, 1); }
+html.cena-mov .surge.visto { transform: none; }
 html.cena-mov .assenta { transform: perspective(1500px) rotateX(calc((1 - var(--p, 0)) * 24deg)) scale(calc(.88 + var(--p, 0) * .12)); transform-origin: 50% 100%; }
 
 @media (max-width: 759px), (max-aspect-ratio: 1) {
