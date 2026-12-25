@@ -4,7 +4,7 @@ Uso: python3 _fonte/build.py <pasta-de-saida>   (as pastas assets/ já estão no
 import os, sys, json
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else '.'
-BASE = os.environ.get('BASE', 'https://leandro2025-oficial.github.io/leandrosantoslicitacoes/')
+BASE = os.environ.get('BASE', 'https://orgaos.lsagi.com.br/')
 IG = 'https://www.instagram.com/oficialleandrosantos/'
 EMAIL = 'lslicitacoes22@gmail.com'
 BLOG = 'https://leandro2025-oficial.github.io/blog-lslicitacoes'
