@@ -174,7 +174,6 @@ def home():
 <section class="abertura sobe" id="quem">
   <div class="int abertura-grade">
     <div class="abertura-texto">
-      <p class="sobretitulo">Quem faz</p>
       <h2 class="titulo-grande">Duas cadeiras, o mesmo processo.</h2>
       <p class="lead">Leandro Santos trabalha com contratações públicas há 9 anos. Conhece a mesa de quem precisa comprar e a de quem lê o edital para decidir se participa.</p>
       <div class="lados">
@@ -192,8 +191,8 @@ def home():
   </div>
   <div class="int numeros">
     <div class="numeros-grade">
+      <div class="numero numero-maior"><strong>R$ 69 mi+</strong><span>em processos documentados (2024 a 2026)</span></div>
       <div class="numero"><strong>9 anos</strong><span>de atuação em contratações públicas</span></div>
-      <div class="numero"><strong>R$ 69 mi+</strong><span>em processos documentados (2024 a 2026)</span></div>
       <div class="numero"><strong>3 esferas</strong><span>federal, municipal e consorcial</span></div>
       <div class="numero"><strong>14.133</strong><span>atuação integral na nova lei</span></div>
     </div>
@@ -202,7 +201,6 @@ def home():
 
 <section class="secao secao-papel" id="o-que-faz">
   <div class="int">
-    <p class="sobretitulo">O serviço, sem rodeio</p>
     <h2 class="secao-titulo">O que Leandro faz para o órgão.</h2>
     <dl class="resumo">
       <div class="resumo-linha"><dt>O que é</dt><dd>Assessoria técnica feita por uma pessoa, não um software. Ele trabalha junto com a equipe de compras na preparação dos processos de licitação.</dd></div>
@@ -216,7 +214,6 @@ def home():
 
 <section class="secao noite" id="dores">
   <div class="int">
-    <p class="sobretitulo">Onde os processos falham</p>
     <h2 class="secao-titulo">Seis problemas que se repetem nos órgãos.</h2>
     <p class="lead">São eles que geram impugnações, certames desertos, apontamentos do Tribunal de Contas e devolução ao erário.</p>
     <div class="dores-grade">
@@ -232,7 +229,6 @@ def home():
 
 <section class="secao" id="servicos">
   <div class="int">
-    <p class="sobretitulo">Serviços</p>
     <h2 class="secao-titulo">O que o órgão pode contratar.</h2>
     <p class="lead">Cada serviço pode ser contratado sozinho ou em conjunto, conforme a necessidade do órgão.</p>
     <div class="servicos-grade">{cards}</div>
@@ -241,20 +237,18 @@ def home():
 
 <section class="secao secao-papel" id="metodo">
   <div class="int">
-    <p class="sobretitulo">Método</p>
     <h2 class="secao-titulo">Quatro etapas, um processo rastreável.</h2>
     <div class="etapas" data-rola>
-      <div class="etapa"><span class="num">I</span><h3>Diagnóstico</h3><p>Leitura dos processos, da estrutura e dos apontamentos já recebidos.</p><em>Entrega: relatório com matriz de prioridades</em></div>
-      <div class="etapa"><span class="num">II</span><h3>Planejamento</h3><p>DFD, ETP, pesquisa de preços, TR e mapa de riscos encadeados.</p><em>Entrega: conjunto documental rastreável</em></div>
-      <div class="etapa"><span class="num">III</span><h3>Edital e certame</h3><p>Edital coerente com o TR e apoio técnico até a homologação.</p><em>Entrega: edital consistente e certame acompanhado</em></div>
-      <div class="etapa"><span class="num">IV</span><h3>Conformidade</h3><p>Saneamento, respostas ao controle e capacitação da equipe.</p><em>Entrega: órgão regularizado e equipe autônoma</em></div>
+      <div class="etapa"><span class="num">I</span><h3>Diagnóstico</h3><p>Leitura dos processos, da estrutura e dos apontamentos já recebidos.</p><em><small>Entrega</small> relatório com matriz de prioridades</em></div>
+      <div class="etapa"><span class="num">II</span><h3>Planejamento</h3><p>DFD, ETP, pesquisa de preços, TR e mapa de riscos encadeados.</p><em><small>Entrega</small> conjunto documental rastreável</em></div>
+      <div class="etapa"><span class="num">III</span><h3>Edital e certame</h3><p>Edital coerente com o TR e apoio técnico até a homologação.</p><em><small>Entrega</small> edital consistente e certame acompanhado</em></div>
+      <div class="etapa"><span class="num">IV</span><h3>Conformidade</h3><p>Saneamento, respostas ao controle e capacitação da equipe.</p><em><small>Entrega</small> órgão regularizado e equipe autônoma</em></div>
     </div>
   </div>
 </section>
 
 <section class="secao" id="trajetoria">
   <div class="int">
-    <p class="sobretitulo">Trajetória</p>
     <h2 class="secao-titulo">Experiência construída dentro da Administração.</h2>
     <p class="lead">A atuação abaixo foi exercida na condição de agente público, não como consultoria. Ela mostra o tipo e o porte dos processos que conheço por dentro.</p>
     <div class="dividida">
@@ -286,7 +280,6 @@ def home():
 
 <section class="secao noite" id="integridade">
   <div class="int">
-    <p class="sobretitulo">Integridade</p>
     <h2 class="secao-titulo">Regras que sigo antes de aceitar um contrato.</h2>
     <ul class="selo-caixa">
       <li>Não presto serviços ao ente em que exerço cargo ou função pública, nem aos entes integrantes do consórcio em que atuo como agente de contratação.</li>
@@ -298,7 +291,6 @@ def home():
 
 <section class="secao" id="faq">
   <div class="int">
-    <p class="sobretitulo">Dúvidas frequentes</p>
     <h2 class="secao-titulo">Perguntas que os gestores fazem.</h2>
     <div class="perguntas">
     <details><summary>Como o órgão pode contratar o serviço?</summary><p>A forma é definida pelo próprio órgão, após sua análise. Conforme o valor e o objeto, pode ser dispensa em razão do valor ou, quando presentes os requisitos legais, inexigibilidade. A caracterização é sempre da Administração.</p></details>
@@ -314,7 +306,6 @@ def home():
   <div class="int">
     <div class="contato-caixa">
       <div>
-        <p class="sobretitulo">Contato</p>
         <h2>Solicite um diagnóstico institucional.</h2>
         <p class="lead">Preencha os dados. A mensagem abre no seu e-mail já redigida, para envio direto.</p>
         <div class="direto">
