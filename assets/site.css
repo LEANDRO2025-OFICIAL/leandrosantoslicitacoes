@@ -137,7 +137,7 @@ h3 { font-size: 22px; }
 
 /* Números */
 .numeros { padding-top: 56px; padding-bottom: 56px; }
-.numeros-grade { display: grid; grid-template-columns: repeat(3, auto); gap: 32px clamp(20px, 3.4vw, 56px); justify-content: space-between; align-items: end; padding-top: 40px; border-top: 1px solid var(--linha); }
+.numeros-grade { display: grid; grid-template-columns: repeat(3, auto); gap: 32px clamp(20px, 3.4vw, 56px); justify-content: space-between; align-items: baseline; padding-top: 40px; border-top: 1px solid var(--linha); }
 .numero-maior { grid-column: 1 / -1; }
 @media (max-width: 620px) { .numeros-grade { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1060px) { .numeros-grade { grid-template-columns: 1fr repeat(3, auto); } .numero-maior { grid-column: auto; } }
