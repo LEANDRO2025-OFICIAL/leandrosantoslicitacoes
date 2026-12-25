@@ -26,6 +26,7 @@ ABERTURA = '''<link rel="stylesheet" href="assets/abertura.css">
 <script src="assets/cena3d.js" defer></script>
 <script src="assets/cena-tema.js" defer></script>
 <script src="assets/abertura.js" defer></script>
+<script src="assets/carimbo.js" defer></script>
 '''
 
 
