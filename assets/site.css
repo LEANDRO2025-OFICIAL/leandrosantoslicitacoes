@@ -325,3 +325,13 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid #b2d1fb; outlin
 @media (max-width: 520px) { .tabela { font-size: 15px; } .tabela th, .tabela td { padding-right: 8px; } .tabela .v { padding-left: 4px; } .tabela th.v { white-space: normal; } .tabela { font-size: 14px; } }
 @media print { .topo, .controles { display: none; } }
 @media (max-width: 360px) { .tabela { font-size: 12.5px; } .tabela .v { white-space: normal; } .tabela th, .tabela td { overflow-wrap: anywhere; } }
+
+/* Carimbo: a folha de cada etapa é conferida quando chega à tela */
+.etapa em::before { content: "Conferido"; position: absolute; right: 12px; bottom: 10px; border: 2.5px solid light-dark(#a33a1f, #ff9f86); color: light-dark(#a33a1f, #ff9f86); border-radius: 6px; padding: 3px 10px; font: 600 17px/1.2 var(--serifa); rotate: -7deg; background: color-mix(in srgb, var(--azul-suave) 80%, transparent); }
+.etapa em { padding-bottom: 54px; }
+@media (prefers-reduced-motion: no-preference) {
+  .carimba .etapa em::before { opacity: 0; scale: 2.6; }
+  .carimba .etapa em.batido::before { opacity: 1; scale: 1; transition: scale .28s cubic-bezier(.6, 0, .9, .4), opacity .08s; }
+  .carimba .etapa em.batido { animation: tranco .32s .27s ease-out; }
+  @keyframes tranco { 30% { transform: translateY(4px) rotate(-.7deg); } }
+}
