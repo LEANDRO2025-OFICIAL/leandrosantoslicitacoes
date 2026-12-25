@@ -6,7 +6,7 @@ import os, sys, json
 OUT = sys.argv[1] if len(sys.argv) > 1 else '.'
 BASE = os.environ.get('BASE', 'https://orgaos.lsagi.com.br/')
 IG = 'https://www.instagram.com/oficialleandrosantos/'
-EMAIL = 'lslicitacoes22@gmail.com'
+EMAIL = 'orgaos@lsagi.com.br'
 BLOG = 'https://leandro2025-oficial.github.io/blog-lslicitacoes'
 
 CSP = ("default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; "
