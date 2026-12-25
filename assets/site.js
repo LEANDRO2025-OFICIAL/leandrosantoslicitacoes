@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var EMAIL = 'lslicitacoes22@gmail.com';
+  var EMAIL = 'orgaos@lsagi.com.br';
   var doc = document.documentElement;
   doc.classList.add('js');
 
