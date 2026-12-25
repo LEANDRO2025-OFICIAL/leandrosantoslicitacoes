@@ -91,6 +91,8 @@
   window.addEventListener('scroll', acordar, { passive: true });
   d.addEventListener('visibilitychange', acordar);
   parado.addEventListener('change', modo);
+  // Placa de vídeo reiniciada: a cena volta em branco e precisa ser redesenhada mesmo com a página parada.
+  tela.addEventListener('webglcontextrestored', function () { pintou = false; requestAnimationFrame(modo); });
   new ResizeObserver(medir).observe(d.body);
   window.addEventListener('resize', medir);
   secao.addEventListener('pointermove', function (e) {
