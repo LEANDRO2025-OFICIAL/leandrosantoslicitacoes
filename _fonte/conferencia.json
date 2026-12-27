@@ -1,0 +1,657 @@
+[
+ {
+  "titulo": "Demanda e planejamento",
+  "itens": [
+   {
+    "texto": "Documento de formalização da demanda assinado, com a necessidade e a quantidade pedida",
+    "base": "art. 12, VII; art. 72, I",
+    "rotas": "lda",
+    "so": ""
+   },
+   {
+    "texto": "Contratação compatível com o Plano de Contratações Anual, quando o órgão tiver plano",
+    "base": "art. 12, § 1º; art. 18, caput",
+    "rotas": "lda",
+    "so": ""
+   },
+   {
+    "texto": "Agente de contratação, pregoeiro ou comissão designados por ato da autoridade",
+    "base": "art. 8º, caput e §§ 2º e 5º",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Funções separadas: a mesma pessoa não acumula etapas sujeitas a risco",
+    "base": "art. 7º, § 1º",
+    "rotas": "lda",
+    "so": ""
+   }
+  ]
+ },
+ {
+  "titulo": "Estudo técnico e riscos",
+  "itens": [
+   {
+    "texto": "Estudo Técnico Preliminar com os cinco elementos obrigatórios",
+    "base": "art. 18, § 1º, I, IV, VI, VIII e XIII, e § 2º",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Falta de qualquer outro elemento do estudo justificada no próprio documento",
+    "base": "art. 18, § 2º",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Quantidades com memória de cálculo e documentos de suporte",
+    "base": "art. 18, § 1º, IV",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Alternativas de mercado comparadas e escolha da solução justificada",
+    "base": "art. 18, § 1º, V",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Decisão de dividir ou não o objeto justificada",
+    "base": "art. 18, § 1º, VIII",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Análise dos riscos da licitação e da execução do contrato",
+    "base": "art. 18, X",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Estudo técnico preliminar e análise de riscos juntados, se for o caso",
+    "base": "art. 72, I",
+    "rotas": "d",
+    "so": ""
+   },
+   {
+    "texto": "Justificativa da vantagem de aderir à ata",
+    "base": "art. 86, § 2º, I",
+    "rotas": "a",
+    "so": ""
+   }
+  ]
+ },
+ {
+  "titulo": "Termo de referência, projeto e preços",
+  "itens": [
+   {
+    "texto": "Termo de referência com objeto, modelo de execução, modelo de gestão, medição e pagamento",
+    "base": "art. 6º, XXIII",
+    "rotas": "ld",
+    "so": ""
+   },
+   {
+    "texto": "Projeto básico e projeto executivo juntados, ou demonstrada a hipótese legal que os dispensa",
+    "base": "art. 6º, XXV e XXVI; art. 18, § 3º; art. 46, §§ 1º e 2º",
+    "rotas": "ld",
+    "so": "obra"
+   },
+   {
+    "texto": "Manifestação ou licença ambiental prévia obtida antes do edital, quando couber à Administração",
+    "base": "art. 115, § 4º",
+    "rotas": "l",
+    "so": "obra"
+   },
+   {
+    "texto": "Pesquisa de preços com as fontes, as datas e a memória de cálculo",
+    "base": "art. 18, § 1º, VI; art. 23, § 1º",
+    "rotas": "ld",
+    "so": "geral"
+   },
+   {
+    "texto": "Se houve cotação direta: três fornecedores, escolha justificada e orçamentos com até seis meses",
+    "base": "art. 23, § 1º, IV",
+    "rotas": "ld",
+    "so": "geral"
+   },
+   {
+    "texto": "Orçamento por Sicro ou Sinapi, com BDI e encargos sociais, ou outro sistema de custos admitido em lei",
+    "base": "art. 23, §§ 2º e 3º",
+    "rotas": "ld",
+    "so": "obra"
+   },
+   {
+    "texto": "Se não foi possível estimar o valor: preço comprovado por notas fiscais de até um ano ou outro meio idôneo",
+    "base": "art. 23, § 4º",
+    "rotas": "d",
+    "so": ""
+   },
+   {
+    "texto": "Preços registrados comparados com os praticados no mercado",
+    "base": "art. 23; art. 86, § 2º, II",
+    "rotas": "a",
+    "so": ""
+   }
+  ]
+ },
+ {
+  "titulo": "Orçamento",
+  "itens": [
+   {
+    "texto": "Créditos orçamentários indicados",
+    "base": "art. 150",
+    "rotas": "lda",
+    "so": ""
+   },
+   {
+    "texto": "Previsão de recursos compatível com o compromisso a assumir",
+    "base": "art. 72, IV",
+    "rotas": "d",
+    "so": ""
+   },
+   {
+    "texto": "Se a despesa cria ou amplia ação governamental: estimativa de impacto e declaração do ordenador",
+    "base": "LC 101/2000, art. 16, I e II",
+    "rotas": "lda",
+    "so": ""
+   }
+  ]
+ },
+ {
+  "titulo": "Edital e parecer jurídico",
+  "itens": [
+   {
+    "texto": "Modalidade, critério de julgamento e modo de disputa definidos e motivados",
+    "base": "art. 18, VIII",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Exigências de qualificação técnica e econômica motivadas e dentro dos limites da lei",
+    "base": "art. 18, IX; arts. 67 e 69",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Edital com as regras de julgamento, habilitação, recursos, penalidades, fiscalização, entrega e pagamento",
+    "base": "art. 25, caput",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Minuta do contrato anexada ao edital, quando necessária, com as cláusulas obrigatórias",
+    "base": "art. 18, VI; art. 92",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Índice de reajuste previsto, com data-base na data do orçamento estimado",
+    "base": "art. 25, § 7º",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Tratamento de microempresa e empresa de pequeno porte aplicado, ou afastamento justificado",
+    "base": "art. 4º; LC 123/2006, arts. 42 a 49",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Proibição de participar por vínculo com agente público escrita no edital",
+    "base": "art. 14, IV",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Se não usou catálogo eletrônico ou minuta padronizada: justificativa nos autos",
+    "base": "art. 19, § 2º",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Se o orçamento é sigiloso: sigilo justificado e quantitativos divulgados",
+    "base": "art. 24",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Se a licitação é presencial: escolha motivada",
+    "base": "art. 17, § 2º",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Critério de aceitação dos preços unitário e global fixado no edital",
+    "base": "art. 59, § 3º",
+    "rotas": "l",
+    "so": "obra"
+   },
+   {
+    "texto": "Matriz de riscos no edital, se for obra de grande vulto, contratação integrada ou semi-integrada",
+    "base": "art. 22, § 3º",
+    "rotas": "l",
+    "so": "obra"
+   },
+   {
+    "texto": "Intenção de registro de preços aberta por oito dias úteis, ou demonstrado que o órgão é o único contratante",
+    "base": "art. 86, caput e § 1º",
+    "rotas": "l",
+    "so": "srp"
+   },
+   {
+    "texto": "Quantidade máxima por item, regras de alteração de preços e hipóteses de cancelamento da ata",
+    "base": "art. 82, I, VI e IX",
+    "rotas": "l",
+    "so": "srp"
+   },
+   {
+    "texto": "Repactuação prevista, com prazo de resposta ao pedido",
+    "base": "art. 25, § 8º, II; art. 92, X",
+    "rotas": "l",
+    "so": "mo"
+   },
+   {
+    "texto": "Medidas para garantir o pagamento dos direitos trabalhistas definidas no edital ou no contrato",
+    "base": "art. 121, § 3º",
+    "rotas": "l",
+    "so": "mo"
+   },
+   {
+    "texto": "Parecer jurídico juntado, ou indicado o ato que dispensa a análise",
+    "base": "art. 53, caput e § 5º",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Cada apontamento do parecer respondido nos autos",
+    "base": "Boa prática",
+    "rotas": "l",
+    "so": ""
+   }
+  ]
+ },
+ {
+  "titulo": "Publicação",
+  "itens": [
+   {
+    "texto": "Autoridade determinou a divulgação do edital",
+    "base": "art. 53, § 3º",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Edital e todos os anexos no PNCP, na mesma data",
+    "base": "art. 25, § 3º; art. 54, caput",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Extrato no diário oficial e em jornal diário de grande circulação",
+    "base": "art. 54, § 1º",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Prazo mínimo entre a divulgação e as propostas respeitado",
+    "base": "art. 55",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Impugnações e pedidos de esclarecimento respondidos e divulgados no prazo",
+    "base": "art. 164",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Se o edital mudou: nova divulgação e prazo reaberto, salvo quando não afeta as propostas",
+    "base": "art. 55, § 1º",
+    "rotas": "l",
+    "so": ""
+   }
+  ]
+ },
+ {
+  "titulo": "Disputa, julgamento e habilitação",
+  "itens": [
+   {
+    "texto": "Ata da sessão juntada; se presencial, também a gravação em áudio e vídeo",
+    "base": "art. 17, §§ 2º e 5º",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Desempate feito na ordem legal, com a preferência das pequenas empresas",
+    "base": "art. 60; LC 123/2006, arts. 44 e 45",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Proposta vencedora conferida com o edital e com o orçamento; exequibilidade verificada",
+    "base": "art. 59",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Se houve negociação: resultado divulgado aos licitantes e juntado aos autos",
+    "base": "art. 61, § 2º",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Planilhas readequadas ao valor final apresentadas pelo vencedor",
+    "base": "art. 56, § 5º",
+    "rotas": "l",
+    "so": "obra"
+   },
+   {
+    "texto": "Se a proposta ficou abaixo de 85% do orçado: garantia adicional exigida",
+    "base": "art. 59, § 5º",
+    "rotas": "l",
+    "so": "obra"
+   },
+   {
+    "texto": "Vencedor sem sanção que o impeça de participar",
+    "base": "art. 14, III",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Documentos de habilitação do vencedor completos e válidos",
+    "base": "arts. 62 a 69",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Diligências e correções de falhas registradas em despacho fundamentado",
+    "base": "art. 64",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Recursos recebidos, respondidos e decididos no prazo",
+    "base": "art. 165",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Objeto adjudicado e licitação homologada pela autoridade superior",
+    "base": "art. 71, IV",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Documentos da fase preparatória que não estavam no edital publicados no PNCP",
+    "base": "art. 54, § 3º",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Ata de registro de preços assinada, com vigência de um ano, e divulgada no PNCP",
+    "base": "art. 84; art. 174, § 2º, IV",
+    "rotas": "l",
+    "so": "srp"
+   }
+  ]
+ },
+ {
+  "titulo": "Escolha do contratado e autorização",
+  "itens": [
+   {
+    "texto": "Hipótese legal da contratação indicada e demonstrada com fatos",
+    "base": "art. 74 ou art. 75",
+    "rotas": "d",
+    "so": ""
+   },
+   {
+    "texto": "Se a dispensa é por valor: limite do ano conferido e gastos do mesmo ramo somados no exercício",
+    "base": "art. 75, I e II e § 1º; art. 182",
+    "rotas": "d",
+    "so": ""
+   },
+   {
+    "texto": "Se a dispensa é por valor: aviso divulgado por três dias úteis, ou registrado por que não foi",
+    "base": "art. 75, § 3º",
+    "rotas": "d",
+    "so": ""
+   },
+   {
+    "texto": "Se é emergência: urgência caracterizada, objeto limitado ao necessário e prazo máximo de um ano, sem prorrogação",
+    "base": "art. 75, VIII e § 6º",
+    "rotas": "d",
+    "so": ""
+   },
+   {
+    "texto": "Se é inexigibilidade: prova própria do caso (exclusividade, artista, notória especialização ou imóvel)",
+    "base": "art. 74, §§ 1º, 2º, 3º e 5º",
+    "rotas": "d",
+    "so": ""
+   },
+   {
+    "texto": "Razão da escolha do contratado",
+    "base": "art. 72, VI",
+    "rotas": "d",
+    "so": ""
+   },
+   {
+    "texto": "Justificativa do preço",
+    "base": "art. 72, VII",
+    "rotas": "d",
+    "so": ""
+   },
+   {
+    "texto": "Habilitação e qualificação mínima do contratado comprovadas",
+    "base": "art. 72, V",
+    "rotas": "d",
+    "so": ""
+   },
+   {
+    "texto": "Parecer jurídico e pareceres técnicos, se for o caso",
+    "base": "art. 53, §§ 4º e 5º; art. 72, III",
+    "rotas": "d",
+    "so": ""
+   },
+   {
+    "texto": "Autorização da autoridade competente",
+    "base": "art. 72, VIII",
+    "rotas": "d",
+    "so": ""
+   },
+   {
+    "texto": "Ato de autorização ou extrato do contrato divulgado em sítio eletrônico oficial",
+    "base": "art. 72, parágrafo único",
+    "rotas": "d",
+    "so": ""
+   }
+  ]
+ },
+ {
+  "titulo": "Requisitos da adesão",
+  "itens": [
+   {
+    "texto": "Ata dentro da vigência e juntada aos autos, com o edital de origem",
+    "base": "art. 84",
+    "rotas": "a",
+    "so": ""
+   },
+   {
+    "texto": "Adesão permitida entre as esferas de governo do seu órgão e do gerenciador",
+    "base": "art. 86, §§ 3º e 8º",
+    "rotas": "a",
+    "so": ""
+   },
+   {
+    "texto": "Consulta ao gerenciador e ao fornecedor, com o aceite dos dois",
+    "base": "art. 86, § 2º, III",
+    "rotas": "a",
+    "so": ""
+   },
+   {
+    "texto": "Quantidade pedida de até 50% do registrado em cada item",
+    "base": "art. 86, § 4º",
+    "rotas": "a",
+    "so": ""
+   },
+   {
+    "texto": "Total das adesões de até o dobro do registrado em cada item, confirmado pelo gerenciador",
+    "base": "art. 86, § 5º",
+    "rotas": "a",
+    "so": ""
+   },
+   {
+    "texto": "Parecer jurídico sobre a adesão, ou indicado o ato que dispensa a análise",
+    "base": "art. 53, §§ 4º e 5º",
+    "rotas": "a",
+    "so": ""
+   }
+  ]
+ },
+ {
+  "titulo": "Contrato",
+  "itens": [
+   {
+    "texto": "Regularidade fiscal, Ceis, Cnep e certidões conferidos antes da assinatura",
+    "base": "art. 91, § 4º",
+    "rotas": "lda",
+    "so": ""
+   },
+   {
+    "texto": "Contrato assinado com as cláusulas obrigatórias, ou instrumento que a lei aceita no lugar",
+    "base": "arts. 92 e 95",
+    "rotas": "lda",
+    "so": ""
+   },
+   {
+    "texto": "Se o edital exigiu garantia: garantia prestada na modalidade e no valor corretos",
+    "base": "arts. 96 e 98",
+    "rotas": "la",
+    "so": ""
+   },
+   {
+    "texto": "Empenho emitido antes da despesa",
+    "base": "Lei 4.320/1964, art. 60",
+    "rotas": "lda",
+    "so": ""
+   },
+   {
+    "texto": "Contrato divulgado no PNCP em até 20 dias úteis da assinatura",
+    "base": "art. 94, I",
+    "rotas": "l",
+    "so": ""
+   },
+   {
+    "texto": "Contrato divulgado no PNCP em até 10 dias úteis da assinatura",
+    "base": "art. 94, II",
+    "rotas": "d",
+    "so": ""
+   },
+   {
+    "texto": "Contrato divulgado no PNCP no prazo legal, contado da assinatura",
+    "base": "art. 94",
+    "rotas": "a",
+    "so": ""
+   },
+   {
+    "texto": "Quantitativos e preços contratados da obra divulgados em até 25 dias úteis da assinatura",
+    "base": "art. 94, § 3º",
+    "rotas": "ld",
+    "so": "obra"
+   },
+   {
+    "texto": "Fiscal do contrato e substituto designados por ato próprio",
+    "base": "art. 117, caput",
+    "rotas": "lda",
+    "so": ""
+   },
+   {
+    "texto": "Dados remetidos ao tribunal de contas no prazo dele",
+    "base": "Norma do tribunal de contas competente",
+    "rotas": "lda",
+    "so": ""
+   }
+  ]
+ },
+ {
+  "titulo": "Execução, pagamento e encerramento",
+  "itens": [
+   {
+    "texto": "Ocorrências anotadas pelo fiscal em registro próprio",
+    "base": "art. 117, § 1º",
+    "rotas": "lda",
+    "so": ""
+   },
+   {
+    "texto": "Preposto do contratado aceito pela Administração",
+    "base": "art. 118",
+    "rotas": "lda",
+    "so": ""
+   },
+   {
+    "texto": "Medição mensal, sempre que compatível com o regime de execução",
+    "base": "art. 92, § 5º",
+    "rotas": "ld",
+    "so": "obra"
+   },
+   {
+    "texto": "Pagamento de salários, encargos e FGTS dos empregados do contrato conferido",
+    "base": "art. 50; art. 121, § 2º",
+    "rotas": "lda",
+    "so": "mo"
+   },
+   {
+    "texto": "Alterações justificadas, dentro dos limites e formalizadas por termo aditivo",
+    "base": "arts. 124, 125 e 132",
+    "rotas": "lda",
+    "so": ""
+   },
+   {
+    "texto": "Reajuste ou repactuação previstos em contrato registrados por apostila",
+    "base": "art. 136, I",
+    "rotas": "lda",
+    "so": ""
+   },
+   {
+    "texto": "Se houve prorrogação de contrato contínuo: vantagem atestada e regularidade conferida de novo",
+    "base": "art. 91, § 4º; art. 107",
+    "rotas": "lda",
+    "so": ""
+   },
+   {
+    "texto": "Recebimento provisório e definitivo comprovados por quem a lei indica",
+    "base": "art. 140",
+    "rotas": "lda",
+    "so": ""
+   },
+   {
+    "texto": "Despesa liquidada antes do pagamento",
+    "base": "Lei 4.320/1964, arts. 62 e 63",
+    "rotas": "lda",
+    "so": ""
+   },
+   {
+    "texto": "Ordem cronológica de pagamentos respeitada, ou alteração justificada e comunicada",
+    "base": "art. 141",
+    "rotas": "lda",
+    "so": ""
+   },
+   {
+    "texto": "Se houve infração: processo com defesa em 15 dias úteis e sanção registrada no Ceis e no Cnep",
+    "base": "arts. 157, 158 e 161",
+    "rotas": "lda",
+    "so": ""
+   },
+   {
+    "texto": "Quantitativos executados e preços praticados na obra divulgados em até 45 dias úteis da conclusão",
+    "base": "art. 94, § 3º",
+    "rotas": "ld",
+    "so": "obra"
+   },
+   {
+    "texto": "Garantia devolvida depois da execução completa",
+    "base": "art. 100",
+    "rotas": "la",
+    "so": ""
+   }
+  ]
+ }
+]
