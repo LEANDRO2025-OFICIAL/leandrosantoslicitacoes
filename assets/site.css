@@ -61,7 +61,7 @@ h1, h2, h3 { font-family: var(--serifa); font-weight: 600; letter-spacing: -.018
 .tema-botao { font: inherit; font-size: 14px; font-weight: 500; color: var(--tinta); background: none; border: 1px solid var(--linha); padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: border-color .2s; }
 .tema-botao:hover { border-color: var(--tinta); }
 .tema-botao::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; background: linear-gradient(90deg, var(--tinta) 50%, transparent 50%); border: 1.5px solid var(--tinta); }
-@media (max-width: 1060px) {
+@media (max-width: 1240px) {
   .menu-botao { display: inline-block; }
   .menu { display: none; position: absolute; top: 66px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--papel); border-bottom: 1px solid var(--linha); padding: 8px 20px 18px; box-shadow: var(--sombra); }
   .menu.aberto { display: flex; }
@@ -172,6 +172,13 @@ a.servico:hover h3 { color: var(--azul); }
 .lista li:first-child { border-top: 0; }
 .lista li::before { content: ""; position: absolute; left: 4px; top: 19px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--azul); }
 .lista li b { font-weight: 600; }
+
+/* Sistemas */
+.sistemas { list-style: none; margin-top: 48px; border-bottom: 1px solid var(--linha); }
+.sistemas li { display: grid; gap: 8px 32px; padding: 28px 0; border-top: 1px solid var(--linha); }
+.sistemas h3 { font-size: 26px; }
+.sistema-acesso { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+@media (min-width: 940px) { .sistemas li { grid-template-columns: 1fr 1.3fr auto; align-items: center; } .sistema-acesso { margin-top: 0; } }
 
 /* Método */
 .etapas { position: relative; display: grid; gap: 22px; margin-top: 44px; padding-left: 34px; counter-reset: etapa; }
