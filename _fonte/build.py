@@ -75,6 +75,7 @@ def header(root, current='', home=False):
     <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" class="menu" aria-label="Seções">
       {a('index.html#servicos', 'Serviços', 'servicos')}
+      {a('index.html#sistemas', 'Sistemas', 'sistemas')}
       {a('index.html#metodo', 'Método', 'metodo')}
       {a('index.html#trajetoria', 'Trajetória', 'trajetoria')}
       {a('processos.html', 'Processos', 'processos')}
@@ -233,6 +234,22 @@ def home():
     <h2 class="secao-titulo">O que o órgão pode contratar.</h2>
     <p class="lead">Cada serviço pode ser contratado sozinho ou em conjunto, conforme a necessidade do órgão.</p>
     <div class="servicos-grade">{cards}</div>
+  </div>
+</section>
+
+<section class="secao" id="sistemas">
+  <div class="int">
+    <h2 class="secao-titulo">Sistemas da LS AGI para o órgão.</h2>
+    <p class="lead">A demonstração abre sem senha e usa dados fictícios ou públicos. A entrada é para quem já contratou ou recebeu convite.</p>
+    <ul class="sistemas" role="list">
+      <li><h3>CicloGov</h3><p>Contratação do órgão, do plano à prestação de contas.</p><p class="sistema-acesso"><a class="botao botao-cheio" href="https://ciclogov.lsagi.com.br/demonstracao" rel="noopener" aria-label="Ver demonstração: CicloGov">Ver demonstração</a> <a class="botao botao-linha" href="https://ciclogov.lsagi.com.br/login" rel="noopener" aria-label="Entrar: CicloGov">Entrar</a></p></li>
+      <li><h3>LS Gestão Pública</h3><p>Rotina da prefeitura: protocolo, almoxarifado, patrimônio e frotas.</p><p class="sistema-acesso"><a class="botao botao-cheio" href="https://gestaopublica.lsagi.com.br/demonstracao/gestao" rel="noopener" aria-label="Ver demonstração: LS Gestão Pública">Ver demonstração</a> <a class="botao botao-linha" href="https://gestaopublica.lsagi.com.br/login" rel="noopener" aria-label="Entrar: LS Gestão Pública">Entrar</a></p></li>
+      <li><h3>ContrataGov</h3><p>Orçamento de obra e integridade do órgão.</p><p class="sistema-acesso"><a class="botao botao-cheio" href="https://contratagov.lsagi.com.br/demonstracao" rel="noopener" aria-label="Ver demonstração: ContrataGov">Ver demonstração</a> <a class="botao botao-linha" href="https://contratagov.lsagi.com.br/login" rel="noopener" aria-label="Entrar: ContrataGov">Entrar</a></p></li>
+      <li><h3>Banco de Preços LS</h3><p>Pesquisa de preços para o setor de compras.</p><p class="sistema-acesso"><a class="botao botao-cheio" href="https://precos.lsagi.com.br/?demonstracao" rel="noopener" aria-label="Ver demonstração: Banco de Preços LS">Ver demonstração</a> <a class="botao botao-linha" href="https://precos.lsagi.com.br/" rel="noopener" aria-label="Entrar: Banco de Preços LS">Entrar</a></p></li>
+      <li><h3>Corretor do e-Sfinge</h3><p>Remessas ao Tribunal de Contas de Mato Grosso do Sul.</p><p class="sistema-acesso"><a class="botao botao-cheio" href="https://esfinge.lsagi.com.br/testar?demonstracao" rel="noopener" aria-label="Ver demonstração: Corretor do e-Sfinge">Ver demonstração</a> <a class="botao botao-linha" href="https://esfinge.lsagi.com.br/testar" rel="noopener" aria-label="Entrar: Corretor do e-Sfinge">Entrar</a></p></li>
+      <li><h3>JurisBusca</h3><p>Pesquisa de leis e jurisprudência.</p><p class="sistema-acesso"><a class="botao botao-cheio" href="https://jurisbusca.lsagi.com.br/demonstracao" rel="noopener" aria-label="Ver demonstração: JurisBusca">Ver demonstração</a> <a class="botao botao-linha" href="https://jurisbusca.lsagi.com.br/entrar" rel="noopener" aria-label="Entrar: JurisBusca">Entrar</a></p></li>
+    </ul>
+    <p class="nota">A sua empresa vende ao governo? <a href="https://empresas.lsagi.com.br/#plataformas">Veja as plataformas para empresas</a>.</p>
   </div>
 </section>
 
