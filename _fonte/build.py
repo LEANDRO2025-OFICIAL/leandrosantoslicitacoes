@@ -79,7 +79,7 @@ def header(root, current='', home=False):
       {a('index.html#metodo', 'Método', 'metodo')}
       {a('index.html#trajetoria', 'Trajetória', 'trajetoria')}
       {a('processos.html', 'Processos', 'processos')}
-      {a('checklist-etp.html', 'Checklist do ETP', 'checklist')}
+      {a('checklist-processo.html', 'Checklist do processo', 'checklist')}
       {a('index.html#faq', 'Dúvidas', 'faq')}
       <a class="menu-cta" href="{root}index.html#contato">Solicitar diagnóstico</a>
     </nav>
@@ -103,7 +103,8 @@ def footer(root):
       <div><h3>Contato</h3><ul>
         <li>E-mail: <a href="mailto:{EMAIL}">{EMAIL}</a></li>
         <li><a href="{IG}" target="_blank" rel="noopener">Instagram @oficialleandrosantos</a></li>
-        <li><a href="{root}checklist-etp.html">Checklist gratuito do ETP</a></li>
+        <li><a href="{root}checklist-processo.html">Checklist do processo</a></li>
+        <li><a href="{root}checklist-etp.html">Checklist do ETP</a></li>
       </ul></div>
     </div>
     <p class="rodape-nota">Os serviços são técnico-administrativos e não incluem consultoria jurídica, privativa da advocacia, nem substituem o parecer jurídico do órgão. A escolha da forma de contratação e a caracterização de dispensa ou inexigibilidade competem exclusivamente à autoridade contratante. © <span id="ano">2026</span> LS Licitações.</p>
@@ -262,6 +263,7 @@ def home():
       <div class="etapa"><span class="num">III</span><h3>Edital e certame</h3><p>Edital coerente com o TR e apoio técnico até a homologação.</p><em><small>Entrega</small> edital consistente e certame acompanhado</em></div>
       <div class="etapa"><span class="num">IV</span><h3>Conformidade</h3><p>Saneamento, respostas ao controle e capacitação da equipe.</p><em><small>Entrega</small> órgão regularizado e equipe autônoma</em></div>
     </div>
+    <div class="acoes"><a class="botao botao-cheio" href="checklist-processo.html">Conferir o meu processo</a></div>
   </div>
 </section>
 
@@ -449,7 +451,7 @@ def checklist():
     lis = ''.join(f'<li><input type="checkbox" id="c{i}"><label for="c{i}"><b>{ROMAN[i]}.</b> {t}{obr if m else ""}</label></li>' for i, (t, m) in enumerate(ITENS))
     return head('Checklist do ETP (art. 18, § 1º, Lei 14.133/2021) | Leandro Santos',
                 'Checklist gratuito dos 13 elementos do Estudo Técnico Preliminar conforme o art. 18, § 1º, da Lei nº 14.133/2021, com os cinco obrigatórios destacados.',
-                r, 'checklist-etp.html') + header(r, 'checklist') + f'''
+                r, 'checklist-etp.html') + header(r) + f'''
 <div class="int">
   <p class="migalhas"><a href="index.html">Início</a> / Checklist do ETP</p>
   <div class="pagina-topo">
@@ -461,12 +463,86 @@ def checklist():
   <div class="int"><div class="leitura">
     <ul class="verificacao">{lis}</ul>
     <p class="nota">Marque os itens à medida que conferir o processo. Para guardar, use a impressão do navegador (Ctrl+P) e salve em PDF.</p>
+    <div class="aviso">Para conferir da demanda ao pagamento, use o <a href="checklist-processo.html">checklist do processo inteiro</a>, com PDF para baixar.</div>
     <div class="chamada">
       <h3>Quer uma revisão completa do seu ETP?</h3>
       <p>Além dos elementos formais, confiro a coerência com o DFD, a pesquisa de preços e o termo de referência.</p>
       <p class="mt14"><a class="botao botao-claro" href="index.html#contato">Solicitar revisão</a></p>
     </div>
   </div></div>
+</section>
+''' + footer(r)
+
+
+# ---------------- CHECKLIST DO PROCESSO ----------------
+FASES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'conferencia.json'), encoding='utf-8'))
+SITUACOES = [('sim', 'Conferido'), ('falta', 'Falta'), ('na', 'Não se aplica')]
+
+
+def item_processo(cod, it):
+    opcoes = ''.join(f'<label class="opcao opcao-{v}"><input type="radio" name="{cod}" value="{v}"><span>{t}</span></label>' for v, t in SITUACOES)
+    return (f'<li class="item" data-rotas="{it["rotas"]}" data-so="{it["so"]}"><fieldset><legend>{esc(it["texto"])}</legend>'
+            f'<p class="item-base">{esc(it["base"])}</p><div class="opcoes">{opcoes}</div>'
+            f'<label class="item-obs"><span>Folha ou observação</span><input type="text" name="{cod}-obs" maxlength="120" autocomplete="off"></label></fieldset></li>')
+
+
+def checklist_processo():
+    r = ''
+    fases = ''.join(
+        f'<section class="fase" aria-labelledby="fase{i}"><div class="fase-topo"><h2 id="fase{i}">{esc(f["titulo"])}</h2><span class="fase-conta"></span></div><ol>'
+        + ''.join(item_processo(f'i{i}-{j}', it) for j, it in enumerate(f['itens'])) + '</ol></section>'
+        for i, f in enumerate(FASES))
+    return head('Checklist do processo de licitação, com PDF (Lei 14.133/2021) | Leandro Santos',
+                'Checklist gratuito do processo de contratação pública, da demanda ao pagamento, com o artigo de cada item. Licitação, contratação direta ou adesão a ata, com PDF para baixar.',
+                r, 'checklist-processo.html') + '<script src="assets/pdf.js" defer></script>\n<script src="assets/conferencia.js" defer></script>\n' + header(r, 'checklist') + f'''
+<div class="int">
+  <p class="migalhas"><a href="index.html">Início</a> / Checklist do processo</p>
+  <div class="pagina-topo">
+    <h1>Checklist do processo, da demanda ao pagamento</h1>
+    <p class="lead">Escolha o tipo de contratação, marque o que já está nos autos e baixe a conferência em PDF, com as pendências na primeira página.</p>
+  </div>
+</div>
+<section class="secao secao-papel conferencia-secao">
+  <div class="int">
+    <form id="conferencia" class="conferencia" autocomplete="off">
+      <fieldset class="escolha"><legend>Tipo de contratação</legend>
+        <label class="opcao"><input type="radio" name="rota" value="l" checked><span>Licitação</span></label>
+        <label class="opcao"><input type="radio" name="rota" value="d"><span>Dispensa ou inexigibilidade</span></label>
+        <label class="opcao"><input type="radio" name="rota" value="a"><span>Adesão a ata</span></label>
+      </fieldset>
+      <fieldset class="escolha"><legend>O objeto inclui</legend>
+        <label class="opcao"><input type="checkbox" name="obra"><span>Obra ou serviço de engenharia</span></label>
+        <label class="opcao"><input type="checkbox" name="srp"><span>Registro de preços</span></label>
+        <label class="opcao"><input type="checkbox" name="mo"><span>Mão de obra com dedicação exclusiva</span></label>
+      </fieldset>
+      <div class="dados">
+        <label><span>Órgão</span><input type="text" name="orgao" maxlength="120"></label>
+        <label><span>Número do processo</span><input type="text" name="processo" maxlength="40"></label>
+        <label class="dados-largo"><span>Objeto</span><input type="text" name="objeto" maxlength="240"></label>
+      </div>
+      <p class="nota">O que você preenche fica só neste navegador. Nada é enviado. Em computador compartilhado, limpe ao terminar.</p>
+      {fases}
+      <div class="barra">
+        <p class="barra-texto" role="status"></p>
+        <progress class="barra-medida" value="0" max="1" aria-label="Itens respondidos"></progress>
+        <button class="botao botao-cheio" type="button" id="baixar">Baixar em PDF</button>
+        <button class="botao botao-linha" type="button" id="limpar">Limpar tudo</button>
+      </div>
+      <p class="nota" id="aviso-pdf" role="status"></p>
+    </form>
+    <div class="leitura">
+      <h2>Como ler este checklist</h2>
+      <p>Os artigos sem outra indicação são da Lei nº 14.133/2021. O regulamento do seu órgão e as normas do tribunal de contas podem exigir mais documentos.</p>
+      <p>Município com até 20 mil habitantes tem até 1º de abril de 2027 para cumprir as regras de designação dos arts. 7º e 8º, a forma eletrônica e a divulgação em sítio oficial. Enquanto não adotar o PNCP, publica em diário oficial e mantém os documentos impressos na repartição (art. 176).</p>
+      <p>O checklist apoia a conferência interna. Ele não substitui o parecer jurídico nem a decisão da autoridade.</p>
+      <div class="aviso">Para o estudo técnico, há um <a href="checklist-etp.html">checklist próprio, com os treze elementos do ETP</a>.</div>
+      <div class="chamada">
+        <h3>Ficou item em falta?</h3>
+        <p>Leio o processo com a sua equipe e ajudo a completar o que falta antes da publicação.</p>
+        <p class="mt14"><a class="botao botao-claro" href="index.html#contato">Solicitar diagnóstico</a></p>
+      </div>
+    </div>
+  </div>
 </section>
 ''' + footer(r)
 
@@ -585,11 +661,12 @@ write('index.html', home())
 for s, t, d in SERVICOS:
     write(f'servicos/{s}.html', service_page(s, t, d))
 write('checklist-etp.html', checklist())
+write('checklist-processo.html', checklist_processo())
 write('processos.html', processos())
 write('links/index.html', links())
 write('404.html', nf())
 write('assets/favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1e3a7b"/><text x="32" y="43" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#f4efe4">LS</text></svg>')
-pages = [''] + [f'servicos/{s}.html' for s, _, _ in SERVICOS] + ['checklist-etp.html', 'processos.html']
+pages = [''] + [f'servicos/{s}.html' for s, _, _ in SERVICOS] + ['checklist-processo.html', 'checklist-etp.html', 'processos.html']
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{BASE}{p}</loc></url>\n' for p in pages) + '</urlset>\n')
 write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')
 write('.nojekyll', '')
