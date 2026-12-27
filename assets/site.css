@@ -337,6 +337,8 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid #b2d1fb; outlin
 .etapa em::before { content: "Conferido"; position: absolute; right: 12px; bottom: 10px; border: 2.5px solid light-dark(#a33a1f, #ff9f86); color: light-dark(#a33a1f, #ff9f86); border-radius: 6px; padding: 3px 10px; font: 600 17px/1.2 var(--serifa); rotate: -7deg; background: color-mix(in srgb, var(--azul-suave) 80%, transparent); }
 .etapa em { padding-bottom: 54px; }
 @media (prefers-reduced-motion: no-preference) {
+  /* o carimbo começa ampliado e, sem o corte, alarga a página */
+  #metodo { overflow-x: clip; }
   .carimba .etapa em::before { opacity: 0; scale: 2.6; }
   .carimba .etapa em.batido::before { opacity: 1; scale: 1; transition: scale .28s cubic-bezier(.6, 0, .9, .4), opacity .08s; }
   .carimba .etapa em.batido { animation: tranco .32s .27s ease-out; }
