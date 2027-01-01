@@ -1,0 +1,10 @@
+@font-face{font-family:P;font-weight:400;font-display:swap;src:url(fontes/plex-400.woff2) format('woff2')}
+@font-face{font-family:P;font-weight:500;font-display:swap;src:url(fontes/plex-500.woff2) format('woff2')}
+@font-face{font-family:P;font-weight:600;font-display:swap;src:url(fontes/plex-600.woff2) format('woff2')}
+
+*{box-sizing:border-box;margin:0;padding:0}body{font:400 15px/1.4 P,system-ui,sans-serif;min-height:100vh;color:#fff;background:radial-gradient(90% 50% at 80% 0,#2a6fd6,transparent 70%),#081838;padding:44px 18px;text-align:center}
+main{width:min(440px,100%);margin:auto}img{width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #fff}h1{font-weight:600;font-size:22px;margin:14px 0 4px}p{opacity:.8;margin-bottom:26px}
+a{display:block;background:#fff;color:#0b1f45;text-decoration:none;border-radius:16px;padding:17px 18px;margin-bottom:12px;transition:translate .15s}a:hover,a:focus-visible{translate:0 -3px}b{display:block;font-weight:600;font-size:16px}span{font-size:13px;color:#456}
+@media(prefers-reduced-motion:reduce){a{transition:none}}
+.card{display:block;border:1px dashed #ffffff66;border-radius:16px;padding:17px 18px}.card span{color:#fff;opacity:.75}
+img{object-position:50% 60%}

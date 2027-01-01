@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera o site estático de Leandro Santos, LS Licitações, na identidade do LS AGI Brasil.
+"""Gera o site estático de Professor Leandro Santos, na identidade do LS AGI Brasil.
 Uso: python3 _fonte/build.py <pasta-de-saida>   (as pastas assets/ já estão no repositório; o build só escreve as páginas)."""
 import os, sys, json
 
@@ -7,7 +7,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else '.'
 BASE = os.environ.get('BASE', 'https://orgaos.lsagi.com.br/')
 IG = 'https://www.instagram.com/oficialleandrosantos/'
 EMAIL = 'orgaos@lsagi.com.br'
-BLOG = 'https://leandro2025-oficial.github.io/blog-lslicitacoes'
+BLOG = 'https://blog.lsagi.com.br'  # ainda não está no ar
 
 CSP = ("default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; "
        "connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; "
@@ -68,7 +68,7 @@ def header(root, current='', home=False):
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo" id="topo">
   <div class="int topo-linha">
-    <a class="marca" href="{root}index.html"><b>Leandro Santos</b><small>LS Licitações, Setor público</small></a>
+    <a class="marca" href="{root}index.html"><b>Leandro Santos</b><small>Setor público</small></a>
     <div class="controles">
       <button class="tema-botao" type="button" data-rotulo-escuro="Modo escuro" data-rotulo-claro="Modo claro" aria-label="Alternar modo claro e escuro">Modo escuro</button>
     </div>
@@ -96,7 +96,7 @@ def footer(root):
   <div class="int">
     <div class="rodape-colunas">
       <div>
-        <h3>Leandro Santos, LS Licitações</h3>
+        <h3>Professor Leandro Santos</h3>
         <p>Assessoria técnico-administrativa em licitações e contratos para órgãos e entidades da Administração Pública, conforme a Lei nº 14.133/2021.</p>
       </div>
       <div><h3>Serviços</h3><ul>{serv}</ul></div>
@@ -107,7 +107,7 @@ def footer(root):
         <li><a href="{root}checklist-etp.html">Checklist do ETP</a></li>
       </ul></div>
     </div>
-    <p class="rodape-nota">Os serviços são técnico-administrativos e não incluem consultoria jurídica, privativa da advocacia, nem substituem o parecer jurídico do órgão. A escolha da forma de contratação e a caracterização de dispensa ou inexigibilidade competem exclusivamente à autoridade contratante. © <span id="ano">2026</span> LS Licitações.</p>
+    <p class="rodape-nota">Os serviços são técnico-administrativos e não incluem consultoria jurídica, privativa da advocacia, nem substituem o parecer jurídico do órgão. A escolha da forma de contratação e a caracterização de dispensa ou inexigibilidade competem exclusivamente à autoridade contratante. © <span id="ano">2027</span> Professor Leandro Santos.</p>
   </div>
 </footer>
 </body>
@@ -117,7 +117,7 @@ def footer(root):
 
 def jsonld():
     d = {"@context": "https://schema.org", "@type": "ProfessionalService",
-         "name": "LS Licitações | Leandro Santos", "url": BASE, "image": BASE + "assets/leandro-santos.jpg",
+         "name": "Professor Leandro Santos", "url": BASE, "image": BASE + "assets/leandro-santos.jpg",
          "areaServed": "BR",
          "description": "Assessoria técnico-administrativa em licitações e contratos para órgãos públicos, Lei nº 14.133/2021.",
          "founder": {"@type": "Person", "name": "Leandro Santos da Silva"}, "sameAs": [IG]}
@@ -147,7 +147,7 @@ def home():
     cards = ''.join(f'<a class="servico" href="servicos/{s}.html"><h3>{t}</h3><p>{d}</p><span class="mais">Ver detalhes</span></a>' for s, t, d in SERVICOS)
     cards += '<div class="servico servico-extra"><span class="rotulo">Também contratáveis</span><ul class="lista"><li>Editais e minutas de contrato</li><li>Pesquisa de preços</li><li>Mapa de riscos</li><li>Instrução de dispensa e inexigibilidade</li><li>Registro de preços e gestão de atas</li><li>Notas técnicas</li></ul></div>'
     html = head('Leandro Santos | Licitações e Contratos para Órgãos Públicos',
-                'Leandro Santos, LS Licitações: ETP, termo de referência, editais, PCA e saneamento de processos para órgãos públicos, conforme a Lei nº 14.133/2021. 9 anos de atuação.',
+                'Professor Leandro Santos: ETP, termo de referência, editais, PCA e saneamento de processos para órgãos públicos, conforme a Lei nº 14.133/2021. 9 anos de atuação.',
                 r, '', home=True).replace('</head>', '', 0) + jsonld() + header(r, home=True) + f'''
 <section class="palco3d" id="inicio" aria-label="Apresentação">
   <div class="palco3d-fixo">
@@ -399,7 +399,7 @@ CONTEUDO = {
 def service_page(slug, title, desc):
     r = '../'
     others = ''.join(f'<li><a href="{s}.html">{t}</a></li>' for s, t, _ in SERVICOS if s != slug)
-    return head(f'{title} | Leandro Santos, LS Licitações', desc + ' Assessoria para órgãos públicos, Lei nº 14.133/2021.', r, f'servicos/{slug}.html') + header(r, 'servicos') + f'''
+    return head(f'{title} | Professor Leandro Santos', desc + ' Assessoria para órgãos públicos, Lei nº 14.133/2021.', r, f'servicos/{slug}.html') + header(r, 'servicos') + f'''
 <div class="int">
   <p class="migalhas"><a href="../index.html">Início</a> / <a href="../index.html#servicos">Serviços</a> / {title}</p>
   <div class="pagina-topo">
@@ -580,7 +580,7 @@ def processos():
       <tbody>{linhas}</tbody>
       <tfoot><tr><td colspan="4">{len(ps)} processos</td><td class="v">{brl(sub)}</td><td></td></tr></tfoot>
     </table></div>"""
-    return head('Acervo de processos | Leandro Santos, LS Licitações',
+    return head('Acervo de processos | Professor Leandro Santos',
                 f'{len(PROC)} processos de contratação pública documentados entre 2024 e 2026, com a atuação técnica de Leandro Santos da Silva em cada um, conforme a Lei nº 14.133/2021.',
                 r, 'processos.html') + header(r, 'processos') + f"""
 <div class="int">
@@ -656,13 +656,12 @@ def write(p, s):
         fh.write(s)
 
 
-write('index.html', home())
+# index.html e links/index.html são mantidos à mão desde 01/01/2027 (assets/inicio*).
 for s, t, d in SERVICOS:
     write(f'servicos/{s}.html', service_page(s, t, d))
 write('checklist-etp.html', checklist())
 write('checklist-processo.html', checklist_processo())
 write('processos.html', processos())
-write('links/index.html', links())
 write('404.html', nf())
 write('assets/favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1e3a7b"/><text x="32" y="43" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="#f4efe4">LS</text></svg>')
 pages = [''] + [f'servicos/{s}.html' for s, _, _ in SERVICOS] + ['checklist-processo.html', 'checklist-etp.html', 'processos.html']
