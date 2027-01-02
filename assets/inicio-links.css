@@ -8,3 +8,4 @@ a{display:block;background:#fff;color:#0b1f45;text-decoration:none;border-radius
 @media(prefers-reduced-motion:reduce){a{transition:none}}
 .card{display:block;border:1px dashed #ffffff66;border-radius:16px;padding:17px 18px}.card span{color:#fff;opacity:.75}
 img{object-position:50% 60%}
+.pular{position:absolute;left:-9999px;top:8px;z-index:50;background:#fff;color:#10201c;padding:10px 14px;border-radius:8px}.pular:focus{left:8px}

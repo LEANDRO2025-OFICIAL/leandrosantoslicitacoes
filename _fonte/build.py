@@ -74,13 +74,12 @@ def header(root, current='', home=False):
     </div>
     <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" class="menu" aria-label="Seções">
-      {a('index.html#servicos', 'Serviços', 'servicos')}
-      {a('index.html#sistemas', 'Sistemas', 'sistemas')}
-      {a('index.html#metodo', 'Método', 'metodo')}
-      {a('index.html#trajetoria', 'Trajetória', 'trajetoria')}
+      {a('index.html#info', 'Infoprodutos', 'info')}
+      {a('index.html#plat', 'Software', 'plat')}
+      {a('index.html#serv', 'Assessoria', 'servicos')}
       {a('processos.html', 'Processos', 'processos')}
       {a('checklist-processo.html', 'Checklist do processo', 'checklist')}
-      {a('index.html#faq', 'Dúvidas', 'faq')}
+      {a('index.html#equipe', 'Equipe', 'equipe')}
       <a class="menu-cta" href="{root}index.html#contato">Solicitar diagnóstico</a>
     </nav>
   </div>
@@ -401,7 +400,7 @@ def service_page(slug, title, desc):
     others = ''.join(f'<li><a href="{s}.html">{t}</a></li>' for s, t, _ in SERVICOS if s != slug)
     return head(f'{title} | Professor Leandro Santos', desc + ' Assessoria para órgãos públicos, Lei nº 14.133/2021.', r, f'servicos/{slug}.html') + header(r, 'servicos') + f'''
 <div class="int">
-  <p class="migalhas"><a href="../index.html">Início</a> / <a href="../index.html#servicos">Serviços</a> / {title}</p>
+  <p class="migalhas"><a href="../index.html">Início</a> / <a href="../index.html#serv">Serviços</a> / {title}</p>
   <div class="pagina-topo">
     <h1>{title}</h1>
     <p class="lead">{desc}</p>

@@ -57,3 +57,4 @@ footer{padding:28px 0;font-size:13px;color:#667}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 ul{list-style:none;padding-left:0}
 footer{padding:32px 0;font-size:13.5px;color:#556}footer a{margin-right:16px;display:inline-block}footer p{margin-top:10px;max-width:80ch}.me img{aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;height:auto}@media(max-width:520px){nav .br{white-space:normal;line-height:1.2;font-size:14px}}.mt{margin-top:22px}.anc{display:block;scroll-margin-top:80px}
+.pular{position:absolute;left:-9999px;top:8px;z-index:50;background:#fff;color:#10201c;padding:10px 14px;border-radius:8px}.pular:focus{left:8px}
